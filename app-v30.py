@@ -4046,6 +4046,7 @@ NAV = [
     ("Épreuves E4 · E5 · E6", [
         ("bts-blanc-2026", "BTS Blanc Complet 2026 (4 Épreuves)", "📋 BTS Blanc Complet 2026 (4 Épreuves)"),
         ("annales", "Annales E4 & Corrigés (2023-2026 + Blanc)", "🎯 Annales Officielles E4 & Corrigés Détaillés"),
+        ("lecteur-pdf", "Lecteur de Sujets PDF & Documents", "📄 Lecteur de Sujets PDF & Documents"),
         ("e5", "Réussir l'E5 (pratique)", "🛠️ Fiches Réussite Épreuve E5 (TP & Pratique)"),
         ("tests-e6", "E6 : qualification & tests", "🧪 Qualification & Tests E6"),
         ("livrables-e6", "E6 : livrables & PVL", "📁 Modèles de Livrables & PVL Épreuve E6"),
@@ -5073,6 +5074,185 @@ Avec explications théoriques complètes, méthodologie, calculs, codes sources 
 
 import streamlit as st
 
+import re
+
+with open('/workspace/artifacts/app-v43.py', 'r') as f:
+    code = f.read()
+
+# 1. Let's create the render_pdf_viewer and render_page_lecteur_pdf_hub code
+pdf_code = r'''
+# ══════════════════════════════════════════════════════════════════════════════
+# COMPOSANT LISEUSE DE PDF EMBARQUÉE & HUB DE DOCUMENTS OFFICIELS
+# ══════════════════════════════════════════════════════════════════════════════
+import base64
+import os
+import streamlit as st
+
+def render_pdf_viewer(default_filename=None, suggested_filename="", title="📄 Liseuse de Sujet & Document PDF", key_prefix="pdf_view"):
+    """
+    Composant Liseuse PDF Intégrée (Embedded PDF Viewer).
+    Permet d'afficher directement un fichier PDF dans l'interface avec zoom,
+    pagination, recherche et impression.
+    Détecte automatiquement les fichiers PDF du projet ou permet l'import direct par glisser-déposer.
+    """
+    st.markdown(f"#### {title}")
+    
+    col_u1, col_u2 = st.columns([2, 1])
+    with col_u1:
+        uploaded_pdf = st.file_uploader(
+            f"📥 Glisser-déposer ou sélectionner un sujet PDF {f'({suggested_filename})' if suggested_filename else ''} :",
+            type=['pdf'],
+            key=f"{key_prefix}_uploader",
+            help="Glissez-déposez le fichier PDF officiel depuis votre ordinateur ou smartphone pour l'afficher instantanément."
+        )
+    
+    with col_u2:
+        # Recherche de fichiers PDF dans le répertoire courant ou sous-dossiers
+        candidates = []
+        search_dirs = ['.', 'pdf', 'pdfs', 'sujets', 'documents', 'annales']
+        for d in search_dirs:
+            if os.path.exists(d) and os.path.isdir(d):
+                for f in sorted(os.listdir(d)):
+                    if f.lower().endswith('.pdf'):
+                        path = os.path.join(d, f) if d != '.' else f
+                        if path not in candidates:
+                            candidates.append(path)
+        
+        selected_local = "(Sélectionner un PDF détecté)"
+        if candidates:
+            selected_local = st.selectbox(
+                "Ou ouvrir un PDF du projet :",
+                ["(Sélectionner un PDF détecté)"] + candidates,
+                key=f"{key_prefix}_local_sel"
+            )
+    
+    pdf_bytes = None
+    pdf_name = None
+    
+    if uploaded_pdf is not None:
+        pdf_bytes = uploaded_pdf.read()
+        pdf_name = uploaded_pdf.name
+    elif selected_local != "(Sélectionner un PDF détecté)":
+        try:
+            with open(selected_local, "rb") as f:
+                pdf_bytes = f.read()
+            pdf_name = os.path.basename(selected_local)
+        except Exception as e:
+            st.error(f"Erreur d'ouverture du fichier local : {e}")
+    elif default_filename and os.path.exists(default_filename):
+        try:
+            with open(default_filename, "rb") as f:
+                pdf_bytes = f.read()
+            pdf_name = os.path.basename(default_filename)
+        except Exception:
+            pass
+
+    if pdf_bytes is not None:
+        b64_pdf = base64.b64encode(pdf_bytes).decode('utf-8')
+        taille_ko = len(pdf_bytes) // 1024
+        
+        st.success(f"📖 **Document ouvert :** `{pdf_name}` ({taille_ko} Ko) — Visualisation active ci-dessous")
+        
+        col_act1, col_act2, col_act3 = st.columns([1, 1, 2])
+        with col_act1:
+            st.download_button(
+                "📥 Télécharger le PDF",
+                data=pdf_bytes,
+                file_name=pdf_name,
+                mime="application/pdf",
+                key=f"{key_prefix}_dl_btn"
+            )
+        with col_act2:
+            if st.button("🔄 Fermer la liseuse", key=f"{key_prefix}_close_btn"):
+                st.rerun()
+        with col_act3:
+            st.caption("💡 *Vous pouvez faire défiler les pages, zoomer (+/-), rechercher et imprimer directement dans le visualiseur.*")
+
+        # Affichage iframe responsive avec barre d'outils intégrée
+        pdf_html = f"""
+        <div style="border: 2px solid rgba(56, 189, 248, 0.35); border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.45); margin: 12px 0 24px 0; background: #1e293b;">
+            <iframe 
+                src="data:application/pdf;base64,{b64_pdf}#toolbar=1&navpanes=1&scrollbar=1&view=FitH" 
+                width="100%" 
+                height="880" 
+                type="application/pdf"
+                style="border: none; display: block;">
+                <div style="padding: 20px; color: #f8fafc; text-align: center;">
+                    <p>Votre navigateur ne permet pas l'affichage direct du PDF dans la page.</p>
+                    <a href="data:application/pdf;base64,{b64_pdf}" download="{pdf_name}" style="color: #38bdf8; font-weight: bold; text-decoration: underline;">
+                        👉 Cliquez ici pour télécharger et ouvrir le document directement ({pdf_name})
+                    </a>
+                </div>
+            </iframe>
+        </div>
+        """
+        st.markdown(pdf_html, unsafe_allow_html=True)
+    else:
+        st.markdown(f"""
+        <div class='ciel-card' style='border: 1px dashed rgba(56, 189, 248, 0.4); text-align: center; padding: 25px 20px; background: rgba(15, 23, 42, 0.5);'>
+            <div style='font-size: 2.2rem; margin-bottom: 8px;'>📄</div>
+            <h4 style='color: #38bdf8; margin: 0 0 6px 0;'>Visualiseur de Documents & Sujets PDF Intégré</h4>
+            <p style='color: #94a3b8; font-size: 0.95rem; max-width: 650px; margin: 0 auto 12px auto;'>
+                Importez votre sujet officiel {f'<b>{suggested_filename}</b>' if suggested_filename else ''} ou n'importe quel corrigé PDF pour le consulter directement dans l'application avec zoom, pagination et impression sans quitter le studio.
+            </p>
+            <span class='badge badge-blue'>Glisser-déposer ci-dessus pour afficher</span>
+        </div>
+        """, unsafe_allow_html=True)
+
+
+def render_page_lecteur_pdf_hub():
+    """Page dédiée Liseuse & Catalogue PDF Officiels"""
+    st.markdown(r"""
+    <div class='hero-container'>
+        <span class='badge badge-blue'>OUTIL DE CONSULTATION DIRECTE</span>
+        <div class='hero-title'>📄 Lecteur de Sujets PDF & Documents Officiels</div>
+        <div class='hero-subtitle'>Consultez directement vos sujets d'examen, documentations techniques et corrigés officiels sans quitter la plateforme.</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    tab_pdf1, tab_pdf2, tab_pdf3, tab_pdf4, tab_pdf5, tab_pdf_up = st.tabs([
+        "💳 Sujet 2026 (Cashless)",
+        "🚗 Sujet 2025 (Seven-Park)",
+        "💧 Sujet 2024 (Lannion Eau)",
+        "💡 Sujet 2023 (PML Oyonnax)",
+        "🛡️ Sujet Blanc 2026 (AeroGuard)",
+        "📥 Importer n'importe quel PDF"
+    ])
+
+    with tab_pdf1:
+        st.subheader("💳 Session 2026 : CISS Cashless Online")
+        st.markdown("<p style='color: #94a3b8;'>Document officiel : <code>19391-26cielaecri-sujet.pdf</code> (6 h · 100 points)</p>", unsafe_allow_html=True)
+        render_pdf_viewer(default_filename="19391-26cielaecri-sujet.pdf", suggested_filename="19391-26cielaecri-sujet.pdf", title="Visualiseur Sujet 2026", key_prefix="hub_pdf_2026")
+
+    with tab_pdf2:
+        st.subheader("🚗 Session 2025 : Seven-Park Parking Multi-Niveaux")
+        st.markdown("<p style='color: #94a3b8;'>Document officiel : <code>18615-25cielaecri-sujet-complet-ir.pdf</code> (6 h · 100 points)</p>", unsafe_allow_html=True)
+        render_pdf_viewer(default_filename="18615-25cielaecri-sujet-complet-ir.pdf", suggested_filename="18615-25cielaecri-sujet-complet-ir.pdf", title="Visualiseur Sujet 2025", key_prefix="hub_pdf_2025")
+
+    with tab_pdf3:
+        st.subheader("💧 Session 2024 : Station de Surveillance de la Qualité de l'Eau")
+        st.markdown("<p style='color: #94a3b8;'>Document officiel : <code>17194-bts-sn-2024-e4-metropole-presentation-snir.pdf</code> & Sujet Pro</p>", unsafe_allow_html=True)
+        render_pdf_viewer(default_filename="17194-bts-sn-2024-e4-metropole-presentation-snir.pdf", suggested_filename="17194-bts-sn-2024-e4-metropole-presentation-snir.pdf", title="Visualiseur Sujet 2024", key_prefix="hub_pdf_2024")
+
+    with tab_pdf4:
+        st.subheader("💡 Session 2023 : Panneaux à Messages Lumineux (PML Oyonnax)")
+        st.markdown("<p style='color: #94a3b8;'>Document officiel : <code>16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf</code></p>", unsafe_allow_html=True)
+        render_pdf_viewer(default_filename="16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf", suggested_filename="16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf", title="Visualiseur Sujet 2023", key_prefix="hub_pdf_2023")
+
+    with tab_pdf5:
+        st.subheader("🛡️ Épreuve E4 Complète Blanc : Système AeroGuard")
+        st.markdown("<p style='color: #94a3b8;'>Document d'entraînement complet : 40 bornes connectées qualité d'air & recharge VE (6 h · 100 points)</p>", unsafe_allow_html=True)
+        render_pdf_viewer(title="Visualiseur Sujet Blanc AeroGuard", key_prefix="hub_pdf_blanc")
+
+    with tab_pdf_up:
+        st.subheader("📥 Importer n'importe quel Document ou Corrigé PDF")
+        st.markdown("<p style='color: #94a3b8;'>Déposez vos cours, fiches de révision ou documentations techniques constructeur pour les lire confortablement.</p>", unsafe_allow_html=True)
+        render_pdf_viewer(title="Liseuse Universelle", key_prefix="hub_pdf_custom")
+'''
+
+print("Code snippet ready, length:", len(pdf_code))
+
+
 def render_page_annales_e4_integrales():
     st.markdown(r"""
     <div class='hero-container'>
@@ -5088,7 +5268,8 @@ def render_page_annales_e4_integrales():
         "3. Session 2024 : Surveillance de l'Eau (LoRaWAN, SDI-12, C++, Filtre en Z & RF)",
         "4. Session 2023 : Panneaux Lumineux PML (4G APN Privé, Sous-réseaux /30 & VPN)",
         "5. Épreuve E4 Complète Blanc : AeroGuard (6 h · 100 points · Sujet & Corrigé)",
-        "6. Guide Méthodologique & Grille de Notation Officielle E4"
+        "6. Guide Méthodologique & Grille de Notation Officielle E4",
+        "7. 📄 LECTEUR PDF INTÉGRÉ (Visualiseur plein écran de tous les Sujets & Corrigés)"
     ], key="sel_annales_e4_tab")
 
     # =========================================================================
@@ -5105,11 +5286,12 @@ def render_page_annales_e4_integrales():
         </div>
         """, unsafe_allow_html=True)
 
-        t_26_p1, t_26_p2, t_26_sp, t_26_quiz = st.tabs([
+        t_26_p1, t_26_p2, t_26_sp, t_26_quiz, t_26_pdf = st.tabs([
             "📶 Partie 1 : Analyse Informatique (Q1 à Q26)",
             "🛠️ Partie 2 : Conception Réseau & RPi (Q27 à Q43)",
             "⚡ Domaine Physique : NFC, Capteurs & Débitmètre (Q44 à Q66)",
-            "✍️ Entraînement & Auto-Évaluation 2026"
+            "✍️ Entraînement & Auto-Évaluation 2026",
+            "📄 Sujet PDF Original (Liseuse)"
         ])
 
         with t_26_p1:
@@ -5250,6 +5432,11 @@ def render_page_annales_e4_integrales():
                 else:
                     st.warning(f"Score : {s26}/2. Révisez les corrections ci-dessus !")
 
+        with t_26_pdf:
+            st.markdown("### 📄 Sujet PDF Officiel 2026 : CISS Cashless Online")
+            st.caption("Document officiel : <code>19391-26cielaecri-sujet.pdf</code> (6 h · 100 points)")
+            render_pdf_viewer(default_filename="19391-26cielaecri-sujet.pdf", suggested_filename="19391-26cielaecri-sujet.pdf", title="Liseuse Sujet 2026", key_prefix="pdf_session_2026")
+
     # =========================================================================
     # 2. SESSION 2025 : SEVEN-PARK
     # =========================================================================
@@ -5262,10 +5449,11 @@ def render_page_annales_e4_integrales():
         </div>
         """, unsafe_allow_html=True)
 
-        t_25_p1, t_25_p2, t_25_sp = st.tabs([
+        t_25_p1, t_25_p2, t_25_sp, t_25_pdf = st.tabs([
             "📶 Domaine Professionnel : Réseaux & BDD (Q1 à Q24)",
             "🛡️ Sécurité ANSSI/CNIL & Segmentation (Q25 à Q45)",
-            "⚡ Domaine Physique : Boucle Magnétique & RS485 (Q46 à Q69)"
+            "⚡ Domaine Physique : Boucle Magnétique & RS485 (Q46 à Q69)",
+            "📄 Sujet PDF Original (Liseuse)"
         ])
 
         with t_25_p1:
@@ -5326,6 +5514,11 @@ def render_page_annales_e4_integrales():
             * **Adaptation d'impédance** : Présence obligatoire de deux résistances de terminaison de **120 $\Omega$** à chaque extrémité de la ligne pour éliminer les réflexions d'ondes haute fréquence observées à l'oscilloscope.
             """)
 
+        with t_25_pdf:
+            st.markdown("### 📄 Sujet PDF Officiel 2025 : Seven-Park Parking")
+            st.caption("Document officiel : <code>18615-25cielaecri-sujet-complet-ir.pdf</code> (6 h · 100 points)")
+            render_pdf_viewer(default_filename="18615-25cielaecri-sujet-complet-ir.pdf", suggested_filename="18615-25cielaecri-sujet-complet-ir.pdf", title="Liseuse Sujet 2025", key_prefix="pdf_session_2025")
+
     # =========================================================================
     # 3. SESSION 2024 : QUALITÉ DE L'EAU (LANNION)
     # =========================================================================
@@ -5338,9 +5531,10 @@ def render_page_annales_e4_integrales():
         </div>
         """, unsafe_allow_html=True)
 
-        t_24_pro, t_24_sp = st.tabs([
+        t_24_pro, t_24_sp, t_24_pdf = st.tabs([
             "📶 Domaine Professionnel (Questions Q1 à Q26 / 60 points)",
-            "⚡ Sciences Physiques : SDI-12, Filtre en Z & LoRa (Q27 à Q53 / 40 points)"
+            "⚡ Sciences Physiques : SDI-12, Filtre en Z & LoRa (Q27 à Q53 / 40 points)",
+            "📄 Sujet PDF Original (Liseuse)"
         ])
 
         with t_24_pro:
@@ -5413,6 +5607,11 @@ def render_page_annales_e4_integrales():
               *La marge étant largement positive ($+51\text{ dB} > 0$), la liaison à 5 km est validée.*
             """)
 
+        with t_24_pdf:
+            st.markdown("### 📄 Sujet PDF Officiel 2024 : Station Qualité Eau Lannion")
+            st.caption("Document officiel : <code>17194-bts-sn-2024-e4-metropole-presentation-snir.pdf</code>")
+            render_pdf_viewer(default_filename="17194-bts-sn-2024-e4-metropole-presentation-snir.pdf", suggested_filename="17194-bts-sn-2024-e4-metropole-presentation-snir.pdf", title="Liseuse Sujet 2024", key_prefix="pdf_session_2024")
+
     # =========================================================================
     # 4. SESSION 2023 : PANNEAUX LUMINEUX PML
     # =========================================================================
@@ -5448,6 +5647,11 @@ def render_page_annales_e4_integrales():
             * **Programmation réseau C++** :
               * Utilisation de classes de sockets TCP en mode non bloquant pour gérer les connexions simultanées vers les différents panneaux sans geler l'interface graphique de la mairie.
             """)
+
+        st.markdown("---")
+        with st.expander("📄 Consulter le Sujet PDF Original 2023 dans la Liseuse", expanded=False):
+            st.caption("Document officiel : <code>16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf</code>")
+            render_pdf_viewer(default_filename="16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf", suggested_filename="16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf", title="Liseuse Sujet 2023", key_prefix="pdf_session_2023")
 
     # =========================================================================
     # 5. ÉPREUVE BLANCHE AEROGUARD (6H / 100 PTS)
@@ -5491,6 +5695,13 @@ def render_page_annales_e4_integrales():
     # =========================================================================
     # 6. GUIDE MÉTHODOLOGIQUE & BARÈMES E4
     # =========================================================================
+            st.markdown("---")
+        with st.expander("📄 Consulter le Sujet PDF AeroGuard dans la Liseuse", expanded=False):
+            render_pdf_viewer(title="Liseuse Sujet Blanc AeroGuard", key_prefix="pdf_session_blanc")
+
+    elif "LECTEUR PDF" in tab_e4_sel or "Lecteur PDF" in tab_e4_sel:
+        render_page_lecteur_pdf_hub()
+
     else:
         st.subheader("📚 Guide Méthodologique & Grille d'Évaluation de l'Épreuve E4")
         st.markdown(r"""
@@ -7555,6 +7766,9 @@ elif page == '🧮 Laboratoire de Calculs (Subnetting & Élec)':
 
 elif page == '📐 Laboratoire UML & SysML':
     render_page_sysml_uml_eval()
+
+elif page == "📄 Lecteur de Sujets PDF & Documents":
+    render_page_lecteur_pdf_hub()
 
 elif page == '🎯 Annales Officielles E4 & Corrigés Détaillés' or page == '🎯 Annales BTS (2024 & 2025)':
     render_page_annales_e4_integrales()
