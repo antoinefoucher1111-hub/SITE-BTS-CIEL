@@ -5072,17 +5072,9 @@ Couvre exhaustivement :
 Avec explications théoriques complètes, méthodologie, calculs, codes sources C++/Python/SQL et questions d'auto-évaluation.
 """
 
-import streamlit as st
 
-import re
-
-with open('/workspace/artifacts/app-v43.py', 'r') as f:
-    code = f.read()
-
-# 1. Let's create the render_pdf_viewer and render_page_lecteur_pdf_hub code
-pdf_code = r'''
 # ══════════════════════════════════════════════════════════════════════════════
-# COMPOSANT LISEUSE DE PDF EMBARQUÉE & HUB DE DOCUMENTS OFFICIELS
+# COMPOSANT LISEUSE DE PDF EMBARQUÉE AVEC CHOIX DU DOSSIER LOCAL & GLISSER-DÉPOSER
 # ══════════════════════════════════════════════════════════════════════════════
 import base64
 import os
@@ -5090,55 +5082,104 @@ import streamlit as st
 
 def render_pdf_viewer(default_filename=None, suggested_filename="", title="📄 Liseuse de Sujet & Document PDF", key_prefix="pdf_view"):
     """
-    Composant Liseuse PDF Intégrée (Embedded PDF Viewer).
+    Composant Liseuse PDF Intégrée (Embedded PDF Viewer) avec sélecteur de dossier local,
+    détection automatique et import direct par glisser-déposer.
     Permet d'afficher directement un fichier PDF dans l'interface avec zoom,
     pagination, recherche et impression.
-    Détecte automatiquement les fichiers PDF du projet ou permet l'import direct par glisser-déposer.
     """
     st.markdown(f"#### {title}")
     
-    col_u1, col_u2 = st.columns([2, 1])
+    # 1. Gestion du dossier de stockage dans session_state
+    if "pdf_folder_path" not in st.session_state:
+        st.session_state.pdf_folder_path = "."
+
+    with st.expander("📁 Choisir ou modifier le dossier de stockage des PDF", expanded=False):
+        c_dir1, c_dir2 = st.columns([3, 1])
+        with c_dir1:
+            nouveau_dossier = st.text_input(
+                "Chemin du dossier contenant vos PDF :",
+                value=st.session_state.pdf_folder_path,
+                placeholder="Ex: . ou ./pdf ou ./sujets ou C:/Users/.../sujets",
+                key=f"{key_prefix}_input_dossier",
+                help="Indiquez le dossier où sont stockés vos fichiers PDF sur votre ordinateur ou serveur."
+            )
+        with c_dir2:
+            st.markdown("<div style='margin-top: 27px;'></div>", unsafe_allow_html=True)
+            if st.button("🔍 Parcourir ce dossier", key=f"{key_prefix}_btn_scan"):
+                st.session_state.pdf_folder_path = nouveau_dossier.strip() if nouveau_dossier.strip() else "."
+                st.rerun()
+
+        # Raccourcis de dossiers courants
+        st.caption("📂 Dossiers suggérés en un clic :")
+        c_p1, c_p2, c_p3, c_p4, c_p5 = st.columns(5)
+        for c_btn, path_sugg, lab in [
+            (c_p1, ".", "Racine (.)"),
+            (c_p2, "./sujets", "Sujets (./sujets)"),
+            (c_p3, "./pdf", "PDFs (./pdf)"),
+            (c_p4, "./annales", "Annales (./annales)"),
+            (c_p5, "./documents", "Documents (./documents)")
+        ]:
+            with c_btn:
+                if st.button(lab, key=f"{key_prefix}_btn_preset_{path_sugg}"):
+                    st.session_state.pdf_folder_path = path_sugg
+                    st.rerun()
+
+    dossier_actif = st.session_state.pdf_folder_path
+
+    # Scanner le dossier actif pour trouver tous les fichiers .pdf
+    fichiers_trouves = []
+    if os.path.exists(dossier_actif) and os.path.isdir(dossier_actif):
+        try:
+            for f in sorted(os.listdir(dossier_actif)):
+                if f.lower().endswith(".pdf"):
+                    taille = os.path.getsize(os.path.join(dossier_actif, f)) // 1024
+                    fichiers_trouves.append((f, taille))
+        except Exception as e:
+            st.warning(f"Impossible de lister le dossier `{dossier_actif}` : {e}")
+
+    col_u1, col_u2 = st.columns([1.6, 1.4])
     with col_u1:
         uploaded_pdf = st.file_uploader(
-            f"📥 Glisser-déposer ou sélectionner un sujet PDF {f'({suggested_filename})' if suggested_filename else ''} :",
-            type=['pdf'],
+            f"📥 Glisser-déposer un fichier PDF {f'({suggested_filename})' if suggested_filename else ''} :",
+            type=["pdf"],
             key=f"{key_prefix}_uploader",
-            help="Glissez-déposez le fichier PDF officiel depuis votre ordinateur ou smartphone pour l'afficher instantanément."
+            help="Glissez-déposez n'importe quel fichier PDF pour l'afficher instantanément."
         )
-    
+
     with col_u2:
-        # Recherche de fichiers PDF dans le répertoire courant ou sous-dossiers
-        candidates = []
-        search_dirs = ['.', 'pdf', 'pdfs', 'sujets', 'documents', 'annales']
-        for d in search_dirs:
-            if os.path.exists(d) and os.path.isdir(d):
-                for f in sorted(os.listdir(d)):
-                    if f.lower().endswith('.pdf'):
-                        path = os.path.join(d, f) if d != '.' else f
-                        if path not in candidates:
-                            candidates.append(path)
-        
-        selected_local = "(Sélectionner un PDF détecté)"
-        if candidates:
-            selected_local = st.selectbox(
-                "Ou ouvrir un PDF du projet :",
-                ["(Sélectionner un PDF détecté)"] + candidates,
-                key=f"{key_prefix}_local_sel"
-            )
-    
+        options_fichiers = ["(Choisir un PDF dans le dossier)"]
+        default_index = 0
+        for idx, (f_name, f_size) in enumerate(fichiers_trouves):
+            label = f"{f_name} ({f_size} Ko)"
+            options_fichiers.append(label)
+            if suggested_filename and suggested_filename.lower() in f_name.lower():
+                default_index = idx + 1
+            elif default_filename and default_filename.lower() in f_name.lower() and default_index == 0:
+                default_index = idx + 1
+
+        selected_label = st.selectbox(
+            f"📄 PDFs détectés dans `{dossier_actif}` ({len(fichiers_trouves)} trouvé(s)) :",
+            options_fichiers,
+            index=default_index,
+            key=f"{key_prefix}_local_sel"
+        )
+
     pdf_bytes = None
     pdf_name = None
-    
+
     if uploaded_pdf is not None:
         pdf_bytes = uploaded_pdf.read()
         pdf_name = uploaded_pdf.name
-    elif selected_local != "(Sélectionner un PDF détecté)":
-        try:
-            with open(selected_local, "rb") as f:
-                pdf_bytes = f.read()
-            pdf_name = os.path.basename(selected_local)
-        except Exception as e:
-            st.error(f"Erreur d'ouverture du fichier local : {e}")
+    elif selected_label != "(Choisir un PDF dans le dossier)":
+        nom_reel = selected_label.split(" (")[0]
+        chemin_complet = os.path.join(dossier_actif, nom_reel)
+        if os.path.exists(chemin_complet):
+            try:
+                with open(chemin_complet, "rb") as f:
+                    pdf_bytes = f.read()
+                pdf_name = nom_reel
+            except Exception as e:
+                st.error(f"Erreur d'ouverture du fichier `{chemin_complet}` : {e}")
     elif default_filename and os.path.exists(default_filename):
         try:
             with open(default_filename, "rb") as f:
@@ -5153,7 +5194,7 @@ def render_pdf_viewer(default_filename=None, suggested_filename="", title="📄 
         
         st.success(f"📖 **Document ouvert :** `{pdf_name}` ({taille_ko} Ko) — Visualisation active ci-dessous")
         
-        col_act1, col_act2, col_act3 = st.columns([1, 1, 2])
+        col_act1, col_act2, col_act3 = st.columns([1.2, 1.2, 2.6])
         with col_act1:
             st.download_button(
                 "📥 Télécharger le PDF",
@@ -5166,9 +5207,8 @@ def render_pdf_viewer(default_filename=None, suggested_filename="", title="📄 
             if st.button("🔄 Fermer la liseuse", key=f"{key_prefix}_close_btn"):
                 st.rerun()
         with col_act3:
-            st.caption("💡 *Vous pouvez faire défiler les pages, zoomer (+/-), rechercher et imprimer directement dans le visualiseur.*")
+            st.caption("💡 *Vous pouvez faire défiler les pages, zoomer (+/-), rechercher du texte et imprimer directement dans le visualiseur.*")
 
-        # Affichage iframe responsive avec barre d'outils intégrée
         pdf_html = f"""
         <div style="border: 2px solid rgba(56, 189, 248, 0.35); border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.45); margin: 12px 0 24px 0; background: #1e293b;">
             <iframe 
@@ -5193,9 +5233,9 @@ def render_pdf_viewer(default_filename=None, suggested_filename="", title="📄 
             <div style='font-size: 2.2rem; margin-bottom: 8px;'>📄</div>
             <h4 style='color: #38bdf8; margin: 0 0 6px 0;'>Visualiseur de Documents & Sujets PDF Intégré</h4>
             <p style='color: #94a3b8; font-size: 0.95rem; max-width: 650px; margin: 0 auto 12px auto;'>
-                Importez votre sujet officiel {f'<b>{suggested_filename}</b>' if suggested_filename else ''} ou n'importe quel corrigé PDF pour le consulter directement dans l'application avec zoom, pagination et impression sans quitter le studio.
+                Sélectionnez votre sujet officiel {f'<b>{suggested_filename}</b>' if suggested_filename else ''} dans le dossier <code>{dossier_actif}</code> ou glissez-déposez n'importe quel corrigé PDF pour le consulter directement dans l'application avec zoom, pagination et impression sans quitter le studio.
             </p>
-            <span class='badge badge-blue'>Glisser-déposer ci-dessus pour afficher</span>
+            <span class='badge badge-blue'>Sélectionnez un fichier ou glissez-déposez ci-dessus pour afficher</span>
         </div>
         """, unsafe_allow_html=True)
 
@@ -5216,7 +5256,7 @@ def render_page_lecteur_pdf_hub():
         "💧 Sujet 2024 (Lannion Eau)",
         "💡 Sujet 2023 (PML Oyonnax)",
         "🛡️ Sujet Blanc 2026 (AeroGuard)",
-        "📥 Importer n'importe quel PDF"
+        "📥 Liseuse Universelle (Tous dossiers)"
     ])
 
     with tab_pdf1:
@@ -5248,9 +5288,6 @@ def render_page_lecteur_pdf_hub():
         st.subheader("📥 Importer n'importe quel Document ou Corrigé PDF")
         st.markdown("<p style='color: #94a3b8;'>Déposez vos cours, fiches de révision ou documentations techniques constructeur pour les lire confortablement.</p>", unsafe_allow_html=True)
         render_pdf_viewer(title="Liseuse Universelle", key_prefix="hub_pdf_custom")
-'''
-
-print("Code snippet ready, length:", len(pdf_code))
 
 
 def render_page_annales_e4_integrales():
@@ -5286,11 +5323,23 @@ def render_page_annales_e4_integrales():
         </div>
         """, unsafe_allow_html=True)
 
-        t_26_p1, t_26_p2, t_26_sp, t_26_quiz, t_26_pdf = st.tabs([
+        st.markdown("#### 🔗 Redirections Directes vers les Cours Associés :")
+        c_r1, c_r2, c_r3, c_r4 = st.columns(4)
+        with c_r1:
+            st.button("📶 Cours Réseaux & VLANs", on_click=nav_go, args=("reseaux",), key="btn_red_26_res", use_container_width=True)
+        with c_r2:
+            st.button("🛡️ Cours Cybersécurité & JWT", on_click=nav_go, args=("cyber",), key="btn_red_26_cyb", use_container_width=True)
+        with c_r3:
+            st.button("💻 Cours C++ / POO / Tests", on_click=nav_go, args=("prog",), key="btn_red_26_prog", use_container_width=True)
+        with c_r4:
+            st.button("🔌 Cours Élec, NFC & CAN", on_click=nav_go, args=("elec",), key="btn_red_26_elec", use_container_width=True)
+
+        t_26_p1, t_26_p2, t_26_sp, t_26_quiz, t_26_fc, t_26_pdf = st.tabs([
             "📶 Partie 1 : Analyse Informatique (Q1 à Q26)",
             "🛠️ Partie 2 : Conception Réseau & RPi (Q27 à Q43)",
             "⚡ Domaine Physique : NFC, Capteurs & Débitmètre (Q44 à Q66)",
-            "✍️ Entraînement & Auto-Évaluation 2026",
+            "✍️ QCM d'Auto-Évaluation 2026",
+            "🗂️ Flashcards Réflexes 2026",
             "📄 Sujet PDF Original (Liseuse)"
         ])
 
@@ -5432,6 +5481,19 @@ def render_page_annales_e4_integrales():
                 else:
                     st.warning(f"Score : {s26}/2. Révisez les corrections ci-dessus !")
 
+        with t_26_fc:
+            st.markdown("### 🗂️ Flashcards Réflexes Spécifiques — Session 2026")
+            fc_26 = [
+                ("Norme & Fréquence NFC Cashless", "ISO/IEC 14443 Type A/B opérant à la fréquence internationale de 13,56 MHz par couplage inductif champ proche."),
+                ("Formule d'accord résonant Thomson", "f0 = 1 / (2*pi*sqrt(L*C)). Pour L = 2,5 µH et f0 = 13,56 MHz, la capacité d'accord vaut C ≈ 55,2 pF."),
+                ("Calcul d'impulsions du débitmètre", "N = Volume / Résolution. Pour 25 cL (250 mL) à 2,5 mL/imp -> 100 impulsions. Pour 33 cL (330 mL) -> 132 impulsions."),
+                ("Horodatage et sécurité", "Le timestamp millisecondes empêche la réémission frauduleuse d'une transaction interceptée sur le réseau (anti-rejeu)."),
+                ("Protection requêtes SQL", "Utilisation systématique de requêtes préparées (Prepared Statements / requêtes paramétrées).")
+            ]
+            for idx_f, (recto, verso) in enumerate(fc_26):
+                with st.expander(f"📌 Flashcard #{idx_f+1} : {recto}"):
+                    st.info(f"💡 **Réponse / Règle d'Examen :** {verso}")
+
         with t_26_pdf:
             st.markdown("### 📄 Sujet PDF Officiel 2026 : CISS Cashless Online")
             st.caption("Document officiel : <code>19391-26cielaecri-sujet.pdf</code> (6 h · 100 points)")
@@ -5449,10 +5511,23 @@ def render_page_annales_e4_integrales():
         </div>
         """, unsafe_allow_html=True)
 
-        t_25_p1, t_25_p2, t_25_sp, t_25_pdf = st.tabs([
+        st.markdown("#### 🔗 Redirections Directes vers les Cours Associés :")
+        c_r1, c_r2, c_r3, c_r4 = st.columns(4)
+        with c_r1:
+            st.button("📶 Cours Réseaux & VLANs", on_click=nav_go, args=("reseaux",), key="btn_red_25_res", use_container_width=True)
+        with c_r2:
+            st.button("🛡️ Hardening ANSSI & CNIL", on_click=nav_go, args=("anssi",), key="btn_red_25_anssi", use_container_width=True)
+        with c_r3:
+            st.button("🖥️ Cours Linux & Sauvegardes", on_click=nav_go, args=("systeme",), key="btn_red_25_sys", use_container_width=True)
+        with c_r4:
+            st.button("🔌 Cours Bus RS-485", on_click=nav_go, args=("elec",), key="btn_red_25_elec", use_container_width=True)
+
+        t_25_p1, t_25_p2, t_25_sp, t_25_quiz, t_25_fc, t_25_pdf = st.tabs([
             "📶 Domaine Professionnel : Réseaux & BDD (Q1 à Q24)",
             "🛡️ Sécurité ANSSI/CNIL & Segmentation (Q25 à Q45)",
             "⚡ Domaine Physique : Boucle Magnétique & RS485 (Q46 à Q69)",
+            "✍️ QCM d'Auto-Évaluation 2025",
+            "🗂️ Flashcards Réflexes 2025",
             "📄 Sujet PDF Original (Liseuse)"
         ])
 
@@ -5514,6 +5589,42 @@ def render_page_annales_e4_integrales():
             * **Adaptation d'impédance** : Présence obligatoire de deux résistances de terminaison de **120 $\Omega$** à chaque extrémité de la ligne pour éliminer les réflexions d'ondes haute fréquence observées à l'oscilloscope.
             """)
 
+        with t_25_quiz:
+            st.markdown("### ✍️ QCM d'Auto-Évaluation Officiel — Session 2025")
+            q25_1 = st.radio("1. Lors du passage d'une voiture sur la boucle inductive, comment évolue la fréquence d'oscillation ?",
+                             ["Elle diminue", "Elle augmente (car L diminue)", "Elle reste rigoureusement constante", "Elle s'annule"], key="q25_q1")
+            q25_2 = st.radio("2. Quelle est la valeur normalisée des résistances de terminaison d'un bus RS-485 ?",
+                             ["50 ohms", "120 ohms", "10 kilo-ohms", "330 ohms"], key="q25_q2")
+            q25_3 = st.radio("3. Pourquoi faut-il isoler le trafic VoIP SIP du trafic de comptage ?",
+                             ["Pour économiser les adresses MAC", "Pour garantir la QoS et éviter qu'une saturation réseau bloque les barrières", "Parce que le SIP utilise le port 80", "C'est interdit par l'ARCEP"], key="q25_q3")
+            q25_4 = st.radio("4. Quel type de câble garantit la meilleure immunité électromagnétique pour le bus RS-485 ?",
+                             ["Paire torsadée blindée (STP)", "Câble méplat non blindé", "Fibre monomode plastique", "Câble coaxial 75 ohms"], key="q25_q4")
+
+            if st.button("Valider mon QCM Session 2025", key="btn_val_2025"):
+                s25 = 0
+                if "augmente" in q25_1: s25 += 1
+                if "120 ohms" in q25_2: s25 += 1
+                if "garantir la QoS" in q25_3: s25 += 1
+                if "Paire torsadée blindée" in q25_4: s25 += 1
+                pts = s25 * 12
+                add_user_points(pts, "qcm_e4_2025", domain="Administration Système & AD")
+                save_score(s25, 4, {"SysAdmin": s25}, quiz_name="QCM E4 2025 Seven-Park")
+                if s25 >= 3:
+                    st.success(f"🏆 **Bravo ! Score : {s25} / 4** (+{pts} XP)")
+                else:
+                    st.warning(f"Score : {s25} / 4. Relisez les fiches de cours ci-dessus !")
+
+        with t_25_fc:
+            st.markdown("### 🗂️ Flashcards Réflexes Spécifiques — Session 2025")
+            fc_25 = [
+                ("Principe de la boucle inductive", "Courants de Foucault dans le véhicule -> baisse de l'inductance L -> augmentation de la fréquence d'oscillation f0."),
+                ("Terminaison normalisée RS-485", "Deux résistances de 120 ohms placées à chaque extrémité de la ligne différentielle pour adapter l'impédance."),
+                ("Segmentation VoIP vs Données", "Séparation stricte par VLANs distincts avec marquage 802.1p pour garantir la priorité des paquets critiques.")
+            ]
+            for idx_f, (recto, verso) in enumerate(fc_25):
+                with st.expander(f"📌 Flashcard #{idx_f+1} : {recto}"):
+                    st.info(f"💡 **Réponse / Règle d'Examen :** {verso}")
+
         with t_25_pdf:
             st.markdown("### 📄 Sujet PDF Officiel 2025 : Seven-Park Parking")
             st.caption("Document officiel : <code>18615-25cielaecri-sujet-complet-ir.pdf</code> (6 h · 100 points)")
@@ -5531,9 +5642,22 @@ def render_page_annales_e4_integrales():
         </div>
         """, unsafe_allow_html=True)
 
-        t_24_pro, t_24_sp, t_24_pdf = st.tabs([
+        st.markdown("#### 🔗 Redirections Directes vers les Cours Associés :")
+        c_r1, c_r2, c_r3, c_r4 = st.columns(4)
+        with c_r1:
+            st.button("📶 Cours Réseaux : VLSM & IPv6", on_click=nav_go, args=("reseaux",), key="btn_red_24_res", use_container_width=True)
+        with c_r2:
+            st.button("💻 Cours C++ : Sérialisation", on_click=nav_go, args=("prog",), key="btn_red_24_prog", use_container_width=True)
+        with c_r3:
+            st.button("🔌 Cours LoRa & Filtres en Z", on_click=nav_go, args=("elec",), key="btn_red_24_elec", use_container_width=True)
+        with c_r4:
+            st.button("🗂️ Flashcards Générales", on_click=nav_go, args=("flashcards",), key="btn_red_24_fc", use_container_width=True)
+
+        t_24_pro, t_24_sp, t_24_quiz, t_24_fc, t_24_pdf = st.tabs([
             "📶 Domaine Professionnel (Questions Q1 à Q26 / 60 points)",
             "⚡ Sciences Physiques : SDI-12, Filtre en Z & LoRa (Q27 à Q53 / 40 points)",
+            "✍️ QCM d'Auto-Évaluation 2024",
+            "🗂️ Flashcards Réflexes 2024",
             "📄 Sujet PDF Original (Liseuse)"
         ])
 
@@ -5607,6 +5731,36 @@ def render_page_annales_e4_integrales():
               *La marge étant largement positive ($+51\text{ dB} > 0$), la liaison à 5 km est validée.*
             """)
 
+        with t_24_quiz:
+            st.markdown("### ✍️ QCM d'Auto-Évaluation Officiel — Session 2024")
+            q24_1 = st.radio("1. Dans la méthode IPv6 EUI-64, quelle valeur prend le premier octet 'fc' après inversion du 7e bit ?",
+                             ["fe", "fd", "00", "ff"], key="q24_q1")
+            q24_2 = st.radio("2. Pourquoi multiplie-t-on la température par 100 avant de l'envoyer en LoRaWAN ?",
+                             ["Pour la convertir en Fahrenheit", "Pour coder un nombre décimal sous forme d'entier 16 bits sans virgule flottante", "Pour augmenter la puissance d'émission", "C'est obligatoire en MQTT"], key="q24_q2")
+            q24_3 = st.radio("3. Quel est le Duty Cycle maximal autorisé par l'ARCEP sur la bande LoRa 868 MHz ?",
+                             ["10 %", "1 % (max 36 secondes par heure)", "50 %", "Illimité"], key="q24_q3")
+
+            if st.button("Valider mon QCM Session 2024", key="btn_val_2024"):
+                s24 = 0
+                if q24_1 == "fe": s24 += 1
+                if "entier 16 bits" in q24_2: s24 += 1
+                if "1 %" in q24_3: s24 += 1
+                pts = s24 * 15
+                add_user_points(pts, "qcm_e4_2024", domain="Réseaux & Télécoms")
+                save_score(s24, 3, {"Réseaux": s24}, quiz_name="QCM E4 2024 Eau Lannion")
+                st.success(f"Score : {s24} / 3 (+{pts} XP) !")
+
+        with t_24_fc:
+            st.markdown("### 🗂️ Flashcards Réflexes Spécifiques — Session 2024")
+            fc_24 = [
+                ("EUI-64 et inversion du 7e bit", "On insère ff:fe au milieu des 48 bits MAC et on inverse le 7e bit (bit U/L : 0xfc devient 0xfe)."),
+                ("Filtre récursif en Z stable", "Un filtre en Z est stable si tous ses pôles ont un module strictement inférieur à 1 (|z| < 1)."),
+                ("Duty cycle LoRa 868 MHz", "Temps d'occupation spectral limité à 1 % (max 36 secondes par heure sur la bande ISM 868 MHz).")
+            ]
+            for idx_f, (recto, verso) in enumerate(fc_24):
+                with st.expander(f"📌 Flashcard #{idx_f+1} : {recto}"):
+                    st.info(f"💡 **Réponse / Règle d'Examen :** {verso}")
+
         with t_24_pdf:
             st.markdown("### 📄 Sujet PDF Officiel 2024 : Station Qualité Eau Lannion")
             st.caption("Document officiel : <code>17194-bts-sn-2024-e4-metropole-presentation-snir.pdf</code>")
@@ -5624,38 +5778,80 @@ def render_page_annales_e4_integrales():
         </div>
         """, unsafe_allow_html=True)
 
-        with st.expander("Q6 à Q8 — Découpage Réseau de l'APN Privé en 64 Sous-Réseaux", expanded=True):
-            st.markdown(r"""
-            * **Problématique réseau** : Pour isoler chaque panneau et son modem, l'opérateur doit créer **64 sous-réseaux** à partir de la plage `172.16.88.0/24`.
-            * **Calcul du masque** :
-              * Pour 64 sous-réseaux : $2^N \ge 64 \Rightarrow N = 6$ bits empruntés sur la partie hôte.
-              * Nouveau préfixe CIDR : $24 + 6 = \\mathbf{/30}$.
-              * Masque décimal pointé : $\\mathbf{255.255.255.252}$.
-            * **Capacité d'hôtes** :
-              * Bits restants pour les hôtes : $32 - 30 = 2$ bits.
-              * Nombre d'adresses utiles : $2^2 - 2 = \\mathbf{2\\text{ hôtes utiles}}$ par sous-réseau (parfait pour une liaison point-à-point routeur-modem).
-            * **Plan d'adressage détaillé** :
-              * Sous-réseau 0 : `172.16.88.0/30` | Hôtes : `172.16.88.1` et `172.16.88.2` | Broadcast : `172.16.88.3`.
-              * Sous-réseau 1 : `172.16.88.4/30` | Hôtes : `172.16.88.5` et `172.16.88.6` | Broadcast : `172.16.88.7`.
-              * Sous-réseau 63 : `172.16.88.252/30` | Hôtes : `172.16.88.253` et `172.16.88.254` | Broadcast : `172.16.88.255`.
-            """)
+        st.markdown("#### 🔗 Redirections Directes vers les Cours Associés :")
+        c_r1, c_r2, c_r3, c_r4 = st.columns(4)
+        with c_r1:
+            st.button("📶 Cours Réseaux : Découpage /30", on_click=nav_go, args=("reseaux",), key="btn_red_23_res", use_container_width=True)
+        with c_r2:
+            st.button("🛡️ Cours Cybersécurité : VPN IPsec", on_click=nav_go, args=("cyber",), key="btn_red_23_vpn", use_container_width=True)
+        with c_r3:
+            st.button("💻 Cours Programmation : Sockets C++", on_click=nav_go, args=("prog",), key="btn_red_23_prog", use_container_width=True)
+        with c_r4:
+            st.button("🧮 Lab Subnetting & Calculs", on_click=nav_go, args=("calculs",), key="btn_red_23_calc", use_container_width=True)
 
-        with st.expander("Protocoles Série, Sockets C++ & Protocole ALPHA"):
-            st.markdown(r"""
-            * **Format de trame ALPHA** :
-              * `[SOH]` (Start of Header) + Code Type + Adresse Panneau + `[STX]` (Start of Text) + Données affichées + `[ETX]` (End of Text) + Checksum.
-            * **Programmation réseau C++** :
-              * Utilisation de classes de sockets TCP en mode non bloquant pour gérer les connexions simultanées vers les différents panneaux sans geler l'interface graphique de la mairie.
-            """)
+        t_23_cours, t_23_quiz, t_23_fc, t_23_pdf = st.tabs([
+            "📖 Sujet & Corrigé Détaillé (Découpage /30 & Sockets)",
+            "✍️ QCM d'Auto-Évaluation 2023",
+            "🗂️ Flashcards Réflexes 2023",
+            "📄 Sujet PDF Original (Liseuse)"
+        ])
 
-        st.markdown("---")
-        with st.expander("📄 Consulter le Sujet PDF Original 2023 dans la Liseuse", expanded=False):
+        with t_23_cours:
+            with st.expander("Q6 à Q8 — Découpage Réseau de l'APN Privé en 64 Sous-Réseaux", expanded=True):
+                st.markdown(r"""
+                * **Problématique réseau** : Pour isoler chaque panneau et son modem, l'opérateur doit créer **64 sous-réseaux** à partir de la plage .
+                * **Calcul du masque** :
+                  * Pour 64 sous-réseaux : ^N \ge 64 \Rightarrow N = 6$ bits empruntés sur la partie hôte.
+                  * Nouveau préfixe CIDR : 4 + 6 = \mathbf{/30}$.
+                  * Masque décimal pointé : $\mathbf{255.255.255.252}$.
+                * **Capacité d'hôtes** :
+                  * Bits restants pour les hôtes : 2 - 30 = 2$ bits.
+                  * Nombre d'adresses utiles : ^2 - 2 = \mathbf{2	ext{ hôtes utiles}}$ par sous-réseau (parfait pour une liaison point-à-point routeur-modem).
+                * **Plan d'adressage détaillé** :
+                  * Sous-réseau 0 :  | Hôtes :  et  | Broadcast : .
+                  * Sous-réseau 1 :  | Hôtes :  et  | Broadcast : .
+                  * Sous-réseau 63 :  | Hôtes :  et  | Broadcast : .
+                """)
+
+            with st.expander("Protocoles Série, Sockets C++ & Protocole ALPHA"):
+                st.markdown(r"""
+                * **Format de trame ALPHA** :
+                  *  (Start of Header) + Code Type + Adresse Panneau +  (Start of Text) + Données affichées +  (End of Text) + Checksum.
+                * **Programmation réseau C++** :
+                  * Utilisation de classes de sockets TCP en mode non bloquant pour gérer les connexions simultanées vers les différents panneaux sans geler l'interface graphique de la mairie.
+                """)
+
+        with t_23_quiz:
+            st.markdown("### ✍️ QCM d'Auto-Évaluation Officiel — Session 2023")
+            q23_1 = st.radio("1. Combien d'adresses IP utilisables contient un sous-réseau en /30 ?",
+                             ["2 adresses", "4 adresses", "6 adresses", "1 adresse"], key="q23_q1")
+            q23_2 = st.radio("2. Quel est le masque décimal pointé correspondant au préfixe /30 ?",
+                             ["255.255.255.252", "255.255.255.248", "255.255.255.240", "255.255.255.0"], key="q23_q2")
+            if st.button("Valider mon QCM Session 2023", key="btn_val_2023"):
+                s23 = 0
+                if "2 adresses" in q23_1: s23 += 1
+                if "255.255.255.252" in q23_2: s23 += 1
+                pts = s23 * 15
+                add_user_points(pts, "qcm_e4_2023", domain="Réseaux & Télécoms")
+                save_score(s23, 2, {"Réseaux": s23}, quiz_name="QCM E4 2023 PML")
+                st.success(f"Score : {s23} / 2 (+{pts} XP) !")
+
+        with t_23_fc:
+            st.markdown("### 🗂️ Flashcards Réflexes Spécifiques — Session 2023")
+            fc_23 = [
+                ("Sous-réseau /30 en interconnexion", "Un /30 (masque 255.255.255.252) fournit exactement 2 adresses hôtes utiles (2^2 - 2 = 2), idéal pour une liaison point-à-point sans gaspillage."),
+                ("Trame série protocole ALPHA", "[SOH] en-tête + adresse + [STX] début de texte + message + [ETX] fin de texte + checksum de contrôle d'intégrité.")
+            ]
+            for idx_f, (recto, verso) in enumerate(fc_23):
+                with st.expander(f"📌 Flashcard #{idx_f+1} : {recto}"):
+                    st.info(f"💡 **Réponse / Règle d'Examen :** {verso}")
+
+        with t_23_pdf:
+            st.markdown("### 📄 Sujet PDF Officiel 2023 : Panneaux PML Oyonnax")
             st.caption("Document officiel : <code>16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf</code>")
             render_pdf_viewer(default_filename="16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf", suggested_filename="16454-bts-sn-2023-e4-metropole-sujet-professionnel-snir.pdf", title="Liseuse Sujet 2023", key_prefix="pdf_session_2023")
 
-    # =========================================================================
-    # 5. ÉPREUVE BLANCHE AEROGUARD (6H / 100 PTS)
-    # =========================================================================
+
     elif "AeroGuard" in tab_e4_sel:
         st.subheader("🛡️ Sujet Blanc E4 Complet : Système 'AeroGuard' (6 h · 100 points)")
         st.markdown(r"""
@@ -5665,6 +5861,17 @@ def render_page_annales_e4_integrales():
             Ce sujet inédit synthétise 100% des exigences des référentiels 2025/2026 : <b>70 points d'Informatique & Réseaux</b> et <b>30 points de Physique Appliquée</b>.</p>
         </div>
         """, unsafe_allow_html=True)
+
+        st.markdown("#### 🔗 Redirections Directes vers les Cours Associés :")
+        c_r1, c_r2, c_r3, c_r4 = st.columns(4)
+        with c_r1:
+            st.button("📐 Modélisation SysML & UML", on_click=nav_go, args=("uml",), key="btn_red_aero_uml", use_container_width=True)
+        with c_r2:
+            st.button("📶 Découpage VLSM & Pare-feu", on_click=nav_go, args=("reseaux",), key="btn_red_aero_res", use_container_width=True)
+        with c_r3:
+            st.button("💻 C++ Big-Endian & REST", on_click=nav_go, args=("prog",), key="btn_red_aero_prog", use_container_width=True)
+        with c_r4:
+            st.button("🛡️ RGPD & Hachage Argon2id", on_click=nav_go, args=("cyber",), key="btn_red_aero_cyb", use_container_width=True)
 
         col_ag1, col_ag2 = st.columns(2)
         with col_ag1:
@@ -5692,10 +5899,28 @@ def render_page_annales_e4_integrales():
               * Bilan LoRa 868 MHz : $P_{RX} = -98\text{ dBm}$, sensibilité $-120\text{ dBm} \Rightarrow$ marge de réception confortable de $+22\text{ dB}$.
             """)
 
-    # =========================================================================
-    # 6. GUIDE MÉTHODOLOGIQUE & BARÈMES E4
-    # =========================================================================
-            st.markdown("---")
+        st.markdown("### ✍️ QCM d'Auto-Évaluation — Sujet Blanc AeroGuard")
+        qag_1 = st.radio("1. Pour 50 hôtes, quel est le préfixe CIDR minimal en VLSM ?", ["/26", "/27", "/28", "/25"], key="qag_q1")
+        qag_2 = st.radio("2. Quel algorithme l'ANSSI recommande-t-elle pour stocker des mots de passe ?", ["MD5", "Argon2id ou bcrypt", "AES-256", "Base64"], key="qag_q2")
+        if st.button("Valider mon QCM AeroGuard", key="btn_val_ag"):
+            sag = 0
+            if qag_1 == "/26": sag += 1
+            if "Argon2id" in qag_2: sag += 1
+            pts = sag * 15
+            add_user_points(pts, "qcm_e4_aeroguard", domain="Modélisation SysML & E6")
+            save_score(sag, 2, {"UML": sag}, quiz_name="QCM AeroGuard")
+            st.success(f"Score : {sag} / 2 (+{pts} XP) !")
+
+        st.markdown("### 🗂️ Flashcards Réflexes Spécifiques — AeroGuard")
+        fc_ag = [
+            ("Hachage sécurisé des mots de passe", "Jamais en clair, jamais de chiffrement réversible : utiliser un hachage lent avec sel cryptographique (Argon2id ou bcrypt)."),
+            ("Calcul de quantum CAN", "q = Vref / (2^n - 1). Pour 12 bits sous 3,3 V -> q = 3,3 / 4095 ≈ 0,806 mV.")
+        ]
+        for idx_f, (recto, verso) in enumerate(fc_ag):
+            with st.expander(f"📌 Flashcard #{idx_f+1} : {recto}"):
+                st.info(f"💡 **Réponse / Règle d'Examen :** {verso}")
+
+        st.markdown("---")
         with st.expander("📄 Consulter le Sujet PDF AeroGuard dans la Liseuse", expanded=False):
             render_pdf_viewer(title="Liseuse Sujet Blanc AeroGuard", key_prefix="pdf_session_blanc")
 
@@ -5721,6 +5946,8 @@ def render_page_annales_e4_integrales():
         4. **En cybersécurité**, bannir les termes vagues : citer explicitement la méthode ANSSI (EBIOS RM), le hachage sécurisé (Argon2id, SHA-256) et les VLANs étanches.
         5. **Ne jamais laisser une question sans réponse** : même partielle, une démarche logique rapporte des points au barème.
         """)
+
+
 
 
 def render_home():
