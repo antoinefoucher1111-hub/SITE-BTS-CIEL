@@ -16,21 +16,17 @@ st.markdown(r'''<style>
 /* ───────── Palette (change une couleur ici, elle change partout) ───────── */
 :root {
     --bg: #000000;
-    --sidebar: #050506;
     --surface: #0b0b0d;
     --surface-2: #131316;
     --line: rgba(255, 255, 255, 0.08);
     --line-strong: rgba(255, 255, 255, 0.16);
     --text: #f5f5f7;
-    --text-2: #d4d4d8;
     --muted: #8e8e96;
     --faint: #7d7d84;
     --red: #ff453a;
     --blue: #4974ff;
     --yellow: #ffcc33;
     --green: #30d158;
-    --warn: #ffcc33;
-    --violet: #bf5af2;
     --grad: linear-gradient(90deg, #ff453a 0%, #3d6bff 100%);
     --radius: 14px;
     /* Typographie : 8 rôles (étape 6) */
@@ -57,24 +53,31 @@ html, body, .stApp, [class*="css"], .stMarkdown, p, li, label, input, textarea, 
 code, pre, .terminal-body { font-family: 'JetBrains Mono', monospace !important; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #222226; border-radius: 4px; }
 ::selection { background: rgba(61, 107, 255, 0.35); }
 
 header[data-testid="stHeader"] { background: transparent !important; }
 [data-testid="stDecoration"] { display: none !important; }
 .block-container { padding-top: 2.6rem !important; padding-bottom: 4rem !important; max-width: 1180px !important; }
 
+<<<<<<< HEAD
 h1, h2, h3, h4 { color: var(--text) !important; letter-spacing: var(--ls-title); font-weight: 800 !important; }
 h2 { font-size: var(--fs-2xl) !important; }
 h3 { font-size: var(--fs-xl) !important; }
 p, li { color: var(--text-2); line-height: var(--lh-body); }
+=======
+h1, h2, h3, h4 { color: var(--text) !important; letter-spacing: -0.03em; font-weight: 800 !important; }
+h2 { font-size: 1.7rem !important; }
+h3 { font-size: 1.3rem !important; }
+p, li { color: #d4d4d8; line-height: 1.65; }
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 a { color: var(--blue) !important; text-decoration: none !important; }
 a:hover { text-decoration: underline !important; }
 hr { border-color: var(--line) !important; margin: 1.6rem 0 !important; }
 strong, b { color: var(--text); }
 
 /* ───────── Barre latérale ───────── */
-[data-testid="stSidebar"] { background: var(--sidebar) !important; border-right: 1px solid var(--line) !important; }
+[data-testid="stSidebar"] { background: #050506 !important; border-right: 1px solid var(--line) !important; }
 [data-testid="stSidebar"] .block-container, [data-testid="stSidebarContent"] { padding-top: 1.2rem !important; }
 [data-testid="stSidebar"] hr { margin: 0.9rem 0 !important; }
 
@@ -154,7 +157,11 @@ strong, b { color: var(--text); }
 .action .d { font-size: var(--fs-sm); color: var(--muted); margin-top: 4px; line-height: var(--lh-snug); }
 
 .mastery-row { display: grid; grid-template-columns: 210px 1fr 48px; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+<<<<<<< HEAD
 .mastery-row .n { font-size: var(--fs-sm); color: var(--text-2); }
+=======
+.mastery-row .n { font-size: 0.9rem; color: #d4d4d8; }
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 .mastery-row .b { height: 6px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
 .mastery-row .b i { display: block; height: 100%; background: var(--grad); border-radius: 6px; }
 .mastery-row .p { text-align: right; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -177,7 +184,7 @@ strong, b { color: var(--text); }
 }
 .ciel-card:hover { border-color: var(--line-strong) !important; transform: none !important; }
 .ciel-card h3, .ciel-card h4, .card-header h3 { color: var(--text) !important; margin-top: 0 !important; }
-.ciel-card p, .ciel-card li, .ciel-card span, .ciel-card td { color: var(--text-2) !important; }
+.ciel-card p, .ciel-card li, .ciel-card span, .ciel-card td { color: #c7c7cc !important; }
 .ciel-card b, .ciel-card strong { color: var(--text) !important; }
 
 .stat-box { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: var(--radius) !important;
@@ -188,14 +195,13 @@ strong, b { color: var(--text); }
 
 .terminal-header { background: var(--surface-2) !important; border: 1px solid var(--line) !important; border-bottom: none !important;
     border-radius: 10px 10px 0 0 !important; padding: 9px 14px !important; }
-.terminal-body, .stCodeBlock, pre { --text: #f5f5f7; --text-2: #d4d4d8; --muted: #8e8e96; --blue: #64a0ff; --green: #30d158; --red: #ff6961; --warn: #ffcc33; --violet: #bf5af2; }
-.terminal-body { background: #0b0b0d !important; border: 1px solid var(--line) !important; border-radius: 0 0 10px 10px !important; color: #d4d4d8 !important; }
+.terminal-body { background: #050506 !important; border: 1px solid var(--line) !important; border-radius: 0 0 10px 10px !important; color: #d4d4d8 !important; }
 .dot-red { background: var(--red) !important; box-shadow: none !important; }
 .dot-yellow { background: var(--yellow) !important; box-shadow: none !important; }
 .dot-green { background: var(--green) !important; box-shadow: none !important; }
 .flashcard-q-text { color: var(--text) !important; }
 .flashcard-a-box { background: var(--surface-2) !important; border: 1px solid var(--line) !important; border-radius: 10px !important; }
-.flashcard-a-box p, .flashcard-a-box span, .flashcard-a-box div, .flashcard-a-box b { color: var(--text-2) !important; }
+.flashcard-a-box p, .flashcard-a-box span, .flashcard-a-box div, .flashcard-a-box b { color: #d4d4d8 !important; }
 
 /* ───────── Composants Streamlit ───────── */
 .stTabs [data-baseweb="tab-list"] { gap: 22px; border-bottom: 1px solid var(--line); background: transparent !important; padding: 0 !important; }
@@ -215,12 +221,11 @@ strong, b { color: var(--text); }
 }
 [data-testid="stMain"] .stButton > button[kind="primary"], .stFormSubmitButton > button[kind="primary"], .stLinkButton > a[kind="primary"],
 [data-testid="stMain"] [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] {
-    background: var(--text) !important; color: var(--bg) !important; border-color: var(--text) !important;
+    background: var(--text) !important; color: #000 !important; border-color: var(--text) !important;
 }
 [data-testid="stMain"] .stButton > button[kind="primary"] p, .stFormSubmitButton > button[kind="primary"] p,
-[data-testid="stMain"] [data-testid="stBaseButton-primary"] p, .main [data-testid="stBaseButton-primary"] p,
-[data-testid="stBaseButton-primaryFormSubmit"] p { color: var(--bg) !important; }
-[data-testid="stMain"] .stButton > button[kind="primary"]:hover, [data-testid="stBaseButton-primaryFormSubmit"]:hover { opacity: 0.85; }
+[data-testid="stBaseButton-primary"] p, [data-testid="stBaseButton-primaryFormSubmit"] p { color: #000 !important; }
+[data-testid="stMain"] .stButton > button[kind="primary"]:hover, [data-testid="stBaseButton-primaryFormSubmit"]:hover { background: #d4d4d8 !important; }
 
 [data-testid="stExpander"] details { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: 12px !important; }
 [data-testid="stExpander"] summary:hover { color: var(--text) !important; }
@@ -232,7 +237,7 @@ strong, b { color: var(--text); }
 
 [data-testid="stAlert"] { border-radius: 12px !important; border: 1px solid var(--line) !important; }
 [data-testid="stAlert"] > div { background: transparent !important; }
-[data-testid="stAlertContentSuccess"], [data-testid="stAlertContentError"], [data-testid="stAlertContentInfo"], [data-testid="stAlertContentWarning"] { color: var(--text) !important; }
+[data-testid="stAlertContentSuccess"], [data-testid="stAlertContentError"], [data-testid="stAlertContentInfo"], [data-testid="stAlertContentWarning"] { color: #e4e4e7 !important; }
 div[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) { background: rgba(48, 209, 88, 0.07) !important; border-left: 3px solid var(--green) !important; }
 div[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) { background: rgba(255, 69, 58, 0.07) !important; border-left: 3px solid var(--red) !important; }
 div[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) { background: rgba(61, 107, 255, 0.07) !important; border-left: 3px solid var(--blue) !important; }
@@ -248,6 +253,7 @@ div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) { backgrou
 .stCodeBlock, pre { border-radius: 10px !important; border: 1px solid var(--line) !important; background: #08080a !important; }
 [data-testid="stCaptionContainer"], .stCaption { color: var(--faint) !important; }
 
+<<<<<<< HEAD
 
 /* ───────── v33 : tableaux, stats, classement, thème ───────── */
 .ciel-table-wrap { border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; margin: 4px 0 16px 0; background: var(--surface); }
@@ -517,6 +523,8 @@ table.board td:first-child { width: 42px; text-align: center; }
     .stApp .katex-display > .katex { display: block; }
 }
 
+=======
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 /* ───────── Téléphone ───────── */
 @media (max-width: 760px) {
     .block-container { padding-left: 1rem !important; padding-right: 1rem !important; padding-top: 3.2rem !important; }
@@ -550,6 +558,7 @@ USERS_FILE = 'users_db_v2.json'
 
 DEFAULT_USER = 'Invité BTS CIEL'
 
+<<<<<<< HEAD
 # ══════════════════════════════════════════════════════════════════════════════
 # V33 — STOCKAGE DES PROFILS
 # - Si des identifiants Supabase sont dans les « Secrets » de Streamlit, les comptes
@@ -761,13 +770,26 @@ def _essai_reussi(cle):
     _limiteur().succes(cle)
 
 
+=======
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 def get_current_user_name():
     return st.session_state.get('current_user', DEFAULT_USER)
 
+def load_users():
+    if os.path.exists(USERS_FILE):
+        try:
+            with open(USERS_FILE, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except Exception:
+            return {}
+    return {}
 
-def is_guest():
-    return st.session_state.get('current_user', DEFAULT_USER) == DEFAULT_USER
-
+def save_users(db):
+    try:
+        with open(USERS_FILE, 'w', encoding='utf-8') as f:
+            json.dump(db, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
 
 def create_default_user_data(username="Invité BTS CIEL", role="Candidat Option A"):
     return {
@@ -789,19 +811,14 @@ def create_default_user_data(username="Invité BTS CIEL", role="Candidat Option 
         },
         'completed_activities': {},
         'badges': [],
-        'notes': 'Objectif : réussir le BTS CIEL Option A.',
-        'prefs': {},
-        'public': False,
+        'notes': 'Objectif : réussir le BTS CIEL Option A.'
     }
 
 
 def _repair_user_data(data, username, role='Candidat Option A'):
     """Répare les profils enregistrés dans un ancien format (v30 : {'role', 'progress'})."""
     if isinstance(data, dict) and 'points' not in data and isinstance(data.get('progress'), dict):
-        pwd = data.get('_pwd')
         data = data['progress']
-        if pwd:
-            data['_pwd'] = pwd
     base = create_default_user_data(username, role)
     if not isinstance(data, dict):
         return base
@@ -810,71 +827,35 @@ def _repair_user_data(data, username, role='Candidat Option A'):
     data['username'] = username
     return data
 
-
-def _forget_session_state():
-    for k in [k for k in st.session_state.keys() if str(k).startswith(('v31_', 'v32_', 'v33_')) and k != 'v31_seed']:
-        del st.session_state[k]
-    for k in ('fc_mastered', 'fc_idx', 'active_quiz', 'quiz_answers', 'quiz_submitted'):
-        st.session_state.pop(k, None)
-
-
-def _activate_profile(data):
-    st.session_state.current_user = data['username']
-    st.session_state.user_role = data.get('role', 'Candidat Option A')
-    st.session_state._profile = data
-    st.session_state._profile_uid = _user_id(data['username'])
-    st.session_state.user_progress = data
-    th = (data.get('prefs') or {}).get('theme')
-    if th:
-        # Le sélecteur de thème est déjà affiché à ce moment-là : Streamlit interdit de changer sa valeur.
-        # On la met de côté ; elle est appliquée au début du prochain chargement, avant le sélecteur.
-        st.session_state['_theme_pending'] = th
-    _forget_session_state()
-
-
 def init_user_session():
     if 'current_user' not in st.session_state:
         st.session_state.current_user = DEFAULT_USER
     if 'user_role' not in st.session_state:
         st.session_state.user_role = 'Candidat Option A'
-    if 'user_progress' not in st.session_state or '_profile' not in st.session_state:
-        get_active_user_data()
-
+    if 'user_progress' not in st.session_state:
+        db = load_users()
+        user_data = _repair_user_data(db.get(st.session_state.current_user), st.session_state.current_user)
+        st.session_state.user_progress = user_data
+    if 'cloud_sync_status' not in st.session_state:
+        st.session_state.cloud_sync_status = 'Mode Local Synchrone'
 
 def get_active_user_data():
-    ss = st.session_state
-    u = ss.get('current_user', DEFAULT_USER)
-    ss.setdefault('current_user', u)
-    ss.setdefault('user_role', 'Candidat Option A')
-    uid = _user_id(u)
-    if ss.get('_profile') is not None and ss.get('_profile_uid') == uid:
-        return ss._profile
-    if u == DEFAULT_USER:
-        data = create_default_user_data(DEFAULT_USER)      # invité : rien n'est enregistré sur le serveur
-    else:
-        ok, raw = _store_call(get_store().get, uid)
-        data = _repair_user_data(raw, u, ss.get('user_role', 'Candidat Option A'))
-    ss._profile = data
-    ss._profile_uid = uid
-    ss.user_progress = data
-    return data
-
-
-def _leaderboard_summary(d):
-    try:
-        ok_n = sum(v[0] for v in d.get('qstats', {}).values())
-        tot = sum(v[1] for v in d.get('qstats', {}).values())
-        exams = [20 * h['score'] / max(1, h['total']) for h in d.get('history', []) if str(h.get('quiz', '')).startswith('Examen blanc')]
-        return {'name': d['username'], 'xp': int(d.get('points', 0)), 'streak': serie_de_jours(d),
-                'answered': tot, 'rate': round(100 * ok_n / tot) if tot else None,
-                'best_exam': round(max(exams), 1) if exams else None,
-                'vocab': sum(1 for v in d.get('vocab', {}).values() if v[0] >= 4),
-                'updated': datetime.now().strftime('%Y-%m-%d')}
-    except Exception:
-        return None
-
+    init_user_session()
+    u = st.session_state.current_user
+    db = load_users()
+    if u not in db:
+        user_data = create_default_user_data(u, st.session_state.get('user_role', 'Candidat Option A'))
+        db[u] = user_data
+        save_users(db)
+        st.session_state.user_progress = user_data
+        return user_data
+    if 'points' not in db[u] or 'completed_activities' not in db[u] or 'history' not in db[u]:
+        db[u] = _repair_user_data(db[u], u, st.session_state.get('user_role', 'Candidat Option A'))
+        save_users(db)
+    return db[u]
 
 def update_active_user_data(user_data):
+<<<<<<< HEAD
     ss = st.session_state
     u = ss.get('current_user', DEFAULT_USER)
     ss._profile = user_data
@@ -1016,6 +997,14 @@ def account_logout():
     _forget_session_state()
     get_active_user_data()
 
+=======
+    init_user_session()
+    u = st.session_state.current_user
+    db = load_users()
+    db[u] = user_data
+    save_users(db)
+    st.session_state.user_progress = user_data
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
 def add_user_points(points, activity_key, domain=None):
     init_user_session()
@@ -1160,9 +1149,15 @@ def render_10_questions_quiz(category_or_module, quiz_key):
             # Fallback
             questions = (questions + QUIZZES_BANK_10['Suites'])[:10]
 
+<<<<<<< HEAD
     st.markdown(f"<div style='background: var(--surface); border: 1px solid color-mix(in srgb, var(--blue) 20%, transparent); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px;'>"
                 f"<b style='color: var(--blue);'>🎯 Quiz de fin de semaine</b> : 10 questions à choix multiples pour vérifier tes acquis en <b>{category_or_module}</b>. "
                 f"<span style='color: var(--muted); font-size: var(--fs-sm);'>Jusqu'à <b>+50 XP</b> à gagner.</span></div>", unsafe_allow_html=True)
+=======
+    st.markdown(f"<div style='background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px;'>"
+                f"<b style='color: #38bdf8;'>🎯 Questionnaire Certifiant</b> : 10 questions à choix multiples pour valider vos acquis en <b>{category_or_module}</b>. "
+                f"<span style='color: #94a3b8; font-size: 0.85rem;'>Gagnez jusqu'à <b>+50 XP</b> sur votre profil !</span></div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
     user_answers = {}
     for idx, item in enumerate(questions):
@@ -1222,6 +1217,7 @@ def render_page_analyse_scores(embarque=False):
     u_lvl = user_data['level']
     hist = user_data.get('history', [])
 
+<<<<<<< HEAD
     if embarque:
         st.markdown("<div class='sec-title'>Historique, radar et badges</div>", unsafe_allow_html=True)
     else:
@@ -1231,6 +1227,23 @@ def render_page_analyse_scores(embarque=False):
                     f"<div class='stat-box' style='display:inline-block; min-width:170px; text-align:center; margin:0 0 22px 0;'>"
                     f"<div class='stat-number'>{u_pts} XP</div><div class='stat-label'>Total XP acquis</div></div>",
                     unsafe_allow_html=True)
+=======
+    st.markdown(f"""
+    <div class='hero-container'>
+        <div style='display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px;'>
+            <div>
+                <span class='badge badge-blue'>ESPACE PERSONNEL CERTIFIANT</span>
+                <div class='hero-title'>📈 Bilan Analytique & Performances Individuelles</div>
+                <div class='hero-subtitle'>Profil actif : <b style='color:#38bdf8;'>{u_name}</b> ({u_role}) — Grade : <b style='color:#34d399;'>{u_lvl}</b></div>
+            </div>
+            <div style='background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 16px; padding: 14px 20px; text-align: center;'>
+                <div style='font-size: 0.8rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;'>Total XP Acquis</div>
+                <div style='font-size: 2.2rem; font-weight: 800; color: #fb923c;'>{u_pts} <span style='font-size: 1.1rem; color: #cbd5e1;'>XP</span></div>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
     _onglets_an = st.tabs([n for n in [
         "📊 Statistiques & Évolution",
@@ -1298,14 +1311,34 @@ def render_page_analyse_scores(embarque=False):
                     'Statut d\'Acquisition': mention
                 })
             st.dataframe(pd.DataFrame(hist_display), use_container_width=True)
+            st.markdown("<br>", unsafe_allow_html=True)
+            col_rst1, col_rst2 = st.columns([1, 1])
+            with col_rst1:
+                if st.button("🗑️ Réinitialiser mes statistiques de scores", key="btn_tab1_quick_reset"):
+                    user_data['history'] = []
+                    update_active_user_data(user_data)
+                    st.success(f"Statistiques de {u_name} réinitialisées avec succès !")
+                    st.rerun()
+            with col_rst2:
+                if st.button("⚠️ Remise à zéro complète du profil (XP & Compétences)", key="btn_tab1_full_reset"):
+                    clean_prof = create_default_user_data(u_name, u_role)
+                    update_active_user_data(clean_prof)
+                    st.success(f"Profil complet de {u_name} remis à zéro !")
+                    st.rerun()
+
 
         else:
             st.info("Aucun résultat enregistré pour l'instant. Fais un Grand quiz ou un quiz de fin de semaine (page « BTS blanc : programme et planning ») : tes résultats apparaîtront ici.")
             nav_button('quiz', 'Faire un Grand quiz →', primary_if_active=False, key_prefix='hist_vide')
 
     with tab_an2:
+<<<<<<< HEAD
         st.subheader("2. Radar de maîtrise des 7 domaines du BTS CIEL")
         st.markdown("<p class='texte-attenue'>Ce radar est calculé en temps réel d'après tes résultats aux quiz, aux laboratoires pratiques et aux 105 flashcards d'examen.</p>", unsafe_allow_html=True)
+=======
+        st.subheader("2. Radar de Maîtrise des 7 Domaines du BTS CIEL")
+        st.markdown("<p style='color: #94a3b8;'>Ce radar est calculé en temps réel d'après vos résultats aux quiz, aux laboratoires pratiques et aux 105 flashcards d'examen.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         
         mastery = user_data.get('domain_mastery', {
             'Réseaux & Télécoms': 70,
@@ -1351,6 +1384,7 @@ def render_page_analyse_scores(embarque=False):
             strongest_val = mastery[strongest_dom]
             
             st.markdown(f"""
+<<<<<<< HEAD
             <div class='ciel-card' style=' margin-bottom: 14px;'>
                 <h5 style='color: var(--green); margin: 0;'>🌟 Votre Point Fort Majeur</h5>
                 <p style='margin: 4px 0; color: var(--text);'><b>{strongest_dom}</b> : <b>{strongest_val}%</b> de maîtrise.</p>
@@ -1361,6 +1395,18 @@ def render_page_analyse_scores(embarque=False):
                 <h5 style='color: var(--red); margin: 0;'>⚠️ Votre Priorité de Travail Actuelle</h5>
                 <p style='margin: 4px 0; color: var(--text);'><b>{weakest_dom}</b> : <b>{weakest_val}%</b> de maîtrise.</p>
                 <span style='font-size: var(--fs-sm); color: var(--text-2);'>C'est le module où tu as le plus de points à gagner pour le BTS Blanc. Révisez les fiches associées dans le Grand Référentiel !</span>
+=======
+            <div class='ciel-card' style='border-left: 5px solid #34d399 !important; margin-bottom: 14px;'>
+                <h5 style='color: #34d399; margin: 0;'>🌟 Votre Point Fort Majeur</h5>
+                <p style='margin: 4px 0; color: #f8fafc;'><b>{strongest_dom}</b> : <b>{strongest_val}%</b> de maîtrise.</p>
+                <span style='font-size: 0.85rem; color: #94a3b8;'>Vos automatismes sont excellents sur ce pilier. Poursuivez les révisions réflexes.</span>
+            </div>
+            
+            <div class='ciel-card' style='border-left: 5px solid #f43f5e !important;'>
+                <h5 style='color: #f43f5e; margin: 0;'>⚠️ Votre Priorité de Travail Actuelle</h5>
+                <p style='margin: 4px 0; color: #f8fafc;'><b>{weakest_dom}</b> : <b>{weakest_val}%</b> de maîtrise.</p>
+                <span style='font-size: 0.85rem; color: #cbd5e1;'>C'est le module où vous avez le plus de points à gagner pour le BTS Blanc. Révisez les fiches associées dans le Grand Référentiel !</span>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
             </div>
             """, unsafe_allow_html=True)
             
@@ -1393,17 +1439,26 @@ def render_page_analyse_scores(embarque=False):
             with target_col:
                 if is_unlocked:
                     st.markdown(f"""
+<<<<<<< HEAD
                     <div class='ciel-card' style='border: 1px solid var(--green) !important; background: color-mix(in srgb, var(--green) 10%, transparent); text-align: center; padding: 20px 14px;'>
                         <div style='font-size: 2.5rem; margin-bottom: 6px;'>{_sec.echapper(b_info['icon'])}</div>
                         <h4 style='color: var(--green); margin: 0;'>{_sec.echapper(b_info['nom'])}</h4>
                         <p style='font-size: var(--fs-sm); color: var(--text-2); margin: 6px 0;'>{_sec.echapper(b_info['desc'])}</p>
                         <span class='badge badge-emerald'>Débloqué le {_sec.echapper(b_info.get('date', 'Récemment'))}</span>
+=======
+                    <div class='ciel-card' style='border: 1px solid #34d399 !important; background: rgba(6, 78, 59, 0.2); text-align: center; padding: 20px 14px;'>
+                        <div style='font-size: 2.5rem; margin-bottom: 6px;'>{b_info['icon']}</div>
+                        <h4 style='color: #34d399; margin: 0;'>{b_info['nom']}</h4>
+                        <p style='font-size: 0.85rem; color: #cbd5e1; margin: 6px 0;'>{b_info['desc']}</p>
+                        <span class='badge badge-emerald'>Débloqué le {b_info.get('date', 'Récemment')}</span>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
                     </div>
                     """, unsafe_allow_html=True)
                 else:
                     st.markdown(f"""
-                    <div class='ciel-card' style='border: 1px solid var(--line) !important; background: var(--surface); text-align: center; padding: 20px 14px; opacity: 0.6;'>
+                    <div class='ciel-card' style='border: 1px solid rgba(255, 255, 255, 0.08) !important; background: rgba(15, 23, 42, 0.4); text-align: center; padding: 20px 14px; opacity: 0.6;'>
                         <div style='font-size: 2.5rem; margin-bottom: 6px; filter: grayscale(100%);'>{b['icon']}</div>
+<<<<<<< HEAD
                         <h4 style='color: var(--muted); margin: 0;'>{b['nom']}</h4>
                         <p style='font-size: var(--fs-sm); color: var(--muted); margin: 6px 0;'>{b['desc']}</p>
                         <span class='badge' style='background: color-mix(in srgb, var(--muted) 20%, transparent); color: var(--muted); border: 1px solid var(--line-strong);'>🔒 Verrouillé</span>
@@ -1414,6 +1469,107 @@ def render_page_analyse_scores(embarque=False):
         with tab_an4:
             st.markdown("La gestion du compte (connexion, mot de passe, sauvegarde, remise à zéro) se fait maintenant dans **Mon compte**.")
             nav_button('compte', 'Ouvrir Mon compte →', primary_if_active=False, key_prefix='oldscores')
+=======
+                        <h4 style='color: #94a3b8; margin: 0;'>{b['nom']}</h4>
+                        <p style='font-size: 0.85rem; color: #8e8e96; margin: 6px 0;'>{b['desc']}</p>
+                        <span class='badge' style='background: rgba(100, 116, 139, 0.2); color: #94a3b8; border: 1px solid #475569;'>🔒 Verrouillé</span>
+                    </div>
+                    """, unsafe_allow_html=True)
+
+    with tab_an4:
+        st.subheader("4. Gestion Multi-Profils & Synchronisation Cloud")
+        st.markdown("<p style='color: #94a3b8;'>Passez d'un compte étudiant à un autre, sauvegardez votre progression ou restaurez vos scores depuis un autre appareil.</p>", unsafe_allow_html=True)
+        
+        c_u1, c_u2 = st.columns(2)
+        with c_u1:
+            st.markdown("#### 👥 Changer d'Utilisateur ou Créer un Compte")
+            users_db = load_users()
+            all_known = list(users_db.keys())
+            if not all_known:
+                all_known = [DEFAULT_USER]
+            if DEFAULT_USER not in all_known:
+                all_known = [DEFAULT_USER] + all_known
+                
+            cur_idx = all_known.index(u_name) if u_name in all_known else 0
+            selected_existing = st.selectbox("Basculer vers un profil existant :", all_known, index=cur_idx, key="sel_switch_user")
+            
+            if st.button("Charger ce profil", key="btn_switch_profile"):
+                if selected_existing != u_name:
+                    st.session_state.current_user = selected_existing
+                    st.session_state.user_progress = users_db.get(selected_existing, create_default_user_data(selected_existing))
+                    st.session_state.user_role = st.session_state.user_progress.get('role', 'Candidat Option A')
+                    st.success(f"Session basculée sur : {selected_existing} !")
+                    st.rerun()
+
+            st.markdown("---")
+            st.markdown("#### ➕ Créer un Nouveau Profil Étudiant")
+            new_u_name = st.text_input("Nom de l'étudiant ou Pseudo :", placeholder="ex: Thomas_R, Sarah_CIEL...", key="new_u_field")
+            new_u_role = st.selectbox("Spécialité :", ["Candidat Option A (Informatique & Réseaux)", "Candidat Option B (Électronique & Réseaux)", "Enseignant / Tuteur"], key="new_u_role_sel")
+            
+            if st.button("Créer & Activer ce Profil", key="btn_create_new_u"):
+                clean_name = new_u_name.strip()
+                if clean_name:
+                    db = load_users()
+                    if clean_name not in db:
+                        new_data = create_default_user_data(clean_name, new_u_role)
+                        db[clean_name] = new_data
+                        save_users(db)
+                    st.session_state.current_user = clean_name
+                    st.session_state.user_role = new_u_role
+                    st.session_state.user_progress = db[clean_name]
+                    st.success(f"Profil '{clean_name}' créé et activé avec succès !")
+                    st.rerun()
+                else:
+                    st.warning("Veuillez saisir un nom ou pseudo valide.")
+
+        with c_u2:
+            st.markdown("#### ☁️ Sauvegarde Cloud & Export / Import JSON")
+            st.info("Toutes vos données (scores, dates d'examens, progression des flashcards et points XP) sont conservées en local et peuvent être téléchargées sous forme de fichier JSON léger pour être transférées vers un autre PC ou smartphone.")
+            
+            export_payload = {
+                'app': 'BTS_CIEL_Studio_Pro',
+                'version': 'v37',
+                'exported_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+                'user_profile': user_data
+            }
+            st.download_button(
+                label=f"📥 Télécharger ma progression ({u_name}.json)",
+                data=json.dumps(export_payload, ensure_ascii=False, indent=2),
+                file_name=f"bts_ciel_backup_{u_name}_{datetime.now().strftime('%Y%m%d')}.json",
+                mime="application/json",
+                key="btn_download_backup"
+            )
+            
+            st.markdown("---")
+            st.markdown("#### 📤 Restaurer un Profil depuis un fichier JSON")
+            uploaded_backup = st.file_uploader("Importer une sauvegarde (.json) :", type=['json'], key="upload_backup_file")
+            if uploaded_backup is not None:
+                try:
+                    data_imported = json.load(uploaded_backup)
+                    if 'user_profile' in data_imported and 'username' in data_imported['user_profile']:
+                        imported_prof = data_imported['user_profile']
+                        imp_name = imported_prof['username']
+                        db = load_users()
+                        db[imp_name] = imported_prof
+                        save_users(db)
+                        st.session_state.current_user = imp_name
+                        st.session_state.user_progress = imported_prof
+                        st.session_state.user_role = imported_prof.get('role', 'Candidat Option A')
+                        st.success(f"🎉 Profil '{imp_name}' restauré avec succès ! Score et progression actualisés.")
+                        st.rerun()
+                    else:
+                        st.error("Format de sauvegarde invalide (clé 'user_profile' absente).")
+                except Exception as e:
+                    st.error(f"Erreur lors du décodage du fichier : {e}")
+
+            st.markdown("---")
+            st.markdown("#### 🗑️ Zone de Réinitialisation")
+            if st.button("Réinitialiser l'historique de mes scores uniquement", key="btn_reset_my_scores"):
+                user_data['history'] = []
+                update_active_user_data(user_data)
+                st.success("Votre historique de scores a été remis à zéro.")
+                st.rerun()
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
 
 
@@ -1421,8 +1577,13 @@ def render_page_analyse_scores(embarque=False):
 import streamlit as st
 
 def render_extended_lab():
+<<<<<<< HEAD
     page_header('Terminaux de pratique', 'Le laboratoire pratique & simulateurs avancés')
     st.markdown("<p class='texte-attenue'>Exécute et vérifie de vraies commandes sous Cisco IOS, Linux Debian, C++ Debugging, Active Directory PowerShell et IoT Industriel. <i>Les champs sont vides pour tester tes réflexes d'examen : utilise le bouton « Indice » si tu hésites.</i></p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>🧪 Le Laboratoire Pratique & Simulateurs Avancés</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Environnement d'expérimentation interactive : exécutez et validez des commandes réelles sous Cisco IOS, Linux Debian, C++ Debugging, Active Directory PowerShell et IoT Industriel. <i>Les champs sont vierges pour tester vos réflexes d'examen — utilisez le bouton 'Indice' en cas d'hésitation.</i></p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
     t_cisco, t_linux, t_cpp, t_ad, t_iot = st.tabs([
         "📶 1. Cisco IOS switch & routeur",
@@ -1436,8 +1597,13 @@ def render_extended_lab():
     # 1. CISCO IOS TERMINAL LAB
     # =========================================================================
     with t_cisco:
+<<<<<<< HEAD
         st.subheader("📶 Centre de commandes Cisco IOS (épreuves E4 & E5)")
         st.markdown("<p class='texte-attenue'>Simulateur en ligne de commandes avec invite réaliste et validation de conformité syntaxique.</p>", unsafe_allow_html=True)
+=======
+        st.subheader("📶 Centre de Commandes Cisco IOS (Épreuves E4 & E5)")
+        st.markdown("<p style='color:#94a3b8;'>Simulateur en ligne de commandes avec invite réaliste et validation de conformité syntaxique.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         
         cisco_mode = st.selectbox("Choisis l'atelier Cisco :", [
             "Atelier 1 : Configuration VLAN & Mode Accès",
@@ -1680,8 +1846,13 @@ def render_extended_lab():
     # 2. LINUX DEBIAN LAB
     # =========================================================================
     with t_linux:
+<<<<<<< HEAD
         st.subheader("🖥️ Centre de commandes Linux Debian & SysAdmin")
         st.markdown("<p class='texte-attenue'>Simulateur Bash Debian : saisissez les commandes d'administration et de gestion des droits système.</p>", unsafe_allow_html=True)
+=======
+        st.subheader("🖥️ Centre de Commandes Linux Debian & SysAdmin")
+        st.markdown("<p style='color:#94a3b8;'>Simulateur Bash Debian : saisissez les commandes d'administration et de gestion des droits système.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         
         lx_mode = st.selectbox("Choisis l'atelier Linux :", [
             "Atelier 1 : Attribution de Droits Fines (chmod octal & symbolique)",
@@ -1833,8 +2004,13 @@ def render_extended_lab():
     # 3. C++ DEBUGGER & POO LAB
     # =========================================================================
     with t_cpp:
+<<<<<<< HEAD
         st.subheader("💻 Centre de programmation C++ & débogage mémoire")
         st.markdown("<p class='texte-attenue'>Entraîne-toi aux pièges de la mémoire et à la rigueur de la Programmation Orientée Objet en C++.</p>", unsafe_allow_html=True)
+=======
+        st.subheader("💻 Centre de Programmation C++ & Débogage Mémoire")
+        st.markdown("<p style='color:#94a3b8;'>Entraînez-vous aux pièges mémoires et à la rigueur de la Programmation Orientée Objet en C++.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         
         cpp_mode = st.selectbox("Choisis l'exercice C++ :", [
             "Exercice 1 : Libération d'un Tableau Dynamique (new[] vs delete[])",
@@ -1947,8 +2123,13 @@ public:
     # 4. ACTIVE DIRECTORY & POWERSHELL LAB
     # =========================================================================
     with t_ad:
+<<<<<<< HEAD
         st.subheader("🔒 Centre d'administration Active Directory & PowerShell")
         st.markdown("<p class='texte-attenue'>Automatisez l'administration du domaine Windows Server avec les cmdlets ActiveDirectory officielles.</p>", unsafe_allow_html=True)
+=======
+        st.subheader("🔒 Centre d'Administration Active Directory & PowerShell")
+        st.markdown("<p style='color:#94a3b8;'>Automatisez l'administration du domaine Windows Server avec les cmdlets ActiveDirectory officielles.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         
         st.markdown("<div class='terminal-header'><span class='terminal-dot dot-red'></span><span class='terminal-dot dot-yellow'></span><span class='terminal-dot dot-green'></span> &nbsp; PS C:\\Windows\\System32\\WindowsPowerShell\\v1.0></div>", unsafe_allow_html=True)
         
@@ -1979,8 +2160,13 @@ public:
     # 5. IOT INDUSTRIEL, MODBUS & MQTT LAB
     # =========================================================================
     with t_iot:
+<<<<<<< HEAD
         st.subheader("🔌 Centre d'expérimentation IoT industriel & bus de terrain")
         st.markdown("<p class='texte-attenue'>Décode de vraies trames industrielles et configure les communications d'atelier.</p>", unsafe_allow_html=True)
+=======
+        st.subheader("🔌 Centre d'Expérimentation IoT Industriel & Bus de Terrain")
+        st.markdown("<p style='color:#94a3b8;'>Décodez des trames industrielles réelles et configurez les communications d'atelier.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         
         st.markdown("""
 **Analyse de Trame Hexadécimale Modbus RTU (sur liaison série RS-485)** :
@@ -3178,7 +3364,11 @@ import hashlib as _hashlib
 import unicodedata as _ud
 from datetime import date as _date
 
+<<<<<<< HEAD
 APP_VERSION = 'v44'
+=======
+APP_VERSION = 'v43'
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 DATE_BTS_BLANC_DEFAUT = '2026-12-09'
 LEITNER_JOURS = {1: 1, 2: 2, 3: 4, 4: 8, 5: 16}   # boîte -> nombre de jours avant de revoir
 NOUVELLES_CARTES_PAR_JOUR = 15
@@ -3307,23 +3497,21 @@ def _ud_get():
     d.setdefault('days', [])         # jours où l'on a révisé
     d.setdefault('exam_date', DATE_BTS_BLANC_DEFAUT)
     d.setdefault('fc_mastered', [])
+<<<<<<< HEAD
     d.setdefault('activity', {})
     d.setdefault('cstats', {})
     d.setdefault('prefs', {})
     d.setdefault('schema_version', 1)   # v44 : version du format de profil
+=======
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     return d
 
 
-def _mark_day(d, n=1):
+def _mark_day(d):
     t = _iso(_today())
     if t not in d['days']:
         d['days'].append(t)
         d['days'] = d['days'][-400:]
-    act = d.setdefault('activity', {})
-    act[t] = act.get(t, 0) + n
-    if len(act) > 400:
-        for k in sorted(act)[:-400]:
-            del act[k]
 
 
 def serie_de_jours(d):
@@ -3346,9 +3534,6 @@ def record_answers(results):
     d = _ud_get()
     t = _iso(_today())
     for q, ok in results:
-        st_ch = d['cstats'].setdefault(q['chap'] or q['mod'], [0, 0])
-        st_ch[1] += 1
-        st_ch[0] += 1 if ok else 0
         st_mod = d['qstats'].setdefault(q['mod'], [0, 0])
         st_mod[1] += 1
         if ok:
@@ -3371,7 +3556,7 @@ def record_answers(results):
         key = MOD_TO_MASTERY.get(mod)
         if key and tot >= 5:
             d.setdefault('domain_mastery', {})[key] = int(round(100 * ok_n / tot))
-    _mark_day(d, len(results))
+    _mark_day(d)
     update_active_user_data(d)
 
 
@@ -3567,10 +3752,65 @@ def _render_correction(q, choix, numero=None):
 
 
 # ───────────────────────────── PAGE : séance du jour (bandeau d'accueil) ─────────────────────────────
+<<<<<<< HEAD
 # ───────────────────────────── PAGE : révision du jour (flashcards espacées) ─────────────────────────────
 def render_page_revision_du_jour():
     page_header('Séance du jour', 'Répétition espacée : chaque carte revient au moment où tu risques de l\'oublier')
     st.markdown("<p class='texte-attenue'>L'app te représente chaque carte juste avant que tu l'oublies : une carte sue revient dans 1, 2, 4, 8 puis 16 jours. Une carte ratée revient tout de suite.</p>", unsafe_allow_html=True)
+=======
+def render_today_panel():
+    d = _ud_get()
+    due, new, known = srs_counts(d)
+    t = _iso(_today())
+    voc_due = sum(1 for v in d['vocab'].values() if v[1] <= t)
+    voc_known = sum(1 for v in d['vocab'].values() if v[0] >= 4)
+    try:
+        jours = (datetime.strptime(d['exam_date'], '%Y-%m-%d').date() - _today()).days
+    except Exception:
+        jours = None
+    if jours is None:
+        j_txt = '—'
+    elif jours > 0:
+        j_txt = f"J-{jours}"
+    elif jours == 0:
+        j_txt = "Jour J"
+    else:
+        j_txt = "Passé"
+    a_faire = due + min(new, NOUVELLES_CARTES_PAR_JOUR)
+    st.markdown(f"""
+    <div class='ciel-card' style='border-left: 5px solid #fb923c !important;'>
+        <h3 style='color:#fb923c; margin-top:0; font-size:1.25rem;'>📌 Ta séance d'aujourd'hui</h3>
+        <div style='display:flex; flex-wrap:wrap; gap:14px;'>
+            <div class='stat-box' style='flex:1; min-width:140px;'><div class='stat-number'>{j_txt}</div><div class='stat-label'>Avant l'échéance ({d['exam_date']})</div></div>
+            <div class='stat-box' style='flex:1; min-width:140px;'><div class='stat-number'>{a_faire}</div><div class='stat-label'>Flashcards à revoir</div></div>
+            <div class='stat-box' style='flex:1; min-width:140px;'><div class='stat-number'>{len(d['errors'])}</div><div class='stat-label'>Erreurs à corriger</div></div>
+            <div class='stat-box' style='flex:1; min-width:140px;'><div class='stat-number'>{voc_due}</div><div class='stat-label'>Mots d'anglais à revoir</div></div>
+            <div class='stat-box' style='flex:1; min-width:140px;'><div class='stat-number'>{serie_de_jours(d)} 🔥</div><div class='stat-label'>Jours de suite</div></div>
+        </div>
+        <p style='color:#cbd5e1; margin:14px 0 0 0; font-size:0.95rem;'>
+            Ordre conseillé (environ 30 min) : <b>1.</b> Révision du jour → <b>2.</b> Carnet d'erreurs → <b>3.</b> 10 minutes de vocabulaire anglais.
+            Tout est dans le hub <b>🚀 Révision intelligente</b> du menu de gauche.
+            Acquis à ce jour : <b>{known}</b> / {len(FLASHCARDS_DATA)} flashcards et <b>{voc_known}</b> / {VOCAB_TOTAL} mots d'anglais.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+    with st.expander("📅 Changer la date de l'échéance (BTS blanc, épreuve…)"):
+        try:
+            cur = datetime.strptime(d['exam_date'], '%Y-%m-%d').date()
+        except Exception:
+            cur = _today()
+        nd = st.date_input("Date visée :", value=cur, key='v31_exam_date')
+        if st.button("Enregistrer la date", key='v31_exam_date_btn'):
+            d['exam_date'] = _iso(nd)
+            update_active_user_data(d)
+            st.rerun()
+
+
+# ───────────────────────────── PAGE : révision du jour (flashcards espacées) ─────────────────────────────
+def render_page_revision_du_jour():
+    st.markdown("<div class='hero-title'>🧠 Révision du jour — répétition espacée</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>L'app te représente chaque carte juste avant que tu l'oublies : une carte sue revient dans 1, 2, 4, 8 puis 16 jours. Une carte ratée revient tout de suite.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     d = _ud_get()
     t = _iso(_today())
     mods = ['Tous les domaines'] + list(dict.fromkeys(f['module'] for f in FLASHCARDS_DATA))
@@ -3612,7 +3852,11 @@ def render_page_revision_du_jour():
         return
     st.progress(st.session_state.v31_srs_done / max(1, st.session_state.v31_srs_done + len(queue)))
     st.caption(f"Carte en cours — il en reste **{len(queue)}** dans la séance · `{card['module']}` · *{card['chap']}*")
+<<<<<<< HEAD
     st.markdown(f"<div class='ciel-card' ><h3 style='color:var(--blue); margin-top:0;'>❓ Question</h3><p style='font-size:var(--fs-lg); color:var(--text);'>{card['q']}</p></div>", unsafe_allow_html=True)
+=======
+    st.markdown(f"<div class='ciel-card' style='border-left: 6px solid #38bdf8 !important;'><h3 style='color:#38bdf8; margin-top:0;'>❓ Question</h3><p style='font-size:1.15rem; color:#f8fafc;'>{card['q']}</p></div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     st.text_area("✍️ Écris ta réponse (ou dis-la à voix haute) avant de regarder :", key=f"v31_srs_txt_{card['id']}_{st.session_state.v31_srs_done}", height=80)
 
     if not st.session_state.v31_srs_show:
@@ -3621,7 +3865,11 @@ def render_page_revision_du_jour():
             st.rerun()
         return
 
+<<<<<<< HEAD
     st.markdown(f"<div class='ciel-card' ><h3 style='color:var(--green); margin-top:0;'>✅ Réponse attendue</h3><p style='font-size:var(--fs-md); color:var(--text);'>{card['a']}</p></div>", unsafe_allow_html=True)
+=======
+    st.markdown(f"<div class='ciel-card' style='border-left: 6px solid #34d399 !important;'><h3 style='color:#34d399; margin-top:0;'>✅ Réponse attendue</h3><p style='font-size:1.05rem; color:#f8fafc;'>{card['a']}</p></div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     if card.get('note'):
         st.markdown(card['note'])
     if card.get('v_id'):
@@ -3679,8 +3927,13 @@ def _table_par_domaine(results):
 
 
 def render_page_grand_quiz():
+<<<<<<< HEAD
     page_header('Grand quiz')
     st.markdown(f"<p class='texte-attenue'>{len(QUESTION_POOL)} questions réunies (cours, annales, fiches savoir, maths). Les propositions sont mélangées et aucune n'est pré-cochée. Chaque erreur part dans ton carnet d'erreurs.</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>📝 Grand Quiz d'entraînement</div>", unsafe_allow_html=True)
+    st.markdown(f"<p style='color:#94a3b8;'>{len(QUESTION_POOL)} questions réunies (cours, annales, fiches savoir, maths). Les propositions sont mélangées et aucune n'est pré-cochée. Chaque erreur part dans ton carnet d'erreurs.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     c1, c2, c3 = st.columns([1, 1.6, 1.2])
     with c1:
         nb = st.selectbox("Nombre de questions :", [10, 20, 30, 40], key='v31_gq_nb')
@@ -3735,7 +3988,11 @@ def render_page_grand_quiz():
     pct = score / len(qs)
     st.markdown("## 📊 Ton bilan")
     st.progress(pct)
+<<<<<<< HEAD
     st.markdown(f"<div style='font-size:var(--fs-2xl); font-weight:800; color:var(--blue);'>{score} / {len(qs)} — soit {20 * pct:.1f} / 20</div>", unsafe_allow_html=True)
+=======
+    st.markdown(f"<div style='font-size:1.6rem; font-weight:800; color:#38bdf8;'>{score} / {len(qs)} — soit {20 * pct:.1f} / 20</div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     if pct >= 0.8:
         st.success("🏆 Très solide. Passe à l'examen blanc chronométré pour te tester en conditions réelles.")
     elif pct >= 0.5:
@@ -3758,8 +4015,13 @@ def render_page_grand_quiz():
 
 # ───────────────────────────── PAGE : carnet d'erreurs ─────────────────────────────
 def render_page_carnet_erreurs():
+<<<<<<< HEAD
     page_header("Carnet d'erreurs")
     st.markdown("<p class='texte-attenue'>Toutes les questions que tu as ratées sont gardées ici. Une question sort du carnet quand tu la réussis <b>2 fois de suite</b>. C'est la révision la plus rentable : tu ne travailles que ce que tu ne sais pas encore.</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>📕 Carnet d'erreurs</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Toutes les questions que tu as ratées sont gardées ici. Une question sort du carnet quand tu la réussis <b>2 fois de suite</b>. C'est la révision la plus rentable : tu ne travailles que ce que tu ne sais pas encore.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     d = _ud_get()
     errs = [(POOL_BY_ID[i], v) for i, v in d['errors'].items() if i in POOL_BY_ID]
     if not errs:
@@ -3830,8 +4092,13 @@ def render_page_carnet_erreurs():
 def _countdown_html(fin_ts):
     reste = max(0, int(fin_ts - _time.time()))
     return f"""
+<<<<<<< HEAD
     <div id='v31cd' style='font-family: monospace; font-size: var(--fs-2xl); font-weight: 700; color: {theme_color('--warn')}; background: {theme_color('--surface')};
          border: 1px solid {theme_color('--warn')}; border-radius: 12px; padding: 10px 16px; text-align: center;'>⏱️ --:--</div>
+=======
+    <div id='v31cd' style='font-family: monospace; font-size: 1.5rem; font-weight: 700; color: #fb923c; background: #0d1324;
+         border: 1px solid rgba(251,146,60,0.4); border-radius: 12px; padding: 10px 16px; text-align: center;'>⏱️ --:--</div>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     <script>
       var r = {reste};
       function tick() {{
@@ -3846,8 +4113,13 @@ def _countdown_html(fin_ts):
 
 
 def render_page_examen_blanc():
+<<<<<<< HEAD
     page_header('Examen blanc chronométré')
     st.markdown("<p class='texte-attenue'>Conditions d'épreuve : temps limité, aucune aide, aucune correction avant la fin. Tu obtiens une note sur 20 et le détail par domaine.</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>⏱️ Examen blanc chronométré</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Conditions d'épreuve : temps limité, aucune aide, aucune correction avant la fin. Tu obtiens une note sur 20 et le détail par domaine.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     ex = st.session_state.get('v31_exam')
 
     if not ex:
@@ -4014,8 +4286,13 @@ def _vocab_pick(d, words, n):
 
 
 def render_page_vocabulaire():
+<<<<<<< HEAD
     page_header('Vocabulaire anglais', 'Vocabulaire anglais BTS — entraînement')
     st.markdown(f"<p class='texte-attenue'>Les {VOCAB_TOTAL} mots de ton glossaire Vocabulaire_BTS, rangés en {len(VOCAB_BTS)} thèmes. L'app retient ce que tu sais et te repose en priorité les mots qui ne rentrent pas.</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>🇬🇧 Vocabulaire anglais BTS — entraînement</div>", unsafe_allow_html=True)
+    st.markdown(f"<p style='color:#94a3b8;'>Les {VOCAB_TOTAL} mots de ton glossaire Vocabulaire_BTS, rangés en {len(VOCAB_BTS)} thèmes. L'app retient ce que tu sais et te repose en priorité les mots qui ne rentrent pas.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     d = _ud_get()
 
     c1, c2 = st.columns([2, 1])
@@ -4073,13 +4350,21 @@ def render_page_vocabulaire():
             w = VOCAB_BY_ID[vq[0]]
             recto, verso = (w['en'], w['fr']) if en2fr else (w['fr'], w['en'])
             st.caption(f"Il reste {len(vq)} cartes · thème : {VOCAB_BTS[w['t']]['t']}")
+<<<<<<< HEAD
             st.markdown(f"<div class='ciel-card' style='text-align:center; padding:34px !important;'><div style='font-size:var(--fs-2xl); font-weight:800; color:var(--text);'>{recto}</div></div>", unsafe_allow_html=True)
+=======
+            st.markdown(f"<div class='ciel-card' style='text-align:center; padding:34px !important;'><div style='font-size:1.7rem; font-weight:800; color:#f8fafc;'>{recto}</div></div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
             if not st.session_state.v31_vc_show:
                 if st.button("Retourner la carte", key='v31_vc_flip', type='primary', use_container_width=True):
                     st.session_state.v31_vc_show = True
                     st.rerun()
             else:
+<<<<<<< HEAD
                 st.markdown(f"<div class='ciel-card' style='text-align:center;'><div style='font-size:var(--fs-2xl); font-weight:700; color:var(--green);'>{verso}</div></div>", unsafe_allow_html=True)
+=======
+                st.markdown(f"<div class='ciel-card' style='text-align:center; border-left:6px solid #34d399 !important;'><div style='font-size:1.5rem; font-weight:700; color:#34d399;'>{verso}</div></div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
                 if VOCAB_NOTES.get(w['en']):
                     st.warning(f"⚠️ {VOCAB_NOTES[w['en']]}")
                 k1, k2 = st.columns(2)
@@ -4267,8 +4552,13 @@ for _q in QUIZ_ENONCES:
 
 
 def render_page_decoder_enonces():
+<<<<<<< HEAD
     page_header('Comprendre les énoncés', 'Décoder les énoncés')
     st.markdown("<p class='texte-attenue'>Beaucoup de points se perdent parce qu'on n'a pas compris ce que la question demandait, pas parce qu'on ne savait pas. Chaque verbe d'un sujet d'examen attend une forme de réponse précise.</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>🧩 Décoder les énoncés</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Beaucoup de points se perdent parce qu'on n'a pas compris ce que la question demandait, pas parce qu'on ne savait pas. Chaque verbe d'un sujet d'examen attend une forme de réponse précise.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     t1, t2, t3, t4 = st.tabs(["🔑 Les verbes de consigne", "🪤 Les petits mots pièges", "🧭 Méthode en 4 étapes", "✍️ Je m'entraîne"])
     with t1:
         st.dataframe(pd.DataFrame([{'Quand tu lis…': a, 'Ça veut dire…': b, 'Ce que tu dois écrire': c, 'Exemple': e} for a, b, c, e in VERBES_ENONCE]), use_container_width=True, hide_index=True)
@@ -4320,10 +4610,18 @@ def render_page_decoder_enonces():
 
 # ───────────────────────────── PAGE : formulaire de maths complet ─────────────────────────────
 def render_page_formulaire_maths():
+<<<<<<< HEAD
     page_header('Formulaire complet', 'Maths : formulaire complet & méthodes guidées')
     st.markdown("<p class='texte-attenue'>Tout le programme de maths du BTS CIEL, avec pour chaque chapitre : à quoi ça sert, les formules, et la méthode pas à pas. Les calculs, c'est toi qui les fais.</p>", unsafe_allow_html=True)
     chapitres = ["Nombres complexes", "Matrices", "Dérivation", "Calcul intégral", "Probabilités", "Statistiques",
                  "Trigonométrie & signaux", "Équations différentielles", "Suites numériques", "Exponentielle, logarithme & décibels"]
+=======
+    st.markdown("<div class='hero-title'>📐 Maths : formulaire complet & méthodes guidées</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Tout le programme de maths du BTS CIEL, avec pour chaque chapitre : à quoi ça sert, les formules, et la méthode pas à pas. Les calculs, c'est toi qui les fais.</p>", unsafe_allow_html=True)
+    chapitres = ["Nombres complexes", "Matrices", "Suites numériques", "Dérivation", "Exponentielle, logarithme & décibels",
+                 "Calcul intégral", "Équations différentielles", "Trigonométrie & signaux", "Séries de Fourier & Parseval",
+                 "Probabilités & Fiabilité", "Statistiques"]
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     tabs = st.tabs(chapitres)
 
     with tabs[0]:
@@ -4604,6 +4902,7 @@ NAV = [
         ("seance", "Séance du jour", "🧠 Révision du jour"),
         ("erreurs", "Carnet d'erreurs", "📕 Carnet d'erreurs"),
         ("examen", "Examen blanc chronométré", "⏱️ Examen blanc chronométré"),
+        ("competences", "Bilan compétences & Export IA", "🎯 Bilan Compétences & Diagnostic IA"),
         ("quiz", "Grand quiz", "📝 Grand Quiz d'Examen"),
         ("vocabulaire", "Vocabulaire anglais", "🇬🇧 Vocabulaire anglais BTS"),
         ("flashcards", "Flashcards (parcours libre)", "🗂️ Flashcards Actives"),
@@ -4628,8 +4927,14 @@ NAV = [
         ("fiches", "Fiches savoir N°1 à 12", "📄 Fiches Savoir & Fiches Montage"),
         ("datasheets", "Datasheets & anglais technique", "📄 Datasheets & Fiches Techniques (Composants)"),
     ]),
+<<<<<<< HEAD
     ("Cours · Maths", [
         ("formulaire", "Formulaire complet", "📐 Maths : formulaire complet"),
+=======
+    ("Maths", [
+        ("oral-maths", "Oral Maths E3 (Méthode & 4 Sujets)", "🗣️ Oral de Maths E3 (Méthode & Sujets)"),
+        ("formulaire", "Formulaire complet (11 chapitres)", "📐 Maths : formulaire complet"),
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         ("suites", "Suites", "📊 Mathématiques : Suites Arithmétiques & Géométriques"),
         ("fonctions", "Fonctions, exp & ln", "📈 Mathématiques : Fonctions, Exponentielle & Logarithme"),
     ]),
@@ -4643,10 +4948,16 @@ NAV = [
         ("calculs", "Subnetting & calculs", "🧮 Laboratoire de Calculs (Subnetting & Élec)"),
         ("oscillo", "Oscilloscope", "📺 Lab Oscilloscope & Mesures Physiques"),
         ("kirchhoff", "Kirchhoff & loi d'Ohm", "⚡ Lab Kirchhoff, Ohm & Circuits"),
-        ("uml", "UML & SysML", "📐 Laboratoire UML & SysML"),
+        ("uml", "UML & SysML (Méthode & Cas SmartSerre)", "📐 Laboratoire UML & SysML"),
     ]),
+<<<<<<< HEAD
     ("Épreuves & BTS blanc", [
         ("annales", "Annales 2024 à 2026", "🎯 Annales BTS (2024 & 2025)"),
+=======
+    ("Épreuves E4 · E5 · E6", [
+        ("bts-blanc-2026", "BTS Blanc Complet 2026 (4 Épreuves)", "📋 BTS Blanc Complet 2026 (4 Épreuves)"),
+        ("annales", "Annales E4 & Corrigés (2023-2026 + Blanc)", "🎯 Annales Officielles E4 & Corrigés Détaillés"),
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         ("e5", "Réussir l'E5 (pratique)", "🛠️ Fiches Réussite Épreuve E5 (TP & Pratique)"),
         ("tests-e6", "E6 : qualification & tests", "🧪 Qualification & Tests E6"),
         ("livrables-e6", "E6 : livrables & PVL", "📁 Modèles de Livrables & PVL Épreuve E6"),
@@ -4655,20 +4966,37 @@ NAV = [
         ("revision-totale", "BTS blanc : révision totale", "🎯 Révision Totale BTS Blanc (9-11 Déc)"),
         ("remediation", "BTS blanc : remédiation ciblée", "🎯 Remédiation & Lacunes Ciblées (BTS Blanc)"),
     ]),
+<<<<<<< HEAD
     ("Guide & ressources", [
         ("installer", "Installer l'appli sur ton téléphone", "📱 Installer l'appli"),
         ("methode", "Trouver ta méthode", "🧭 Trouver ta méthode"),
         ("methodes", "Méthodes par matière", "📚 Méthodes par matière"),
         ("ressources", "Vidéos & liens utiles", "📹 Vidéos de Cours"),
+=======
+    ("Planning BTS blanc", [
+        ("planning", "Planning des révisions", "🗓️ Planning Révisions BTS Blanc (9-11 Déc)"),
+        ("semaines", "Programme semaine par semaine", "🗓️ Révision Semaine par Semaine (BTS Blanc)"),
+        ("revision-totale", "Révision totale", "🎯 Révision Totale BTS Blanc (9-11 Déc)"),
+        ("remediation", "Remédiation ciblée", "🎯 Remédiation & Lacunes Ciblées (BTS Blanc)"),
+    ]),
+    ("Suivi & ressources", [
+        ("scores", "Mes scores & mon compte", "📈 Analyse des Scores"),
+        ("videos", "Vidéos de cours", "📹 Vidéos de Cours"),
+        ("liens", "Liens utiles", "🌐 Répertoire des Liens"),
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     ]),
 ]
 
 NAV_ITEMS = {slug: (section, label, key) for section, items in NAV for slug, label, key in items}
+<<<<<<< HEAD
 NAV_OPEN = ("Accueil", "Réviser", "Mon espace", "Guide & ressources")      # sections toujours dépliées dans le menu
 NAV_GROUPES = {"Cours": ("Cours · Informatique", "Cours · Électronique", "Cours · Maths", "Cours · Anglais & CGE")}
 # Anciennes adresses (?p=...) des pages regroupées à l'étape 5 : elles mènent à la page qui les contient
 NAV_ALIAS = {"maths-resume": "formulaire", "anglais-tech": "datasheets", "planning": "semaines", "pcap": "wireshark",
              "scores": "stats", "videos": "ressources", "liens": "ressources"}
+=======
+NAV_OPEN = ("Accueil", "Réviser")      # sections toujours dépliées dans le menu
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
 # Compatibilité : certaines anciennes fonctions lisent encore HUBS_CONFIG
 HUBS_CONFIG = {section: [(label, key) for _s, label, key in items] for section, items in NAV}
@@ -4726,11 +5054,13 @@ def _niveau_suivant(pts):
 
 
 def render_sidebar_header():
-    up = get_active_user_data()
+    up = st.session_state.user_progress
+    u_name = st.session_state.current_user
     pts = int(up.get('points', 0))
     lo, hi = _niveau_suivant(pts)
     pct = int(100 * (pts - lo) / max(1, hi - lo))
     lvl = str(up.get('level', '')).rstrip(' 🎓🛡️⚡💻🚀')
+<<<<<<< HEAD
     st.markdown(f"<div class='nav-brand'><div class='dot'>C</div><div class='name'>CIEL Studio</div><div class='ver'>{APP_VERSION}</div></div>", unsafe_allow_html=True)
     if is_guest():
         st.markdown(f"""<div class='nav-user'><div class='who'>Invité</div>
@@ -4744,6 +5074,17 @@ def render_sidebar_header():
             <div class='bar'><i style='width:{pct}%'></i></div></div>""", unsafe_allow_html=True)
     if st.session_state.get('_store_err'):
         st.warning("Sauvegarde impossible pour l'instant : réessaie dans quelques minutes.", icon="⚠️")
+=======
+    st.markdown(f"""
+    <div class='nav-brand'><div class='dot'>C</div><div class='name'>CIEL Studio</div><div class='ver'>{APP_VERSION}</div></div>
+    <div class='nav-user'>
+        <div class='who'>{u_name}</div>
+        <div class='meta'>{lvl}</div>
+        <div class='xp'><b>{pts} XP</b><span>prochain niveau : {hi}</span></div>
+        <div class='bar'><i style='width:{pct}%'></i></div>
+    </div>
+    """, unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     options = [f"{lab} · {sec}" for _s, (sec, lab, _k) in NAV_ITEMS.items()]
     st.selectbox("Aller à", options, index=None, key='nav_search', placeholder="🔍  Chercher une page…",
                  on_change=_nav_search_cb, label_visibility='collapsed')
@@ -4800,6 +5141,1350 @@ def _action_card(slug, kicker, color, titre, desc, bouton):
     nav_button(slug, bouton, primary_if_active=False, key_prefix='home')
 
 
+
+def render_competencies_and_ai_diagnostic():
+    st.markdown("<div class='hero-title'>🎯 Bilan des Compétences, Réussites & Export Diagnostic IA</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Analysez vos points forts, identifiez vos erreurs précises (lacunes à combler) et générez en un clic un <b>Prompt de Remédiation IA personnalisé</b> à copier-coller dans une IA pour travailler vos points faibles.</p>", unsafe_allow_html=True)
+    
+    user_data = get_active_user_data()
+    u_name = user_data.get('username', 'Candidat BTS CIEL')
+    u_role = user_data.get('role', 'Option A Informatique & Réseaux')
+    
+    # Structure de données pour le diagnostic précis
+    tracking = user_data.setdefault('skills_tracking', {
+        'mastered_skills': {},      # skill_id: {'name': ..., 'domain': ..., 'count': ...}
+        'weaknesses': {},            # skill_id: {'name': ..., 'domain': ..., 'last_error': ..., 'count': ..., 'date': ...}
+        'recent_errors': []         # list of {'question': ..., 'user_ans': ..., 'correct': ..., 'expl': ..., 'domain': ..., 'date': ...}
+    })
+    
+    tab_diag1, tab_diag2, tab_diag3, tab_diag4 = st.tabs([
+        "📊 Tableau de Bord Compétences",
+        "🚨 Points à Revoir & Erreurs Récentes",
+        "🤖 Générateur de Prompt IA (Remédiation)",
+        "⚙️ Paramétrage & Ajout Manuel"
+    ])
+    
+    with tab_diag1:
+        st.subheader("📊 Cartographie des Compétences & Taux de Réussite")
+        
+        # Métriques rapides
+        c_m1, c_m2, c_m3, c_m4 = st.columns(4)
+        mastered_count = len(tracking.get('mastered_skills', {}))
+        weakness_count = len(tracking.get('weaknesses', {}))
+        total_evals = len(user_data.get('history', []))
+        total_xp = user_data.get('points', 0)
+        
+        with c_m1:
+            st.metric("🏆 Notions Validées", f"{mastered_count} compétences")
+        with c_m2:
+            st.metric("⚠️ Points à Revoir", f"{weakness_count} lacunes ciblées")
+        with c_m3:
+            st.metric("📝 Évaluations Complétées", f"{total_evals} sessions")
+        with c_m4:
+            st.metric("⚡ Total Points XP", f"{total_xp} pts")
+            
+        st.markdown("<br>", unsafe_allow_html=True)
+        
+        # Jauges par domaine officiel du BTS CIEL
+        st.markdown("### 📈 Taux de Maîtrise par Domaine d'Épreuve")
+        doms = user_data.get('domain_mastery', {})
+        col_d1, col_d2 = st.columns(2)
+        
+        dom_items = list(doms.items())
+        half = (len(dom_items) + 1) // 2
+        
+        with col_d1:
+            for d_name, pct in dom_items[:half]:
+                color = "#34d399" if pct >= 75 else "#38bdf8" if pct >= 50 else "#fb923c" if pct >= 30 else "#f43f5e"
+                st.markdown(f"""
+                <div style='background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px;'>
+                    <div style='display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;'>
+                        <span style='font-size: 0.9rem; font-weight: 700; color: #f8fafc;'>{d_name}</span>
+                        <span style='font-size: 0.85rem; font-weight: 800; color: {color};'>{pct}%</span>
+                    </div>
+                    <div style='background: rgba(255, 255, 255, 0.1); height: 7px; border-radius: 9999px; overflow: hidden;'>
+                        <div style='background: {color}; height: 100%; width: {pct}%; border-radius: 9999px;'></div>
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+                
+        with col_d2:
+            for d_name, pct in dom_items[half:]:
+                color = "#34d399" if pct >= 75 else "#38bdf8" if pct >= 50 else "#fb923c" if pct >= 30 else "#f43f5e"
+                st.markdown(f"""
+                <div style='background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px;'>
+                    <div style='display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;'>
+                        <span style='font-size: 0.9rem; font-weight: 700; color: #f8fafc;'>{d_name}</span>
+                        <span style='font-size: 0.85rem; font-weight: 800; color: {color};'>{pct}%</span>
+                    </div>
+                    <div style='background: rgba(255, 255, 255, 0.1); height: 7px; border-radius: 9999px; overflow: hidden;'>
+                        <div style='background: {color}; height: 100%; width: {pct}%; border-radius: 9999px;'></div>
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+                
+        st.markdown("---")
+        st.markdown("### ✅ Liste des Compétences Validées (Points Forts)")
+        mastered = tracking.get('mastered_skills', {})
+        if mastered:
+            c_p1, c_p2 = st.columns(2)
+            items_m = list(mastered.items())
+            for i, (s_id, s_info) in enumerate(items_m):
+                col_target = c_p1 if i % 2 == 0 else c_p2
+                with col_target:
+                    st.markdown(f"""
+                    <div style='background: rgba(6, 78, 59, 0.2); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px;'>
+                        <b style='color: #34d399;'>✓ {s_info.get('name', s_id)}</b><br>
+                        <span style='color: #94a3b8; font-size: 0.8rem;'>Domaine : {s_info.get('domain', 'Général')} | Réussi {s_info.get('count', 1)} fois</span>
+                    </div>
+                    """, unsafe_allow_html=True)
+        else:
+            st.info("Aucune compétence marquée comme totalement validée pour le moment. Entraînez-vous sur les quiz et flashcards !")
+            
+    with tab_diag2:
+        st.subheader("🚨 Points à Revoir & Journal des Erreurs Récentes")
+        st.markdown("<p style='color:#94a3b8;'>Ce tableau récapitule vos erreurs exactes lors des derniers tests. C'est la matière première idéale pour cibler votre révision.</p>", unsafe_allow_html=True)
+        
+        weaknesses = tracking.get('weaknesses', {})
+        recent_errs = tracking.get('recent_errors', [])
+        
+        if weaknesses:
+            st.markdown("#### ⚠️ Notions Fragiles Détectées")
+            for w_id, w_info in weaknesses.items():
+                st.markdown(f"""
+                <div style='background: rgba(127, 29, 29, 0.2); border: 1px solid rgba(248, 113, 113, 0.35); border-radius: 12px; padding: 14px 18px; margin-bottom: 12px;'>
+                    <div style='display: flex; justify-content: space-between;'>
+                        <b style='color: #f87171; font-size: 1rem;'>⚠️ {w_info.get('name', w_id)}</b>
+                        <span class='badge badge-rose'>{w_info.get('domain', 'Examen')}</span>
+                    </div>
+                    <div style='color: #cbd5e1; font-size: 0.88rem; margin-top: 6px;'>
+                        <b>Dernière erreur constatée :</b> {w_info.get('last_error', 'Réponse erronée')}
+                    </div>
+                    <div style='color: #94a3b8; font-size: 0.78rem; margin-top: 4px;'>
+                        Fréquence : signalé {w_info.get('count', 1)} fois | Date : {w_info.get('date', 'Récemment')}
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+                
+        if recent_errs:
+            st.markdown("#### 📜 Historique Détaillé des Dernières Questions Ratées")
+            for idx_err, err in enumerate(reversed(recent_errs[-8:])):
+                with st.expander(f"❌ Q : {err.get('question', '')[:75]}... ({err.get('domain', '')})"):
+                    st.markdown(f"**Question complète :**\n{err.get('question')}")
+                    st.markdown(f"<span style='color: #f87171;'>Votre réponse : <b>{err.get('user_ans')}</b></span>", unsafe_allow_html=True)
+                    st.markdown(f"<span style='color: #34d399;'>Bonne réponse : <b>{err.get('correct')}</b></span>", unsafe_allow_html=True)
+                    st.info(f"💡 **Explication / Règle :** {err.get('expl')}")
+                    st.caption(f"Session du : {err.get('date')}")
+        else:
+            if not weaknesses:
+                st.success("🎉 Félicitations ! Aucun point de blocage critique ni erreur récente enregistrée.")
+                
+        if st.button("🗑️ Vider le journal des erreurs", key="btn_clear_errs"):
+            tracking['weaknesses'] = {}
+            tracking['recent_errors'] = []
+            update_active_user_data(user_data)
+            st.success("Journal d'erreurs réinitialisé !")
+            st.rerun()
+
+    with tab_diag3:
+        st.subheader("🤖 Générateur de Prompt de Remédiation pour IA")
+        st.markdown("""
+        <div style='background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px; padding: 18px; margin-bottom: 20px;'>
+            <h4 style='color: #38bdf8; margin: 0;'>💡 Mode d'Emploi pour vous faire aider par une IA</h4>
+            <p style='color: #cbd5e1; font-size: 0.9rem; margin-top: 6px; line-height: 1.6;'>
+                1. Cliquez sur le bouton <b>« Copier le Prompt Diagnostic IA »</b> ci-dessous.<br>
+                2. Collez ce texte dans votre IA préférée (ChatGPT, Claude, Gemini, etc.).<br>
+                3. L'IA recevra la liste exacte de vos points forts, de vos erreurs récentes et de votre profil BTS CIEL, et vous générera automatiquement un <b>cours de rattrapage sur-mesure avec 5 exercices d'entraînement ciblés</b> !
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        # Construction du prompt intelligent
+        weak_list_text = ""
+        for w_id, w_info in tracking.get('weaknesses', {}).items():
+            weak_list_text += f"- {w_info.get('name', w_id)} (Domaine: {w_info.get('domain')}) -> Erreur: {w_info.get('last_error')}\n"
+        
+        if not weak_list_text and tracking.get('recent_errors'):
+            for err in tracking.get('recent_errors')[-5:]:
+                weak_list_text += f"- Sur la question: \"{err.get('question')}\" -> J'ai répondu \"{err.get('user_ans')}\" au lieu de \"{err.get('correct')}\" ({err.get('domain')})\n"
+                
+        if not weak_list_text:
+            weak_list_text = "- Consolidation générale sur le calcul de sous-réseaux VLSM, le chiffrement VPN IPsec/OpenVPN et les classes virtuelles pures en C++.\n"
+            
+        strong_list_text = ""
+        for s_id, s_info in tracking.get('mastered_skills', {}).items():
+            strong_list_text += f"- {s_info.get('name', s_id)} ({s_info.get('domain')})\n"
+        if not strong_list_text:
+            strong_list_text = "- Bases du modèle OSI, permissions Linux de base, structure générale de projet E6.\n"
+            
+        dom_summary = ", ".join([f"{k}: {v}%" for k, v in user_data.get('domain_mastery', {}).items()])
+        
+        prompt_ia = f"""Bonjour, je suis étudiant en 2ème année de BTS CIEL (Cybersécurité, Informatique et réseaux, Électronique), spécialité {u_role}.
+Je prépare mes épreuves d'examen (E4 Épreuve écrite technique, E5 TP Pratique, et E6 Projet).
+
+Voici le bilan exact de mon apprentissage extrait de ma plateforme de révision :
+- Étudiant : {u_name}
+- Taux d'acquisition actuel par domaine : {dom_summary}
+
+✅ MES ACQUIS ET POINTS FORTS :
+{strong_list_text}
+
+🚨 MES ERREURS RÉCENTES ET NOTIONS À REVOIR ABSOLUMENT :
+{weak_list_text}
+
+TES OBJECTIFS PÉDAGOGIQUES :
+1. Analyse mon profil et explique-moi de manière ultra-claire et pédagogique la règle théorique fondamentale derrière mes erreurs (avec analogies et schémas si besoin).
+2. Pour chacune de mes lacunes, rédige un résumé mémo "Règle d'or pour le BTS CIEL".
+3. Propose-moi ensuite un entraînement sur-mesure de 5 questions/exercices progressifs ciblant UNIQUEMENT ces lacunes pour tester si j'ai compris.
+4. Ne me donne pas les réponses tout de suite : attends que je te donne mes propositions pour me corriger pas-à-pas.
+
+Es-tu prêt ? Commence par la synthèse explicative de mes points faibles."""
+
+        st.text_area("📋 Aperçu du Prompt Formaté (Prêt à l'emploi) :", value=prompt_ia, height=280, key="txt_prompt_ia")
+        
+        c_copy1, c_copy2 = st.columns([1, 1])
+        with c_copy1:
+            st.download_button(
+                label="📥 Télécharger le Prompt (fichier .txt)",
+                data=prompt_ia,
+                file_name=f"prompt_diagnostic_ia_{u_name.replace(' ', '_')}.txt",
+                mime="text/plain",
+                key="btn_dl_prompt"
+            )
+        with c_copy2:
+            st.info("💡 Vous pouvez aussi simplement sélectionner le texte ci-dessus et faire `Ctrl+A` puis `Ctrl+C`.")
+
+    with tab_diag4:
+        st.subheader("⚙️ Déclaration Personnalisée de Compétences")
+        st.markdown("<p style='color:#94a3b8;'>Vous pouvez ajouter manuellement une notion que vous maîtrisez ou un sujet sur lequel vous sentez que vous avez des difficultés.</p>", unsafe_allow_html=True)
+        
+        c_add1, c_add2 = st.columns(2)
+        with c_add1:
+            st.markdown("#### ➕ Signaler une Lacune à Revoir")
+            with st.form(key="form_add_weak"):
+                w_name = st.text_input("Intitulé de la notion difficile :", placeholder="ex: Calcul EUI-64 en IPv6, Pointeur unique C++...")
+                w_dom = st.selectbox("Matière associée :", ["Réseaux & Télécoms", "Cybersécurité & Hardening", "Programmation C++/Python", "Linux Debian & AD", "Électronique & Bus", "Maths Appliquées", "Modélisation SysML/E6"])
+                w_desc = st.text_area("Ce qui vous pose problème :", placeholder="ex: Je confonds l'inversion du 7ème bit et l'insertion de FFFE...")
+                submit_w = st.form_submit_button("Ajouter à mes points à revoir")
+                if submit_w and w_name.strip():
+                    wid = f"custom_{len(tracking['weaknesses'])+1}"
+                    tracking['weaknesses'][wid] = {
+                        'name': w_name.strip(),
+                        'domain': w_dom,
+                        'last_error': w_desc.strip() if w_desc.strip() else "Signalé par l'étudiant",
+                        'count': 1,
+                        'date': datetime.now().strftime('%Y-%m-%d')
+                    }
+                    update_active_user_data(user_data)
+                    st.success(f"La notion '{w_name}' a été ajoutée à vos points à revoir !")
+                    st.rerun()
+                    
+        with c_add2:
+            st.markdown("#### 🏆 Valider une Compétence Acquise")
+            with st.form(key="form_add_skill"):
+                s_name = st.text_input("Compétence maîtrisée :", placeholder="ex: Routage statique Cisco, Masques octaux chmod...")
+                s_dom = st.selectbox("Matière :", ["Réseaux & Télécoms", "Cybersécurité & Hardening", "Programmation C++/Python", "Linux Debian & AD", "Électronique & Bus", "Maths Appliquées", "Modélisation SysML/E6"])
+                submit_s = st.form_submit_button("Marquer comme validée")
+                if submit_s and s_name.strip():
+                    sid = f"skill_{len(tracking['mastered_skills'])+1}"
+                    tracking['mastered_skills'][sid] = {
+                        'name': s_name.strip(),
+                        'domain': s_dom,
+                        'count': 1
+                    }
+                    # Retirer des lacunes si présent
+                    for wid, winf in list(tracking['weaknesses'].items()):
+                        if winf.get('name', '').lower() == s_name.strip().lower():
+                            del tracking['weaknesses'][wid]
+                    add_user_points(20, f"skill_{s_name}", s_dom)
+                    st.success(f"Compétence '{s_name}' enregistrée ! (+20 XP)")
+                    st.rerun()
+
+
+# Module de Rendu Analyse des Scores pour BTS CIEL Studio Pro
+import streamlit as st
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+from datetime import datetime
+
+
+
+# -*- coding: utf-8 -*-
+"""
+Module définissant l'Atelier Oral de Mathématiques E3 pour le BTS CIEL
+Issu de la source: [Module Oral & Écrit] Tout le Programme de Maths BTS CIEL (E3)
+"""
+import streamlit as st
+
+def render_page_oral_maths():
+    st.markdown("<div class='hero-title'>🗣️ Oral de Mathématiques E3 (Méthode & 4 Sujets Types)</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Épreuve orale officielle de 1h35 (1h de préparation, 15 min d'exposé, 20 min d'entretien). Méthode pour dépasser 15/20 et 4 sujets types intégralement résolus avec questions pièges du jury.</p>", unsafe_allow_html=True)
+
+    tab_meth, tab_s1, tab_s2, tab_s3, tab_s4 = st.tabs([
+        "📋 1. Format & 7 Réflexes du Jury",
+        "⚡ Sujet 1 : Filtre RC & Complexes",
+        "🛡️ Sujet 2 : Fiabilité & Probas",
+        "📡 Sujet 3 : Fibre & Suites (Python)",
+        "📐 Sujet 4 : Matrices & Signal"
+    ])
+
+    with tab_meth:
+        st.subheader("Format Officiel & Organisation du Temps (1 h 35)")
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            st.markdown("""
+            <div class='ciel-card'>
+                <h4 style='color: #ff453a; margin-top:0;'>⏱️ 1. Préparation (1 h 00)</h4>
+                <ul>
+                    <li>Résolution complète au brouillon.</li>
+                    <li>Vérification calculatrice (mode Radian/Degré) et vérification Python sur seuils.</li>
+                    <li>Plan de tableau en 3 colonnes : Données, Démarche littérale, Calculs & Unités.</li>
+                </ul>
+            </div>
+            """, unsafe_allow_html=True)
+        with c2:
+            st.markdown("""
+            <div class='ciel-card'>
+                <h4 style='color: #3d6bff; margin-top:0;'>🎤 2. Exposé (15 min)</h4>
+                <ul>
+                    <li>Présentation structurée de la démarche sans précipitation.</li>
+                    <li>Formule littérale écrite et encadrée <b>AVANT</b> toute application numérique.</li>
+                    <li>Annonce systématique des unités et interprétation physique du résultat.</li>
+                </ul>
+            </div>
+            """, unsafe_allow_html=True)
+        with c3:
+            st.markdown("""
+            <div class='ciel-card'>
+                <h4 style='color: #30d158; margin-top:0;'>💬 3. Entretien Jury (20 min)</h4>
+                <ul>
+                    <li>Questions de cours fondamentales (définitions, théorèmes).</li>
+                    <li>Variantes de calculs et cas limites ($t \\to +\\infty$, $f \\to 0$).</li>
+                    <li>Liens techniques avec le BTS CIEL (filtres, réseaux, atténuation, boucle Python).</li>
+                </ul>
+            </div>
+            """, unsafe_allow_html=True)
+
+        st.markdown("---")
+        st.subheader("🎯 Les 7 Réflexes pour Dépasser 15/20 à l'Oral")
+        st.markdown("""
+        1. **Formule littérale d'abord** : Écrire toujours la formule avec ses lettres avant de remplacer par les valeurs numériques.
+        2. **Organisation du tableau** : Structurer le tableau en 3 zones propres (*Hypothèses & Schéma* / *Développement mathématique* / *Conclusion & Unité*).
+        3. **Vérification de cohérence** : Une probabilité est toujours dans $[0 ; 1]$, un temps $t > 0$, un gain à la coupure vaut $-3\\text{ dB}$.
+        4. **Justification des théorèmes** : Mentionner l'indépendance des épreuves pour la loi binomiale, le signe de $\\ln(q)$ négatif si $0 < q < 1$, et $\\det(A) \\neq 0$ pour inverser une matrice.
+        5. **Ne jamais rester bloqué** : Si une démonstration résiste, admettre le résultat intermédiaire (« En admettant que $u_n = ...$ ») pour traiter la suite de l'exercice.
+        6. **Verbaliser sa réflexion** : Parler à voix haute pendant les calculs, le jury évalue la démarche scientifique autant que le résultat brut.
+        7. **Traduction algorithmique Python** : Savoir transcrire une recherche de seuil exponentiel ou géométrique en boucle `while` Python.
+        """)
+
+    with tab_s1:
+        st.subheader("Sujet Oral 1 — Filtre Passe-Bas RC & Analyse Complexe")
+        st.markdown(r"""
+**Énoncé** : Un circuit de conditionnement d'un capteur de température est constitué d'une résistance $R = 10\text{ k}\Omega$ et d'un condensateur $C = 100\text{ nF}$.
+1. Calculer la constante de temps $\tau = RC$. Exprimer la tension aux bornes du condensateur $u_C(t)$ lors d'un échelon de tension $E = 5\text{ V}$.
+2. Déterminer le temps $t_{95}$ nécessaire pour atteindre $95\%$ de la valeur finale.
+3. Exprimer la fonction de transfert complexe $\underline{H}(j\omega) = \frac{1}{1 + jRC\omega}$. Calculer la fréquence de coupure à $-3\text{ dB}$.
+4. Calculer le module et l'argument de $\underline{H}$ à la pulsation de coupure $\omega_0$.
+        """)
+        with st.expander("🔍 Voir le Corrigé Intégral & Les Questions Pièges du Jury", expanded=True):
+            st.markdown(r"""
+* **1. Constante de temps & Réponse indicielle** :
+  $$\tau = R \cdot C = 10 \times 10^3 \times 100 \times 10^{-9} = 10^{-3}\text{ s} = 1\text{ ms}$$
+  $$u_C(t) = E(1 - e^{-t/\tau}) = 5(1 - e^{-1000t})\text{ V}$$
+* **2. Temps à 95%** :
+  $$1 - e^{-t/\tau} = 0,95 \implies e^{-t/\tau} = 0,05 \implies -\frac{t}{\tau} = \ln(0,05) \implies t_{95} = -\tau \ln(0,05) \approx 2,996\tau \approx 3\text{ ms}$$
+* **3. Fréquence de coupure** :
+  $$f_0 = \frac{1}{2\pi RC} = \frac{1}{2\pi \times 10^{-3}} \approx 159,2\text{ Hz}$$
+* **4. À la pulsation $\omega_0 = 1/\tau$** :
+  $$\underline{H}(j\omega_0) = \frac{1}{1 + j} = \frac{1 - j}{2} = 0,5 - 0,5j$$
+  $$|\underline{H}| = \frac{1}{\sqrt{1^2 + 1^2}} = \frac{1}{\sqrt{2}} \approx 0,707 \implies G_{\text{dB}} = 20\log_{10}(1/\sqrt{2}) = -3,01\text{ dB}$$
+  $$\arg(\underline{H}) = -\arg(1 + j) = -\frac{\pi}{4}\text{ rad} = -45^\circ$$
+
+**💬 Questions types posées par le Jury en entretien** :
+- *« Comment retrouver graphiquement $\tau$ sur la courbe d'un oscilloscope ? »*
+  → **Réponse** : Par l'intersection de la tangente à l'origine avec l'asymptote $y = E = 5\text{ V}$, ou par l'abscisse correspondant à $63,2\%$ de la tension maximale ($u_C = 3,16\text{ V}$).
+- *« Que devient le gain quand la fréquence tend vers l'infini ? Quel est ce type de filtre ? »*
+  → **Réponse** : $|\underline{H}| \to 0$ ($-\infty\text{ dB}$ avec une pente de $-20\text{ dB/décade}$), c'est un filtre **passe-bas** du 1er ordre.
+            """)
+
+    with tab_s2:
+        st.subheader("Sujet Oral 2 — Fiabilité Serveur & Probabilités (Loi Exponentielle & Binomiale)")
+        st.markdown(r"""
+**Énoncé** : Un serveur de base de données de supervision CIEL a un taux de défaillance constant $\lambda = 2 \times 10^{-5}\text{ h}^{-1}$. La durée de vie $T$ suit une loi exponentielle.
+1. Calculer la moyenne des temps de bon fonctionnement (MTBF).
+2. Calculer la probabilité que le serveur fonctionne sans panne plus de $10\,000\text{ heures}$.
+3. Sachant que le serveur a déjà fonctionné $5\,000\text{ heures}$, quelle est la probabilité qu'il fonctionne encore au moins $10\,000\text{ h}$ de plus ?
+4. Un lot de $n = 20$ cartes d'alimentation présente un taux de défaut individuel $p = 0,04$. Calculer la probabilité d'avoir au plus 1 carte défectueuse.
+        """)
+        with st.expander("🔍 Voir le Corrigé Intégral & Les Questions Pièges du Jury", expanded=True):
+            st.markdown(r"""
+* **1. MTBF (Mean Time Between Failures)** :
+  $$\text{MTBF} = E(T) = \frac{1}{\lambda} = \frac{1}{2 \times 10^{-5}} = 50\,000\text{ heures} \approx 5,7\text{ ans}$$
+* **2. Probabilité $P(T > 10\,000)$** :
+  $$P(T > t) = e^{-\lambda t} \implies P(T > 10\,000) = e^{-2\times 10^{-5} \times 10^4} = e^{-0,2} \approx 0,8187\text{ (soit } 81,9\%)$$
+* **3. Propriété d'absence de mémoire (Loi Exponentielle)** :
+  $$P_{T > 5000}(T > 15\,000) = P(T > 10\,000) = e^{-0,2} \approx 0,8187$$
+  La loi exponentielle est **sans mémoire** : l'usure n'intervient pas, le taux de panne reste constant.
+* **4. Loi Binomiale $\mathcal{B}(20 ; 0,04)$** :
+  $$P(X \le 1) = P(X = 0) + P(X = 1)$$
+  $$P(X = 0) = (1 - 0,04)^{20} = 0,96^{20} \approx 0,4420$$
+  $$P(X = 1) = \binom{20}{1} \times 0,04^1 \times 0,96^{19} = 20 \times 0,04 \times 0,4604 \approx 0,3683$$
+  $$P(X \le 1) = 0,4420 + 0,3683 = 0,8103\text{ (soit } 81,0\%)$$
+
+**💬 Questions types posées par le Jury en entretien** :
+- *« Si l'on met deux alimentations identiques en parallèle (redondance active), quelle est la fiabilité globale ? »*
+  → **Réponse** : Le système tombe en panne si **les deux** tombent en panne : $P(\text{panne}) = (1 - 0,8187)^2 \approx 0,1813^2 \approx 0,0329$ ($3,3\%$). La fiabilité globale passe à $1 - 0,0329 = 96,7\%$.
+            """)
+
+    with tab_s3:
+        st.subheader("Sujet Oral 3 — Atténuation Optique (Suites, Logarithmes & Script Python)")
+        st.markdown(r"""
+**Énoncé** : Un émetteur laser injecte une puissance $P_0 = 2\text{ mW}$ dans une fibre optique monomode. L'atténuation est de $8\%$ par kilomètre.
+1. Exprimer la puissance $P_n$ transmise après $n$ kilomètres en fonction de $n$. Quelle est la nature de la suite ?
+2. Calculer le coefficient linéique d'atténuation en $\text{dB/km}$.
+3. Le récepteur optique exige une puissance minimale de $0,05\text{ mW}$. Déterminer la portée maximale de la liaison sans répéteur.
+4. Rédiger un script Python permettant de retrouver cette distance maximale.
+        """)
+        with st.expander("🔍 Voir le Corrigé Intégral & Les Questions Pièges du Jury", expanded=True):
+            st.markdown(r"""
+* **1. Modélisation par suite géométrique** :
+  Une baisse de $8\%$ correspond à multiplier par $q = 1 - 0,08 = 0,92$.
+  $$P_{n+1} = 0,92 \cdot P_n \implies P_n = P_0 \cdot q^n = 2 \times 0,92^n\text{ mW}$$
+  C'est une suite géométrique de premier terme $P_0 = 2\text{ mW}$ et de raison $q = 0,92$. Comme $0 < q < 1$, $\lim_{n \to +\infty} P_n = 0$.
+* **2. Atténuation linéique en dB/km** :
+  $$\alpha_{\text{dB/km}} = -10\log_{10}\left(\frac{P_1}{P_0}\right) = -10\log_{10}(0,92) \approx -10 \times (-0,0362) \approx 0,362\text{ dB/km}$$
+* **3. Calcul de la portée maximale** :
+  $$P_n \ge 0,05 \implies 2 \times 0,92^n \ge 0,05 \implies 0,92^n \ge \frac{0,05}{2} = 0,025$$
+  On applique le logarithme népérien ($\ln$) en observant que **$\ln(0,92) \approx -0,0834 < 0$**, ce qui **inverse le sens de l'inégalité** :
+  $$n \ln(0,92) \ge \ln(0,025) \implies n \le \frac{\ln(0,025)}{\ln(0,92)} \approx \frac{-3,6889}{-0,08338} \approx 44,24\text{ km}$$
+  La portée maximale sans répéteur est donc de **44 km**.
+* **4. Script Python de seuil** :
+```python
+p = 2.0
+n = 0
+while p * 0.92 >= 0.05:
+    p = p * 0.92
+    n += 1
+print(f"Distance maximale : {n} km (Puissance restante : {p:.4f} mW)")
+```
+
+**💬 Questions types posées par le Jury en entretien** :
+- *« Pourquoi l'inégalité change-t-elle de sens lors de la division par $\ln(0,92)$ ? »*
+  → **Réponse** : Car pour tout $x \in ]0 ; 1[$, $\ln(x)$ est strictement négatif. Diviser par un nombre négatif inverse l'ordre.
+            """)
+
+    with tab_s4:
+        st.subheader("Sujet Oral 4 — Matrices 2×2 & Signal Redressé")
+        st.markdown(r"""
+**Énoncé** :
+1. Résoudre le système linéaire suivant par inversion de matrice :
+   $$\begin{cases} 3 I_1 + 2 I_2 = 16 \\ 2 I_1 + 4 I_2 = 20 \end{cases}$$
+2. Un signal redressé simple alternance est donné par $s(t) = 5\sin(100\pi t)$ pour $t \in [0 ; 10\text{ ms}]$ et $0$ pour $t \in [10\text{ ms} ; 20\text{ ms}]$.
+   Calculer sa période $T$, sa fréquence $f$ et sa valeur moyenne $S_{\text{moy}}$.
+        """)
+        with st.expander("🔍 Voir le Corrigé Intégral & Les Questions Pièges du Jury", expanded=True):
+            st.markdown(r"""
+* **1. Résolution Matricielle** :
+  Écriture matricielle $A \cdot X = B$ avec :
+  $$A = \begin{pmatrix} 3 & 2 \\ 2 & 4 \end{pmatrix}, \quad X = \begin{pmatrix} I_1 \\ I_2 \end{pmatrix}, \quad B = \begin{pmatrix} 16 \\ 20 \end{pmatrix}$$
+  $$\det(A) = (3 \times 4) - (2 \times 2) = 12 - 4 = 8 \neq 0 \implies A\text{ est inversible.}$$
+  $$A^{-1} = \frac{1}{8} \begin{pmatrix} 4 & -2 \\ -2 & 3 \end{pmatrix}$$
+  $$X = A^{-1} \cdot B = \frac{1}{8} \begin{pmatrix} 4 \times 16 + (-2) \times 20 \\ -2 \times 16 + 3 \times 20 \end{pmatrix} = \frac{1}{8} \begin{pmatrix} 64 - 40 \\ -32 + 60 \end{pmatrix} = \frac{1}{8} \begin{pmatrix} 24 \\ 28 \end{pmatrix} = \begin{pmatrix} 3 \\ 3,5 \end{pmatrix}$$
+  Conclusion : **$I_1 = 3\text{ mA}$** et **$I_2 = 3,5\text{ mA}$**.
+* **2. Caractéristiques du signal** :
+  $$\omega = 100\pi \implies 2\pi f = 100\pi \implies f = 50\text{ Hz} \implies T = \frac{1}{50} = 0,02\text{ s} = 20\text{ ms}$$
+  Calcul de la valeur moyenne :
+  $$S_{\text{moy}} = \frac{1}{T} \int_0^T s(t)\,dt = \frac{1}{0,02} \left[ \int_0^{0,01} 5\sin(100\pi t)\,dt + 0 \right] = 50 \times 5 \left[ -\frac{\cos(100\pi t)}{100\pi} \right]_0^{0,01}$$
+  $$S_{\text{moy}} = \frac{250}{100\pi} [-\cos(\pi) - (-\cos(0))] = \frac{2,5}{\pi} [-(-1) + 1] = \frac{2,5 \times 2}{\pi} = \frac{5}{\pi} \approx 1,59\text{ V}$$
+  *(Pour une demi-période complète, la moyenne sur l'alternance positive vaut $2 \times 5 / \pi \approx 3,18\text{ V}$)*.
+            """)
+
+
+# -*- coding: utf-8 -*-
+"""
+Module BTS Blanc Complet 2026 pour BTS CIEL Option A
+Issu de la source: [BTS Blanc Complet] Oral Maths + Écrit Maths + E4 6h + CGE 2026
+"""
+import streamlit as st
+
+def render_page_bts_blanc_complet_2026():
+    st.markdown("<div class='hero-title'>📋 BTS Blanc Complet 2026 — Les 4 Épreuves Intégrales</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Entraînement officiel complet conforme aux maquettes 2025/2026 : Oral Maths (1h35), Écrit Maths (/20), Épreuve Technique E4 (6h /100 pts) et Culture Générale CGE Réformé (3h /20 pts sur « Les animaux et nous »).</p>", unsafe_allow_html=True)
+
+    tab_e1, tab_e2, tab_e3, tab_e4 = st.tabs([
+        "🗣️ 1. Oral Maths Blanc (1h35)",
+        "✍️ 2. Écrit Maths Blanc (/20)",
+        "🛡️ 3. Épreuve E4 AeroGuard (6h /100)",
+        "📖 4. CGE 2026 « Les animaux et nous » (3h)"
+    ])
+
+    with tab_e1:
+        st.subheader("ÉPREUVE 1 : ORAL DE MATHÉMATIQUES BLANC (E3 — 1 h 35)")
+        st.markdown("**Thématique centrale** : Chaîne de transmission IoT LoRa, filtrage de signal et étude probabiliste d'émission.")
+        
+        c_om1, c_om2 = st.columns(2)
+        with c_om1:
+            st.markdown(r"""
+            #### 🔋 Partie 1 — Autonomie d'un Nœud Capteur LoRa (6 points)
+            Une batterie de capacité initiale $C_0 = 2400\text{ mAh}$ alimente un module LoRa. La consommation est de $18\text{ mAh/jour}$.
+            La tension aux bornes évolue selon la fonction :
+            $$v(t) = 3,0 + 1,2 e^{-0,02 t} \quad (t \ge 0\text{ en jours})$$
+            Le nœud s'arrête si la capacité passe sous $240\text{ mAh}$ ou si la tension passe sous $3,3\text{ V}$.
+            """)
+        with c_om2:
+            st.markdown(r"""
+            #### 📡 Partie 2 — Filtre Actif de Réception (7 points)
+            Le signal passe par un filtre passe-bas actif de fonction de transfert :
+            $$\underline{H}(j\omega) = \frac{10}{1 + j\frac{\omega}{1000}}$$
+            1. Calculer le gain maximal en tension en $\text{dB}$.
+            2. Calculer le module et la phase pour $\omega = 1000\text{ rad/s}$ et $\omega = 10\,000\text{ rad/s}$.
+            3. Déterminer la pente asymptotique en haute fréquence.
+            """)
+
+        with st.expander("🔍 Corrigé Intégral & Barème de l'Oral de Maths Blanc", expanded=False):
+            st.markdown(r"""
+* **Partie 1 (Capacité & Tension)** :
+  - Décroissance de capacité : $u_n = 2400 - 18n \ge 240 \implies 18n \le 2160 \implies n \le 120$ jours.
+  - Décroissance de tension : $v'(t) = 1,2 \times (-0,02)e^{-0,02t} = -0,024 e^{-0,02t} < 0$, donc $v$ est strictement décroissante.
+  - Seuil de $3,3\text{ V}$ : $3,0 + 1,2e^{-0,02t} = 3,3 \implies e^{-0,02t} = \frac{0,3}{1,2} = 0,25 \implies t_0 = -\frac{\ln(0,25)}{0,02} \approx 69,3$ jours.
+  - **Conclusion** : Le nœud s'arrête au bout de **70 jours** (limité par la tension de 3,3 V bien avant la capacité).
+* **Partie 2 (Filtre Actif)** :
+  - Gain statique ($\omega \to 0$) : $|\underline{H}| = 10 \implies G_{\text{max}} = 20\log_{10}(10) = \mathbf{+20\text{ dB}}$.
+  - Pour $\omega = 1000\text{ rad/s}$ : $|\underline{H}| = \frac{10}{\sqrt{1 + 1^2}} = \frac{10}{\sqrt{2}} \approx 7,07 \implies G = 20\log_{10}(7,07) = \mathbf{+17\text{ dB}}$ (chute de $3\text{ dB}$ à la pulsation de coupure), $\varphi = -\arctan(1) = \mathbf{-45^\circ}$.
+  - Pour $\omega = 10\,000\text{ rad/s}$ : $|\underline{H}| \approx \frac{10}{10} = 1 \implies G = \mathbf{0\text{ dB}}$, $\varphi = -\arctan(10) \approx \mathbf{-84,3^\circ}$.
+  - Pente en haute fréquence : $\mathbf{-20\text{ dB/décade}}$ (filtre passe-bas actif du 1er ordre).
+* **Partie 3 (Probabilités LoRa - 7 points)** :
+  - Salve de $n = 15$ trames indépendantes avec probabilité de succès $p = 0,92$. Loi binomiale $\mathcal{B}(15 ; 0,92)$.
+  - $P(X = 15) = 0,92^{15} \approx \mathbf{0,2863}$ (28,6 %).
+  - $P(X \ge 14) = P(X = 14) + P(X = 15) = 15 \times 0,92^{14} \times 0,08 + 0,92^{15} \approx 0,3734 + 0,2863 \approx \mathbf{0,6597}$ (66 %).
+            """)
+
+    with tab_e2:
+        st.subheader("ÉPREUVE 2 : ÉCRIT DE MATHÉMATIQUES BLANC (E3 — 1 h 35 — /20 pts)")
+        
+        st.markdown(r"""
+        #### Exercice 1 : Cybersécurité & Probabilités (6 points)
+        Un pare-feu inspecte le trafic réseau d'une DMZ. On sait que $15\%$ des flux sont malveillants ($M$). 
+        Le système d'intrusion déclenche une alerte ($A$) dans $96\%$ des cas où le flux est malveillant. 
+        Pour un flux sain ($\overline{M}$), il déclenche une fausse alerte dans $2\%$ des cas.
+        Le temps $T$ (en heures) entre deux cyberattaques massives suit une loi exponentielle de paramètre $\lambda = 0,05\text{ h}^{-1}$.
+        """)
+        with st.expander("🔍 Corrigé Exercice 1 (Probabilités & Sécurité)", expanded=False):
+            st.markdown(r"""
+* $P(M) = 0,15 \implies P(\overline{M}) = 0,85$. $P_M(A) = 0,96$ et $P_{\overline{M}}(A) = 0,02$.
+* $P(M \cap A) = P(M) \times P_M(A) = 0,15 \times 0,96 = \mathbf{0,144}$.
+* Formule des probabilités totales :
+  $$P(A) = P(M \cap A) + P(\overline{M} \cap A) = 0,144 + 0,85 \times 0,02 = 0,144 + 0,017 = \mathbf{0,161}$$
+* Valeur prédictive positive (précision de l'alerte) :
+  $$P_A(M) = \frac{P(M \cap A)}{P(A)} = \frac{0,144}{0,161} \approx \mathbf{0,8944}\text{ (soit } 89,4\%)$$
+* Loi exponentielle : probabilité qu'il s'écoule plus de 48 heures sans attaque :
+  $$P(T > 48) = e^{-\lambda \times 48} = e^{-0,05 \times 48} = e^{-2,4} \approx \mathbf{0,0907}\text{ (soit } 9,1\%)$$
+            """)
+
+        st.markdown(r"""
+        #### Exercice 2 : Équation Différentielle & Intégrale (7 points)
+        Soit l'équation différentielle $(E) : y' + 0,5y = 6$ avec la condition initiale $y(0) = 0$.
+        """)
+        with st.expander("🔍 Corrigé Exercice 2 (Équation Différentielle)", expanded=False):
+            st.markdown(r"""
+* Solution générale de l'équation sans second membre : $y_0(t) = C e^{-0,5t}$.
+* Solution particulière constante : $y_p = \frac{6}{0,5} = 12$.
+* Solution globale : $y(t) = C e^{-0,5t} + 12$. Or $y(0) = 0 \implies C + 12 = 0 \implies C = -12$.
+  $$f(t) = 12(1 - e^{-0,5t})$$
+* Tangente en $t = 0$ : $f'(t) = 6e^{-0,5t} \implies f'(0) = 6$. Équation de la tangente : $y = 6t$.
+  Elle coupe l'asymptote $y = 12$ en $t = \frac{12}{6} = 2\text{ s}$ (constante de temps $\tau = 1/0,5 = 2$).
+* Calcul intégral sur $[0 ; 4]$ :
+  $$\int_0^4 12(1 - e^{-0,5t})\,dt = 12\left[ t + \frac{e^{-0,5t}}{0,5} \right]_0^4 = 12\left[ 4 + 2e^{-2} - (0 + 2) \right] = 12(2 + 2e^{-2}) = 24 + 24e^{-2} \approx \mathbf{27,25}$$
+* Valeur moyenne sur $[0 ; 4]$ : $\mu = \frac{1}{4 - 0} \times 27,25 \approx \mathbf{6,81}$.
+            """)
+
+        st.markdown(r"""
+        #### Exercice 3 : Nombres Complexes & Résolution Matricielle (7 points)
+        """)
+        with st.expander("🔍 Corrigé Exercice 3 (Complexes & Matrices)", expanded=False):
+            st.markdown(r"""
+* $\underline{Z}_1 = 4 + 4j = 4\sqrt{2} e^{j\frac{\pi}{4}}$ ($|\underline{Z}_1| = \sqrt{16+16} = 4\sqrt{2}$, $\theta = \frac{\pi}{4}$).
+* $\underline{Z}_2 = 2 - 2\sqrt{3}j = 4 e^{-j\frac{\pi}{3}}$ ($|\underline{Z}_2| = \sqrt{4 + 12} = 4$, $\cos\theta = 0,5, \sin\theta = -\frac{\sqrt{3}}{2} \implies \theta = -\frac{\pi}{3}$).
+* Quotient $\frac{\underline{Z}_1}{\underline{Z}_2} = \frac{4\sqrt{2}}{4} e^{j(\frac{\pi}{4} - (-\frac{\pi}{3}))} = \mathbf{\sqrt{2} e^{j\frac{7\pi}{12}}}$.
+* Système matriciel $A = \begin{pmatrix} 5 & 3 \\ 2 & 2 \end{pmatrix}$, $\det(A) = 10 - 6 = 4 \neq 0$.
+  $$A^{-1} = \frac{1}{4}\begin{pmatrix} 2 & -3 \\ -2 & 5 \end{pmatrix}$$
+  $$\begin{pmatrix} x \\ y \end{pmatrix} = A^{-1} \begin{pmatrix} 19 \\ 10 \end{pmatrix} = \frac{1}{4} \begin{pmatrix} 38 - 30 \\ -38 + 50 \end{pmatrix} = \frac{1}{4} \begin{pmatrix} 8 \\ 12 \end{pmatrix} = \begin{pmatrix} \mathbf{2} \\ \mathbf{3} \end{pmatrix}$$
+            """)
+
+    with tab_e3:
+        st.subheader("ÉPREUVE 3 : ÉPREUVE E4 OPTION A COMPLÈTE (6 h — /100 points)")
+        st.markdown("**Support technique** : Système « AeroGuard » — Réseau de 40 bornes connectées de surveillance environnementale et de recharge de véhicules électriques.")
+
+        st.markdown(r"""
+        ### Partie 1 : Informatique, Réseaux & Cybersécurité (4 h 30 — 70 points)
+        * **A. Modélisation SysML & UML (15 pts)** :
+          - Exigence `REQ-SEC-02` : satisfaction par `ClientMQTT_TLS` (`<<satisfy>>`) et validation par test de capture Wireshark (`<<verify>>`).
+          - Relation entre `Borne` et `Capteur` : **Composition forte ◆** (cycle de vie lié).
+          - Classe abstraite `Capteur` : factorise les attributs communs et déclare la méthode virtuelle pure `virtual float lireMesure() = 0;`.
+        * **B. Découpage VLSM & Sécurité Réseau (20 pts)** — Plage globale allouée : `172.16.20.0/24` :
+          - **VLAN 10 Bornes (50 hôtes)** : Masque `/26` (`255.255.255.192`), Réseau `172.16.20.0/26`, Plage utile `.1` à `.62`, Broadcast `.63`.
+          - **VLAN 20 Supervision Admin (12 hôtes)** : Masque `/28` (`255.255.255.240`), Réseau `172.16.20.64/28`, Plage utile `.65` à `.78`, Broadcast `.79`.
+          - **VLAN 30 Serveurs DMZ (5 hôtes)** : Masque `/29` (`255.255.255.248`), Réseau `172.16.20.80/29`, Plage utile `.81` à `.86`, Broadcast `.87`.
+          - Marquage des trames : Protocole **IEEE 802.1Q** sur les ports **Trunk**.
+          - Règle de pare-feu : Interdire formellement tout trafic initié du VLAN 10 vers le VLAN 20 (`DENY VLAN 10 -> VLAN 20 ANY`).
+        * **C. Développement C++, SQL & API REST (20 pts)** :
+          - Décodage trame brute `[0xAA, 0x01, 0x90, 0x3B]` Big-Endian :
+            `0x0190` en décimal vaut $1 \times 256 + 144 = \mathbf{400\text{ ppm}}$.
+            Syntaxe C++ : `uint16_t co2 = (static_cast<uint16_t>(trame[1]) << 8) | trame[2];`
+          - Requête SQL d'alerte :
+            `SELECT b.id_borne, b.zone, AVG(m.co2_ppm) AS moy_co2 FROM bornes b JOIN mesures m ON b.id_borne = m.id_borne GROUP BY b.id_borne, b.zone HAVING AVG(m.co2_ppm) > 1000;`
+          - Faille de sécurité : Concaténation de chaîne vulnérable aux **injections SQL (SQLi)**. Remédiation : **Requêtes préparées paramétrées**.
+          - API REST : Méthode **`POST`** avec code retour de succès **`201 Created`**.
+        * **D. Cybersécurité ANSSI & Conformité RGPD (15 pts)** :
+          - RGPD : Principe de **minimisation des données**, durée de rétention limitée, registre des traitements.
+          - Stockage des mots de passe : Jamais en clair ni par chiffrement réversible → **Hachage lent salé (Argon2id ou bcrypt)**.
+          - Sécurisation du port 80 exposé : Redirection forcée **HTTPS (TLS 1.3 avec HSTS)**, activation d'une authentification multifacteur (**MFA**) et protection anti-bruteforce (Fail2Ban / Rate limiting).
+        """)
+
+        st.markdown(r"""
+        ### Partie 2 : Physique Appliquée (1 h 30 — 30 points)
+        * **E. Chaîne d'Acquisition & CAN 12 bits (15 pts)** :
+          - Sonde analogique : $V_c = 0,01 T + 0,5$. Plage ADC : $0$ à $3,3\text{ V}$ sur 12 bits ($2^{12} - 1 = 4095$ pas ou $4096$ intervalles).
+          - Quantum : $q = \frac{3,3}{4096} \approx \mathbf{0,806\text{ mV}}$.
+          - À $T = 25\,^\circ\text{C}$ : $V_c = 0,01 \times 25 + 0,5 = 0,75\text{ V} \implies N = \text{arrondi}(0,75 / 0,0008056) = \mathbf{931}$ (soit `0x3A3`).
+          - Résolution thermique : $\Delta T = \frac{q}{10\text{ mV}/^\circ\text{C}} = \frac{0,806\text{ mV}}{10\text{ mV}/^\circ\text{C}} \approx \mathbf{0,081\,^\circ\text{C}} < 0,2\,^\circ\text{C}$ (Exigence satisfaite).
+        * **F. Transmission Différentielle RS-485 & Bilan LoRa (15 pts)** :
+          - Liaison RS-485 à $19\,200\text{ bit/s}$ (format 8N1 = 10 bits/octet) : Temps bit $T_b = \frac{1}{19200} \approx \mathbf{52,08\,\mu\text{s}}$.
+            Pour une trame de 8 octets (80 bits) : $t_{\text{trame}} = 80 \times 52,08\,\mu\text{s} = \mathbf{4,17\text{ ms}}$.
+          - Avantage du bus différentiel RS-485 : Réjection du bruit en mode commun, portée jusqu'à $1200\text{ m}$ et topologie multipoint (contrairement au RS-232 limité à $\approx 15\text{ m}$ point-à-point).
+          - Bilan de liaison LoRa ($868\text{ MHz}$) :
+            $$P_r = P_t + G_t + G_r - L_c - L_{\text{prop}} = +14\text{ dBm} + 2\text{ dBi} + 2\text{ dBi} - 1\text{ dB} - 115\text{ dB} = \mathbf{-98\text{ dBm}}$$
+            Sensibilité récepteur : $-120\text{ dBm} \implies$ Marge de sécurité $= -98 - (-120) = \mathbf{+22\text{ dB}}$ (Liaison très robuste).
+        """)
+
+    with tab_e4:
+        st.subheader("ÉPREUVE 4 : CULTURE GÉNÉRALE & EXPRESSION (E1 — FORMAT RÉFORMÉ 3 h — /20 pts)")
+        st.markdown("**Thème officiel session 2026 (BO n°17 du 24 avril 2025)** : *« Les animaux et nous : imaginer, connaître, comprendre l'animal »*")
+
+        st.markdown(r"""
+        ### Corpus d'Entraînement Officiel (Format Réformé 3 Documents)
+        * **Document 1 (Essai philosophique)** : Dépassement de la conception cartésienne de l'« animal-machine ». L'éthologie moderne révèle la complexité cognitive, affective et culturelle des espèces non-humaines.
+        * **Document 2 (Littérature & Fables)** : De La Fontaine aux romans contemporains, l'anthropomorphisme projette les travers humains sur les bêtes. Est-ce une réelle compréhension ou un miroir narcissique de l'homme ?
+        * **Document 3 (Dessin de presse)** : Un chimpanzé dans un zoo ultramoderne observe une foule de visiteurs hypnotisés par leur écran de smartphone. Légende : *« L'espèce humaine en captivité volontaire. »*
+
+        ---
+        ### Partie 1 : Questions sur le Corpus (10 points)
+        1. **Question 1 (3 pts)** : En quoi les découvertes éthologiques du Document 1 remettent-elles en cause la hiérarchie traditionnelle homme-animal ?
+        2. **Question 2 (3 pts)** : Quelle ambivalence le Document 2 soulève-t-il concernant la personnification des animaux dans les récits ?
+        3. **Question 3 (4 pts)** : Analysez l'inversion des regards produite par le dessin de presse (Document 3) et sa portée satirique sur la liberté humaine.
+
+        ---
+        ### Partie 2 : Essai Argumenté (10 points)
+        * **Sujet A** : *Mieux connaître scientifiquement les animaux suffit-il à transformer en profondeur la manière dont nos sociétés les traitent ?*
+        * **Plan Modèle d'Excellence (Sujet A)** :
+          - **Introduction** : Accroche sur les avancées de l'éthologie et la reconnaissance juridique de l'animal comme « être vivant doué de sensibilité » (Code civil 2015). Définition des termes, problématique et annonce de plan.
+          - **I. Le savoir scientifique comme moteur indispensable d'évolution éthique** :
+            - Démystification de l'animal-machine : preuves de la conscience et de la douleur.
+            - Impact sur la législation : interdiction progressive des animaux sauvages dans les cirques, réglementation du bien-être animal.
+          - **II. La résistance des impératifs économiques et culturels face à la connaissance** :
+            - Le paradoxe de la dissonance cognitive : choyer son animal de compagnie tout en tolérant l'élevage industriel intensif.
+            - L'inertie des modèles agro-industriels et la primauté des intérêts humains (spécisme utilitariste).
+          - **III. Vers une éthique de la responsabilité et de la cohabitation** :
+            - La science doit être relayée par l'éducation, le droit et la sensibilité citoyenne.
+            - Passer de l'exploitation à une communauté de destin écologique et partagée.
+          - **Conclusion** : Bilan synthétique répondant clairement au sujet et ouverture sur la redéfinition de notre place au sein du vivant.
+        """)
+
+
+# -*- coding: utf-8 -*-
+"""
+Module complet d'évaluation SysML & UML pour BTS CIEL
+Issu de la source: [Module Évaluation] SysML & UML — Du Cahier des Charges aux Diagrammes
+"""
+import streamlit as st
+
+def render_page_sysml_uml_eval():
+    st.markdown("<div class='hero-title'>📐 Laboratoire Expert SysML & UML — Du CdCf aux Diagrammes</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Méthode complète d'analyse en 5 étapes, tableau de décision des 8 diagrammes, Top 5 des erreurs éliminatoires, étude de cas corrigée « SmartSerre » et grille d'auto-évaluation /20.</p>", unsafe_allow_html=True)
+
+    tab_m1, tab_m2, tab_m3, tab_m4, tab_m5 = st.tabs([
+        "📋 1. Méthode 5 Étapes & Décision",
+        "🚨 2. Top 5 Erreurs Éliminatoires",
+        "🌱 3. Cas Corrigé « SmartSerre »",
+        "🏗️ 4. BDD & IBD Station Air",
+        "📝 5. Grille d'Évaluation & Quiz"
+    ])
+
+    with tab_m1:
+        st.subheader("1. La Méthode en 5 Étapes pour Analyser un Cahier des Charges (CdCf)")
+        st.markdown("""
+        Face à un sujet d'examen ou un cahier des charges fonctionnel (CdCf), surlignez le texte selon ces 5 axes :
+        1. **Acteurs externes** (humains, serveurs distants, systèmes tiers interagissant) → *Diagramme de Cas d'Utilisation* (`uc`).
+        2. **Contraintes chiffrées & règles contractuelles** (autonomie, débits, protocoles, normes ISO) → *Diagramme d'Exigences* (`req`).
+        3. **Sous-systèmes matériels & bus de communication** (MCU, capteurs, actionneurs, I2C, SPI, 5V/12V) → *BDD* (structure) et *IBD* (flux internes).
+        4. **Architecture logicielle orientée objet** (classes C++/Python, héritage, interfaces) → *Diagramme de Classes* (`class`).
+        5. **Comportement dynamique et temporel** (séquences chronologiques, conditions de garde, modes de fonctionnement) → *Séquence* (`sd`) et *États-Transitions* (`stm`).
+        """)
+
+        st.markdown("---")
+        st.subheader("2. Tableau de Décision Rapide des 8 Diagrammes Clés")
+        st.markdown("""
+| Langage | Diagramme | Code | Question à laquelle il répond | Symboles & Règles Indispensables |
+| :--- | :--- | :---: | :--- | :--- |
+| **SysML** | **Exigences** | `req` | *Que doit respecter le système ?* | Boîte `<<requirement>>`, `Id`, `Text`, relations `<<deriveReqt>>`, `<<satisfy>>`, `<<verify>>`, `<<refine>>` |
+| **SysML/UML** | **Cas d'Utilisation** | `uc` | *À qui sert le système et quelles sont ses fonctions ?* | Frontière du système, Acteurs externes (bonhommes), Ovales (verbes à l'infinitif), `<<include>>` (obligatoire), `<<extend>>` (conditionnel) |
+| **SysML** | **Définition de Blocs** | `bdd` | *De quels blocs le système est-il composé ?* | Boîtes `<<block>>`, compartiments `parts` / `values`, composition forte (losange plein ◆ côté conteneur), multiplicités |
+| **SysML** | **Bloc Interne** | `ibd` | *Comment circulent l'énergie et les données entre blocs ?* | Instances `nom:Type`, ports de flux (`in`, `out`), liaisons nommées (ex: SPI, I2C, 5V DC, MQTT/TLS) |
+| **UML** | **Classes** | `class` | *Quelle est la structure logicielle du code POO ?* | 3 compartiments (Nom / Attributs / Méthodes), visibilités (`+` public, `-` privé, `#` protégé), héritage (flèche triangle ▷), composition ◆ |
+| **UML** | **Séquence** | `sd` | *Dans quel ordre chronologique les objets échangent-ils ?* | Lignes de vie verticales (temps vers le bas), flèche pleine (synchrone), ouverte (asynchrone), pointillée (retour), fragments `alt`, `loop`, `opt` |
+| **UML** | **États-Transitions** | `stm` | *Comment évolue l'état interne du système ?* | État initial ●, État final ◉, rectangles à coins arrondis, transitions avec événement déclencheur `[condition de garde] / action()` |
+| **UML** | **Déploiement** | `deploy` | *Sur quelles machines physiques s'exécutent les logiciels ?* | Cubes tridimensionnels `<<device>>`, artefacts exécutables, protocoles réseau (HTTPS, SSH, MQTT/TLS) |
+        """)
+
+    with tab_m2:
+        st.subheader("🚨 Top 5 des Erreurs Éliminatoires en Évaluation")
+        c_err1, c_err2 = st.columns(2)
+        with c_err1:
+            st.markdown("""
+            <div class='ciel-card' style='border-left: 6px solid #ff453a !important;'>
+                <h4 style='color: #ff453a; margin-top: 0;'>1. Inverser la flèche &lt;&lt;extend&gt;&gt;</h4>
+                <p><b>Règle absolue</b> : La flèche pointillée avec stéréotype <code>&lt;&lt;extend&gt;&gt;</code> part <b>TOUJOURS</b> du cas d'extension optionnel vers le cas d'utilisation de base. (À l'inverse de la logique intuitive !).</p>
+            </div>
+            <div class='ciel-card' style='border-left: 6px solid #ff453a !important;'>
+                <h4 style='color: #ff453a; margin-top: 0;'>2. Losange de composition ◆ du mauvais côté</h4>
+                <p><b>Règle absolue</b> : Le losange plein de composition (relation « fait partie de » avec cycle de vie lié) se place <b>toujours côté composant conteneur</b> (ex : côté Carte STM32, jamais côté capteur démontable).</p>
+            </div>
+            <div class='ciel-card' style='border-left: 6px solid #ff453a !important;'>
+                <h4 style='color: #ff453a; margin-top: 0;'>3. Confondre État et Action</h4>
+                <p><b>Règle absolue</b> : Dans un diagramme d'états-transitions, un état est un <b>adjectif ou un statut passif</b> (ex : <code>EnVeille</code>, <code>VentilationActive</code>). L'action est un verbe qui s'exécute lors du franchissement de la transition (ex : <code>/ demarrerVentilateur()</code>).</p>
+            </div>
+            """, unsafe_allow_html=True)
+        with c_err2:
+            st.markdown("""
+            <div class='ciel-card' style='border-left: 6px solid #ff453a !important;'>
+                <h4 style='color: #ff453a; margin-top: 0;'>4. Mettre le système ou un MCU comme acteur d'un Use Case</h4>
+                <p><b>Règle absolue</b> : Un acteur dans un diagramme de cas d'utilisation est <b>strictement extérieur</b> au système étudié (humain, technicien, API météo externe). Le microcontrôleur interne (ESP32, STM32) ou la base de données SQLite ne sont <b>JAMAIS</b> des acteurs !</p>
+            </div>
+            <div class='ciel-card' style='border-left: 6px solid #ff453a !important;'>
+                <h4 style='color: #ff453a; margin-top: 0;'>5. Oublier les visibilités et types en Classes</h4>
+                <p><b>Règle absolue</b> : En diagramme de classes, chaque attribut doit comporter sa visibilité (<code>+</code> public, <code>-</code> private, <code>#</code> protected) et son type normalisé (<code>: string</code>, <code>: float</code>, <code>: int</code>). Les méthodes virtuelles pures s'écrivent avec une astérisque ou en italique (<code>+ lireMesure()* : float</code>).</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+    with tab_m3:
+        st.subheader("🌱 Étude de Cas Complète Corrigée : Système « SmartSerre Sécurisée »")
+        st.markdown("""
+        **Extrait du Cahier des Charges Fonctionnel (CdCf)** :
+        * **REQ-1 (Accès physique)** : Seul un Technicien muni d'un badge RFID autorisé peut déverrouiller la porte. Un badge invalide déclenche un buzzer et consigne un log d'alerte horodaté (`REQ-1.1`).
+        * **REQ-2 (Régulation climatique)** : L'ESP32 lit toutes les 30 s la température/humidité via un BME280 (I2C) et l'humidité du sol (sonde analogique). Si T > 28 °C, le ventilateur 12 V démarre. Si humidité sol < 35 %, l'électrovanne s'ouvre 60 s.
+        * **REQ-3 (Supervision & Cyber)** : L'ESP32 transmet les mesures en MQTT/TLS à une passerelle Raspberry Pi. Le Responsable consulte l'historique et modifie les seuils en HTTPS après authentification obligatoire.
+        * **REQ-4 (Alimentation)** : Entrée 230 V AC convertie en 5 V DC et 12 V DC.
+        """)
+
+        with st.expander("🔍 Corrigé Complet des 6 Diagrammes de la SmartSerre", expanded=True):
+            st.markdown("""
+            #### 1. Diagramme d'Exigences SysML (`req`)
+            * `REQ-1 (Accès)`, `REQ-2 (Régulation)` et `REQ-3 (Supervision)` dérivent de `REQ-0 (Gestion Intelligente)` via des relations `<<deriveReqt>>`.
+            * `LecteurRFID + ESP32` satisfont `REQ-1` via `<<satisfy>>`.
+            * Le cas de test d'intégration `Test_BadgeInvalide` vérifie `REQ-1.1` via `<<verify>>`.
+
+            #### 2. Diagramme de Cas d'Utilisation (`uc`)
+            * **Acteurs externes** : `Technicien` et `Responsable Agronome`.
+            * `Technicien` → `Déverrouiller porte par badge`.
+            * `Déclencher alarme & log` est relié à `Déverrouiller porte` par une flèche pointillée `<<extend>>` (condition : `[badge invalide]`).
+            * `Responsable` → `Consulter historique` et `Modifier seuils`, tous deux liés à `S'authentifier` par des flèches `<<include>>`.
+
+            #### 3. BDD SysML (`bdd`)
+            * Bloc racine `SmartSerre` composé (`◆`) de :
+              - `carteESP32 : MCU_ESP32 [1]`
+              - `bme280 : CapteurI2C [1]`
+              - `sondeSol : CapteurAnalogique [1]`
+              - `lecteurRFID : ModuleSPI [1]`
+              - `relaisActionneurs : BlocRelais12V [1]`
+              - `passerelleRPi : ServeurLocal [1]`
+              - `alimentation : BlocAlimSecourue [1]`
+
+            #### 4. IBD SysML (`ibd`)
+            * `alim` fournit `5V DC` à `ESP32` et `RPi`, et `12V DC` aux `relaisActionneurs`.
+            * `bme280` → flux `I2C (SDA/SCL)` → `ESP32`.
+            * `sondeSol` → flux analogique `0-3,3V ADC` → `ESP32`.
+            * `lecteurRFID` → flux `SPI (MOSI, MISO, SCK, CS)` → `ESP32`.
+            * `ESP32` ↔ Wi-Fi `MQTT/TLS (JSON)` ↔ `RPi`.
+
+            #### 5. Classes UML (`class`)
+            ```text
+            +-----------------------------------------+
+            |               Capteur                   |
+            +-----------------------------------------+
+            | # idCapteur : string                    |
+            | # tensionAlim : float                   |
+            +-----------------------------------------+
+            | + Capteur(id : string)                  |
+            | + virtual ~Capteur()                    |
+            | + virtual float lireValeur() = 0        |  <-- Méthode virtuelle pure
+            +-----------------------------------------+
+                     ^                       ^
+                     | Héritage (▷)          | Héritage (▷)
+            +------------------+    +------------------+
+            |    CapteurI2C    |    |   CapteurAnalog  |
+            +------------------+    +------------------+
+            | - adresseI2C:int |    | - canalADC : int |
+            +------------------+    +------------------+
+            | + lireValeur()   |    | + lireValeur()   |
+            +------------------+    +------------------+
+            ```
+
+            #### 6. Séquence (`sd`) & États-Transitions (`stm`)
+            * **Séquence Badge** : `Technicien` présente badge → `LecteurRFID` lit UID → `ESP32` transmet à `RPi` → fragment `alt [UID valide]` (activer gâche 5 s + log vert) `else` (buzzer 3 bips + log rouge).
+            * **États Régulation** : `[*] -> Surveillance` ; transition `tick30s [T > 28°C] / activerVentilateur()` vers `VentilationActive` ; retour vers `Surveillance` sur `tick30s [T <= 25°C] / arreterVentilateur()`.
+            """)
+
+    with tab_m4:
+        st.subheader("🏗️ Rappel : BDD & IBD de la Station de Surveillance de l'Air (Annales)")
+        col_s1, col_s2 = st.columns(2)
+        with col_s1:
+            st.markdown('#### Block Definition Diagram (BDD)')
+            st.code('''
++-------------------------------------------------------------+
+|             bdd [Système] StationSurveillance               |
++-------------------------------------------------------------+
+|                                                             |
+|   +-----------------------------------------------------+   |
+|   |                       Station                       |   |
+|   +-----------------------------------------------------+   |
+|   | parts:                                              |   |
+|   |  - cibleAcquisition : MicrocontroleurSTM32 [1]      |   |
+|   |  - capteurCO2 : CapteurSondeNDIR [1]                |   |
+|   |  - moduleCom : TransmetteurLoRa [1]                 |   |
+|   |  - alimentation : BlocBatterieRegulee [1]           |   |
+|   +-----------------------------------------------------+   |
+|                              ◆                              |
+|                              |                              |
+|       +----------------------+----------------------+       |
+|       |                      |                      |       |
+|       v                      v                      v       |
+|+--------------+      +---------------+      +--------------+|
+||CapteurSonde  |      |Microcontroleur|      |Transmetteur  ||
+||NDIR          |      |STM32          |      |LoRa          ||
+|+--------------+      +---------------+      +--------------+|
++-------------------------------------------------------------+
+            ''', language='text')
+        with col_s2:
+            st.markdown('#### Internal Block Diagram (IBD)')
+            st.code('''
++-----------------------------------------------------------------+
+| ibd [Bloc] Station                                              |
+|                                                                 |
+|  +--------------------+                                         |
+|  |  capteurCO2:       |                                         |
+|  |  CapteurSondeNDIR  |                                         |
+|  |                    |           [p_spi]                       |
+|  |            [p_out] |==============O                          |
+|  +--------------------+              ||                         |
+|                                      ||                         |
+|  +--------------------+              ||                         |
+|  | cibleAcquisition:  |              ||                         |
+|  | Microcontroleur    |              ||                         |
+|  |                    |              ||                         |
+|  |             [p_in] |==============++                         |
+|  |                    |                                 ||      |
+|  |            [p_com] |=================================++      |
+|  +--------------------+                                 ||      |
+|                                                         ||      |
+|  +--------------------+                                 ||      |
+|  |  moduleCom:        |                                 ||      |
+|  |  TransmetteurLoRa  |                                 ||      |
+|  |                    |                                 ||      |
+|  |           [p_uart] |=================================++      |
+|  +--------------------+                                         |
++-----------------------------------------------------------------+
+            ''', language='text')
+
+    with tab_m5:
+        st.subheader("📝 Grille d'Auto-Évaluation Officielle (/20) & Quiz Réflexe")
+        st.markdown("""
+        | Critère d'évaluation | Points | Ce que vérifie l'examinateur |
+        | :--- | :---: | :--- |
+        | **Cadre, Titre & Formalisme** | /2 | Cartouche normalisé, type de diagramme (`bdd`, `ibd`, `req`, `uc`, `sd`) et nom exact du système. |
+        | **Exhaustivité des Éléments** | /4 | Tous les blocs matériels, acteurs externes ou classes demandés sont présents sans omission. |
+        | **Exactitude des Relations** | /4 | Sens des flèches exact, distinction nette entre `<<include>>` et `<<extend>>`, agrégation ◇ vs composition ◆. |
+        | **Multiplicités & Visibilités** | /4 | Multiplicités indiquées à chaque extrémité (`1`, `1..*`, `0..1`), types et visibilités `+`, `-`, `#` en classes. |
+        | **Flux, Gardes & Fragments** | /4 | Ports nommés avec sens de circulation en IBD, conditions entre crochets `[garde]` et fragments `alt`/`loop` en séquence. |
+        | **Cohérence Globale** | /2 | Traçabilité parfaite entre le cahier des charges textuel et les diagrammes produits. |
+        """)
+
+        st.markdown("---")
+        st.subheader("⚡ Mini-Quiz d'Automatismes SysML / UML")
+        q1 = st.radio("1. Un module d'horloge RTC soudé directement sur la carte mère d'une passerelle industrielle doit être lié au bloc mère par :", 
+                      ["Une composition forte (losange plein ◆)", "Une agrégation faible (losange vide ◇)", "Une dépendance pointillée", "Un héritage simple"], key="quiz_sysml_1")
+        q2 = st.radio("2. En diagramme de classes C++, quel symbole représente un attribut déclaré avec le mot-clé `protected` ?", 
+                      ["# (dièse)", "+ (plus)", "- (moins)", "~ (tilde)"], key="quiz_sysml_2")
+        q3 = st.radio("3. Dans un diagramme de séquence UML, quel fragment combiné permet de modéliser une alternative conditionnelle 'Si ... Sinon' ?", 
+                      ["alt", "loop", "opt", "par"], key="quiz_sysml_3")
+
+        if st.button("Valider mes réponses SysML / UML", key="btn_valider_sysml_quiz"):
+            c = 0
+            if "composition forte" in q1.lower():
+                c += 1
+            if "#" in q2:
+                c += 1
+            if "alt" in q3:
+                c += 1
+            if c == 3:
+                st.success("🎉 **3/3 Parfait !** Vous maîtrisez les pièges classiques de l'épreuve E4 et du projet E6.")
+            else:
+                st.warning(f"Score : {c}/3. Relisez le Top 5 des erreurs éliminatoires dans l'onglet 2.")
+
+
+# -*- coding: utf-8 -*-
+"""
+Module Annales E4 Intégrales & Corrigés Détaillés pour BTS CIEL Studio Pro
+Couvre exhaustivement :
+- Session 2026 : CISS Cashless Online (Métropole & NC - Code 26CIELAECRI)
+- Session 2025 : Seven-Park Parking Multi-Niveaux (Métropole - Code 25CIELAECRI)
+- Session 2024 : Surveillance Qualité de l'Eau en Rivière (Lannion - Code 24SN4SNIR1)
+- Session 2023 : Panneaux à Messages Lumineux (PML - Code 23SN4SNIR1)
+- Sujet Blanc Complet : AeroGuard 6h (Bornes connectées qualité d'air & VE - /100 pts)
+Avec explications théoriques complètes, méthodologie, calculs, codes sources C++/Python/SQL et questions d'auto-évaluation.
+"""
+
+import streamlit as st
+
+def render_page_annales_e4_integrales():
+    st.markdown(r"""
+    <div class='hero-container'>
+        <span class='badge badge-blue'>ÉPREUVE CENTRALE DU DIPLÔME · COEFF 5</span>
+        <div class='hero-title'>🎯 Annales Officielles E4 & Corrigés Détaillés</div>
+        <div class='hero-subtitle'>Étude et conception de réseaux informatiques (6 h · 100 points) — Sujets réels décortiqués question par question avec cours associés, barèmes et méthodes.</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    tab_e4_sel = st.selectbox("📂 Choisissez la session d'annales à étudier :", [
+        "1. Session 2026 : CISS Cashless Online (Monétique NFC & Stand Autonome RPi)",
+        "2. Session 2025 : Seven-Park (Parking Multi-Niveaux, ESP32, ANSSI/CNIL & RS485)",
+        "3. Session 2024 : Surveillance de l'Eau (LoRaWAN, SDI-12, C++, Filtre en Z & RF)",
+        "4. Session 2023 : Panneaux Lumineux PML (4G APN Privé, Sous-réseaux /30 & VPN)",
+        "5. Épreuve E4 Complète Blanc : AeroGuard (6 h · 100 points · Sujet & Corrigé)",
+        "6. Guide Méthodologique & Grille de Notation Officielle E4"
+    ], key="sel_annales_e4_tab")
+
+    # =========================================================================
+    # 1. SESSION 2026 : CISS CASHLESS ONLINE
+    # =========================================================================
+    if "Session 2026" in tab_e4_sel:
+        st.subheader("💳 Session 2026 : CISS Cashless Online — Code 26CIELAECRI")
+        st.markdown(r"""
+        <div class='ciel-card'>
+            <h4 style='color:#38bdf8; margin-top:0;'>📌 Contexte Industriel du Sujet</h4>
+            <p>La société <b>CISS</b> déploie la solution <b>Cashless Online</b> lors d'un grand festival à Lyon (3 au 6 septembre 2026).
+            Le système permet aux festivaliers de régler leurs consommations et recharger leur compte via un <b>bracelet sans contact NFC (13,56 MHz)</b>.
+            L'architecture intègre des <b>terminaux mobiles sous Android (App Mobile)</b>, des <b>serveurs d'APIs REST centralisés</b>, une <b>base de données SQL</b> et un <b>stand de service autonome de boissons</b> piloté par un <b>Raspberry Pi (RPi)</b> avec débitmètre, électrovanne et capteur de pesée.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        t_26_p1, t_26_p2, t_26_sp, t_26_quiz = st.tabs([
+            "📶 Partie 1 : Analyse Informatique (Q1 à Q26)",
+            "🛠️ Partie 2 : Conception Réseau & RPi (Q27 à Q43)",
+            "⚡ Domaine Physique : NFC, Capteurs & Débitmètre (Q44 à Q66)",
+            "✍️ Entraînement & Auto-Évaluation 2026"
+        ])
+
+        with t_26_p1:
+            st.markdown("### 🔹 Partie 1 — Analyse du Système Informatique (4h30 / Questions Q1 à Q26)")
+            with st.expander("Q1 & Q2 — Diagramme des Cas d'Utilisation UML (DR-Pro1 & DR-Pro2)", expanded=True):
+                st.markdown(r"""
+                * **Q1 (Relations entre use cases)** :
+                  * `Ajouter sa carte bancaire` $\\xrightarrow{\\text{<<extend>>}}$ `Créer son compte` : La saisie des coordonnées bancaires est **facultative** à la création du compte (relation d'extension conditionnelle).
+                  * `Recharger son bracelet en ligne` $\\xrightarrow{\\text{<<include>>}}$ `S'authentifier` : L'authentification est **obligatoire et systématique** pour recharger (relation d'inclusion).
+                  * `Recharger son bracelet en ligne` $\\xrightarrow{\\text{<<include>>}}$ `Ajouter sa carte bancaire` : Une carte doit être renseignée pour débiter les fonds.
+                * **Q2 (Consultation des achats et solde)** :
+                  * Le festivalier peut exécuter `Consulter ses achats` et `Consulter le solde restant`. Ces cas sont liés à l'acteur principal `Festivalier` et incluent obligatoirement `<<include>>` `S'authentifier`.
+                """)
+            
+            with st.expander("Q3 à Q5 — Architecture Physique & Matérielle (DR-Pro3 & DR-Pro4)"):
+                st.markdown(r"""
+                * **Q3 (Liaisons et supports)** :
+                  * `Terminal Cashless (Mobile)` $\\leftrightarrow$ `Serveur APIs` : Liaison sans fil **Wi-Fi / 4G / 5G** transportant du **HTTPS REST**.
+                  * `Serveur APIs` $\\leftrightarrow$ `Serveur BDD` : Liaison filaire Ethernet LAN gigabit transportant des requêtes **TCP/IP SQL (port 3306)**.
+                  * `Terminal Cashless` $\\leftrightarrow$ `Bracelet Festivalier` : Liaison sans contact **NFC champ proche (13,56 MHz)**.
+                * **Q4 (Avantages/Inconvénients des matériels)** :
+                  * Smartphone Android : coût modéré, écran tactile ergonomique, batterie intégrée, mais sensibilité aux chocs et vol.
+                  * Terminal dédié TPE : robustesse industrielle, sécurité matérielle EMV/PCI-PTS, mais coût plus élevé et flexibilité logicielle moindre.
+                """)
+
+            with st.expander("Q14 à Q22 — Requêtes HTTP, API REST & Tokens de Session"):
+                st.markdown(r"""
+                * **Q14 (Nom de domaine)** : `ciss.fr` (extrait de l'URL `http://ciss.fr/cashlessonline/tpe/init/`).
+                * **Q15 (Méthodes HTTP REST)** : `GET` (lecture), `POST` (création/envoi), `PUT` (remplacement complet), `PATCH` (mise à jour partielle), `DELETE` (suppression).
+                * **Q16 (Données dans le body JSON)** : `"Stand": 8`, `"License": "542"`, `"SerialNumber": "9dbca32c-b3f2-4844-9372-39069f3acfcc"`.
+                * **Q17 (Point de vente)** : Le champ `"Stand": 8` correspond au stand **Snack 4** (d'après la légende topologique).
+                * **Q18 (SerialNumber)** : Identifiant unique matériel du terminal (UUID v4) permettant son enregistrement sécurisé.
+                * **Q19 (Code HTTP 200)** : Code de succès standard signifiant **OK** (requête traitée avec succès par le serveur web).
+                * **Q20 (APIKey)** : Jeton d'authentification cryptographique unique accordé au terminal pour signer et autoriser ses requêtes ultérieures sans réémettre le login/mot de passe.
+                * **Q21 (Timestamp 1733296780821)** : Nombre de millisecondes écoulées depuis l'époque Unix (1er janvier 1970 UTC). Permet d'horodater la transaction et d'éviter les attaques par rejeu (*Replay Attacks*).
+                * **Q22 (Rôle de la Session)** : Maintenir un état contextuel (*State*) entre un client et un serveur sur un protocole HTTP nativement sans état (*Stateless*).
+                """)
+
+            with st.expander("Q25 & Q26 — Requêtes SQL sur la Base de Données Festival"):
+                st.markdown(r"""
+                * **Q25 (Récupérer l'ID du festival programmé)** :
+                ```sql
+                SELECT id_festival FROM festivals WHERE statut = 'programmé';
+                ```
+                * **Q26 (Affecter un terminal au stand Snack 3)** :
+                ```sql
+                UPDATE terminals SET stand_id = (SELECT id FROM stands WHERE nom = 'Snack 3') 
+                WHERE serial_number = '9dbca32c-3f2-4844-9372-39069f3acfcc';
+                ```
+                *Mise à jour de la clé étrangère `stand_id` dans la table des terminaux.*
+                """)
+
+        with t_26_p2:
+            st.markdown("### 🔹 Partie 2 — Conception Réseau, Sécurité & Stand Autonome RPi (Q27 à Q43)")
+            with st.expander("Q27 à Q30 — Segmentation Réseau, Pare-feu Cisco ASA & Modèle OSI"):
+                st.markdown(r"""
+                * **Q27 (Configuration DMZ Cisco ASA)** :
+                  * Utilisation des **niveaux de sécurité (security-level)** de 0 à 100 : `outside` (0), `dmz` (50), `inside` (100). Le trafic ne peut aller que d'un niveau supérieur vers un niveau inférieur sans règle explicite.
+                  * Application d'**ACLs (Access Control Lists)** pour filtrer les flux entrants.
+                  * Mise en place de règles de **NAT/PAT** pour exposer les services web publics.
+                * **Q30 (Positionnement sur le modèle OSI)** :
+                  * **Couche 7 (Application)** : `HTTPS` (chiffrement TLS et protocole HTTP).
+                  * **Couche 3 (Réseau)** : `Sous-réseaux IP` (adressage logique et routage).
+                  * **Couche 2 (Liaison de données)** : `VLANs 802.1Q` (segmentation de diffusion Ethernet) et `SSID Wi-Fi` (identification du réseau sans fil 802.11).
+                """)
+
+            with st.expander("Q33 à Q39 — Stand Autonome Raspberry Pi & Débitmètre à Impulsions"):
+                st.markdown(r"""
+                * **Architecture du Stand Autonome** :
+                  * Un Raspberry Pi 5 sous Linux Debian pilote le stand via ses broches GPIO.
+                  * `RJ45 (WebSockets)` avec le terminal de paiement NFC.
+                  * `GPIO (TOR)` : Commande de l'électrovanne 12V d'ouverture du robinet.
+                  * `GPIO (Impulsiomètre)` : Lecture du débitmètre volumétrique à roue à aubes.
+                  * `GPIO (Analogique)` : Mesure du poids restant dans le fût via capteur de force à jauge de contrainte.
+                * **Q38 (Calcul du nombre d'impulsions & Débit)** :
+                  * Résolution du débitmètre : **1 impulsion = 2,5 mL**.
+                  * Pour un verre de **25 cL (250 mL)** :
+                    $$N_{\\text{impulsions}} = \\frac{250\\text{ mL}}{2,5\\text{ mL/imp}} = \\mathbf{100\\text{ impulsions}}$$
+                  * Durée maximale imposée : **11 s**.
+                  * Fréquence minimale d'impulsion : $f = 100 / 11 \\approx 9,09\\text{ Hz}$.
+                  * D'après la courbe de performance Pi4J (Figure 16), à $9\\text{ Hz}$, le **taux de détection est de 100%**. Aucune impulsion n'est perdue.
+                * **Q39 (Remplissage verre de 50 cL)** :
+                  * Volume : 500 mL $\\Rightarrow 200$ impulsions. La fréquence maximale garantissant 100% de détection est d'environ $200\\text{ Hz}$. La durée minimale théorique est $t_{\\min} = 200 / 200 = \\mathbf{1\\text{ s}}$ (en pratique limitée par le débit physique de la pompe).
+                """)
+
+            with st.expander("Q40 à Q43 — Diagramme de Classes UML & Tests Unitaires"):
+                st.markdown(r"""
+                * **Q40 (Méthode de demande de cycle)** :
+                  * Méthode `demandeDcy()` de la classe `Cycle`. La classe `Ihm` y a accès car elle est déclarée publique (`+`).
+                * **Q41 (Accès à l'attribut compteur)** :
+                  * L'attribut `compteur` de `CompteurImpulsion` est privé (`-`). La classe `Ihm` ne peut pas y accéder directement (respect du principe d'encapsulation de la POO). L'accès doit se faire via un accesseur public (*getter*).
+                * **Q42 (Test unitaire DebitMetreTest)** :
+                  * Test 1 : 100 impulsions $\\Rightarrow 250\\text{ mL}$ attendus, résultat obtenu $250\\text{ mL}$ $\\Rightarrow$ **Statut : PASS / OK**.
+                  * Test 2 : 144 impulsions pour 33 cL (330 mL attendus). Or $144 \\times 2,5 = 360\\text{ mL}$ réels $\\Rightarrow$ **Statut : FAILED (Expected: 330, Actual: 360)**.
+                """)
+
+        with t_26_sp:
+            st.markdown("### 🔹 Domaine de la Physique Appliquée (1h30 / Questions Q44 à Q66)")
+            st.markdown(r"""
+            #### 1. Métrologie du Débitmètre & Capteur de Force (Parties 3 & 4)
+            * **Capteur de poids à jauge de contrainte (Pont de Wheatstone)** :
+              * La déformation mécanique sous le poids du fût modifie la résistance $\Delta R/R$.
+              * La tension différentielle de déséquilibre est amplifiée par un ampli d'instrumentation puis convertie par un **CAN 12 bits** :
+                $$q = \frac{V_{\text{ref}}}{2^{12} - 1} = \frac{3,3}{4095} \approx 0,806\text{ mV}$$
+            
+            #### 2. Protocole sans contact NFC 13,56 MHz (Parties 5 & 6)
+            * **Norme internationale** : **ISO/IEC 14443 Type A/B** à la fréquence porteuse universelle de **13,56 MHz**.
+            * **Principe de Télé-Alimentation par Couplage Inductif Champ Proche** :
+              * Le terminal génère un champ magnétique alternatif haute fréquence grâce à sa boucle d'antenne primaire.
+              * Par induction électromagnétique (Loi de Faraday), une force électromotrice induite est générée dans l'antenne secondaire du bracelet passif du festivalier, alimentant la puce RFID sans pile.
+            * **Calcul d'accord résonant de l'antenne** :
+              * Pour maximiser le transfert d'énergie, le circuit d'antenne doit résonner exactement à $f_0 = 13,56\text{ MHz}$ :
+                $$f_0 = \frac{1}{2\pi \sqrt{L \cdot C}} \iff C = \frac{1}{4\pi^2 \cdot f_0^2 \cdot L}$$
+              * Avec une inductance de boucle typique $L = 2,5\,\mu\text{H}$ :
+                $$C = \frac{1}{4\pi^2 \cdot (13,56\times 10^6)^2 \cdot 2,5\times 10^{-6}} \approx 55,2\text{ pF}$$
+            """)
+
+        with t_26_quiz:
+            st.markdown("#### 🎯 Quiz Certifiant E4 — Session 2026")
+            q26_1 = st.radio("1. Dans un diagramme de cas d'utilisation UML, quelle relation relie l'ajout facultatif de carte bancaire à la création de compte ?", [
+                "<<include>>",
+                "<<extend>>",
+                "<<generalize>>",
+                "<<import>>"
+            ], key="quiz_e4_26_1")
+            q26_2 = st.radio("2. Si un débitmètre produit 1 impulsion tous les 2,5 mL, combien d'impulsions sont mesurées pour un volume de 33 cL ?", [
+                "100 impulsions",
+                "132 impulsions",
+                "144 impulsions",
+                "330 impulsions"
+            ], key="quiz_e4_26_2")
+            if st.button("Valider mes réponses Session 2026", key="btn_val_2026"):
+                s26 = 0
+                if q26_1 == "<<extend>>": s26 += 1
+                if q26_2 == "132 impulsions": s26 += 1
+                if s26 == 2:
+                    st.success("🎉 **2/2 Parfait !** 33 cL = 330 mL / 2,5 mL = 132 impulsions.")
+                else:
+                    st.warning(f"Score : {s26}/2. Révisez les corrections ci-dessus !")
+
+    # =========================================================================
+    # 2. SESSION 2025 : SEVEN-PARK
+    # =========================================================================
+    elif "Session 2025" in tab_e4_sel:
+        st.subheader("🚗 Session 2025 : Parking Multi-Niveaux Seven-Park — Code 25CIELAECRI")
+        st.markdown(r"""
+        <div class='ciel-card'>
+            <h4 style='color:#10b981; margin-top:0;'>📌 Contexte Industriel du Sujet</h4>
+            <p>Le système <b>Seven-Park</b> équipe un parking de 5 étages à Cergy-Pontoise. Il gère le comptage temps réel des véhicules par étage et zone, l'affichage dynamique sur panneaux LED matriciels, et la communication vers une passerelle <b>Seven Box</b> via <b>RS485</b> et <b>LoRa</b>. L'architecture réseau doit être durcie selon les recommandations <b>ANSSI et CNIL</b>.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        t_25_p1, t_25_p2, t_25_sp = st.tabs([
+            "📶 Domaine Professionnel : Réseaux & BDD (Q1 à Q24)",
+            "🛡️ Sécurité ANSSI/CNIL & Segmentation (Q25 à Q45)",
+            "⚡ Domaine Physique : Boucle Magnétique & RS485 (Q46 à Q69)"
+        ])
+
+        with t_25_p1:
+            st.markdown("### 🔹 Partie 1 — Analyse du Système Informatique & Affichage")
+            with st.expander("Q1 à Q5 — SysML, Use Cases & Déploiement", expanded=True):
+                st.markdown(r"""
+                * **Q1 (Cas d'utilisation)** :
+                  * Acteurs principaux : `Conducteur` (cherche une place), `Gestionnaire du Parking` (supervise et configure).
+                  * Acteur secondaire : `Panneaux d'informations` (reçoivent les ordres d'affichage).
+                * **Q2 (Diagramme d'exigences SysML)** :
+                  * Ajout de l'exigence de comptage par zone (`REQ-2.1`).
+                  * Problème identifié : *Deux véhicules trop rapprochés risquent de n'être comptés que comme un seul passage.*
+                * **Q4 & Q5 (Diagramme de déploiement & Afficheurs)** :
+                  * Chaque panneau d'information embarque un microcontrôleur Arduino exécutant le programme d'affichage.
+                  * Les modules LED Adafruit sont assemblés en matrices de $16\\times 32$ points.
+                """)
+
+            with st.expander("Q6 à Q11 — Trames de Commande des Afficheurs LED"):
+                st.markdown(r"""
+                * **Q6 (Décodage trame `1/25/12`)** :
+                  * Commande envoyée à l'afficheur N°1 : affichage à la ligne 2, couleur verte (5), texte ou nombre « 12 » places disponibles.
+                * **Q7 (Trame pour « PLACES LIBRES : 18 »)** :
+                  * Envoi de la commande de couleur de texte puis de la chaîne formatée avec le nombre 18 en blanc (`1/40/PLACES LIBRES/1/41/18`).
+                """)
+
+            with st.expander("Q14 & Q15 — Analyse de Risques & Séparation des Flux (DT8 & DT10)"):
+                st.markdown(r"""
+                * **Q14 (Conséquence de l'absence de sauvegarde BDD)** :
+                  * En cas de panne matérielle ou de rançongiciel (*ransomware*), perte définitive de l'historique d'occupation, impossibilité de facturer et blocage du contrôle d'accès (violation de la **disponibilité** et de l'**intégrité** selon le RGPD et l'ANSSI).
+                * **Q15 (Mélange des flux Téléphonie SIP & Comptage)** :
+                  * La téléphonie sur IP (VoIP SIP) nécessite une gigue très faible et une latence minimale. Mélanger ces flux avec le trafic de données sur le même réseau sans VLAN ni QoS provoque des coupures de communication vocale lors des pics de transmission de comptage.
+                """)
+
+        with t_25_p2:
+            st.markdown("### 🔹 Partie 2 — Conception Réseau & Recommandations ANSSI")
+            with st.expander("Segmentation en VLANs & Plan d'Adressage", expanded=True):
+                st.markdown(r"""
+                * **VLAN 32 (Production)** : regroupe les barrières, les ESP32, les afficheurs et la Seven Box (`192.168.7.0/24`).
+                * **VLAN 128 (Sauvegarde & Administration)** : réseau isolé dédié au serveur NAS de backup pour empêcher toute propagation de logiciel malveillant depuis les postes de terrain.
+                * **Règles de filtrage pare-feu** :
+                  * Autoriser uniquement le flux de sauvegarde planifié du serveur Seven Box vers le NAS.
+                  * Bloquer tout accès direct depuis les équipements de terrain vers le VLAN de sauvegarde.
+                """)
+
+        with t_25_sp:
+            st.markdown("### 🔹 Domaine de la Physique Appliquée (Q46 à Q69)")
+            st.markdown(r"""
+            #### 1. Détecteur de Véhicule par Boucle Magnétique Inductive (Partie 3)
+            * **Principe physique** : Une boucle de fil conducteur noyée dans la chaussée constitue une inductance $L$. Elle est intégrée dans un oscillateur résonant $LC$ oscillant à la fréquence :
+              $$f_0 = \frac{1}{2\pi\sqrt{L \cdot C}}$$
+            * **Effet du véhicule** : La masse métallique du châssis réduit l'inductance de la boucle ($\Delta L < 0$ par effet des courants de Foucault).
+            * **Conséquence** : La fréquence de résonance **augmente** ($\Delta f > 0$). Le circuit électronique détecte cette dérive fréquentielle et déclenche le signal de présence.
+
+            #### 2. Dépannage de la Liaison Série Différentielle RS-485 (Partie 4)
+            * **Ligne différentielle à deux fils (A et B)** : Le signal logique dépend de la différence de potentiel $V_A - V_B$ :
+              * État haut (Mark) : $V_A - V_B > +200\text{ mV}$.
+              * État bas (Space) : $V_A - V_B < -200\text{ mV}$.
+            * **Adaptation d'impédance** : Présence obligatoire de deux résistances de terminaison de **120 $\Omega$** à chaque extrémité de la ligne pour éliminer les réflexions d'ondes haute fréquence observées à l'oscilloscope.
+            """)
+
+    # =========================================================================
+    # 3. SESSION 2024 : QUALITÉ DE L'EAU (LANNION)
+    # =========================================================================
+    elif "Session 2024" in tab_e4_sel:
+        st.subheader("💧 Session 2024 : Surveillance Qualité de l'Eau — Code 24SN4SNIR1")
+        st.markdown(r"""
+        <div class='ciel-card'>
+            <h4 style='color:#3b82f6; margin-top:0;'>📌 Contexte Industriel du Sujet</h4>
+            <p>Station autonome de mesure immergée dans une rivière bretonne (Lannion). Une sonde multi-paramètres <b>AP-2000 (SDI-12)</b> transmet ses mesures à une carte microcontrôleur qui sérialise un <b>payload LoRaWAN vers The Things Network (TTN)</b>. Le serveur applicatif stocke les mesures en base <b>SQL</b> et assure la redistribution par <b>MQTT Mosquitto</b>.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        t_24_pro, t_24_sp = st.tabs([
+            "📶 Domaine Professionnel (Questions Q1 à Q26 / 60 points)",
+            "⚡ Sciences Physiques : SDI-12, Filtre en Z & LoRa (Q27 à Q53 / 40 points)"
+        ])
+
+        with t_24_pro:
+            with st.expander("Partie A — Architecture LoRaWAN & Boîtier LORIX (Q1 à Q7)", expanded=True):
+                st.markdown(r"""
+                * **Q1 (Architecture)** : Microcontrôleur = **End node** | Passerelle LoRa = **Gateway** | Serveur TTN = **NetworkServer** | Serveur distant = **ApplicationServer**.
+                * **Q2 (Technologie)** : Le Wi-Fi et le Bluetooth sont inadaptés car leur portée en milieu naturel extérieur est inférieure à 50 mètres.
+                * **Q5 & Q6 (Indice de protection IP65)** :
+                  * Premier chiffre (6) : **Totalement protégé contre les poussières**.
+                  * Second chiffre (5) : **Protégé contre les jets d'eau à la lance** de toutes directions.
+                """)
+
+            with st.expander("Partie B & C — Protocole SDI-12, C++ & Sérialisation Payload (Q8 à Q15)"):
+                st.markdown(r"""
+                * **Q8 (Commandes SDI-12)** : `0C!` (lance la mesure concurrente) puis `0D0!` et `0D1!` (récupèrent les résultats).
+                * **Q13 (Optimisation du codage)** :
+                  * Envoi en ASCII (`95.30`) : 5 octets (`0x39 0x35 0x2E 0x33 0x30`).
+                  * Envoi en entier binaire ($95,30 \times 100 = 9530 = \\text{0x253A}$) : **2 octets seulement**. Permet d'économiser 60% de bande passante radio.
+                * **Q15 (Sérialisation C++ du Payload)** :
+                ```cpp
+                void GestionStation::composerPayloadLoRa() {
+                    unsigned short int int_Temp = sonde->getTemp() * 100;
+                    unsigned short int int_Dosat = sonde->getDosat() * 100;
+                    unsigned short int int_Sal = sonde->getSal() * 100;
+                    unsigned short int int_Ph = sonde->getPh() * 100;
+                    unsigned short int int_Turb = sonde->getTurb() * 100;
+
+                    payload[0] = (unsigned char)(int_Temp >> 8);
+                    payload[1] = (unsigned char)(int_Temp & 0xFF);
+                    payload[2] = (unsigned char)(int_Dosat >> 8);
+                    payload[3] = (unsigned char)(int_Dosat & 0xFF);
+                    // Décalage pour chaque grandeur (10 octets au total)
+                }
+                ```
+                """)
+
+            with st.expander("Partie D & E — Découpage IPv4 /20, IPv6 EUI-64 & SQL (Q16 à Q26)"):
+                st.markdown(r"""
+                * **Q22 & Q23 (Découpage en /20 sur 172.20.0.0)** :
+                  * Masque `/20` = `255.255.240.0`.
+                  * Pas de progression sur le 3e octet : $256 - 240 = 16$.
+                  * DMZ : `172.20.0.0/20` (Broadcast: `172.20.15.255`, 4094 hôtes).
+                  * Informatique : `172.20.16.0/20` (Broadcast: `172.20.31.255`).
+                  * Finances : `172.20.32.0/20` (Broadcast: `172.20.47.255`).
+                * **Q25 & Q26 (Règle EUI-64 IPv6)** :
+                  * Adresse MAC : `fc:c2:3d:0a:68:07`.
+                  * Étape 1 : Insertion de `FF:FE` au milieu $\\Rightarrow$ `fc:c2:3d:FF:FE:0a:68:07`.
+                  * Étape 2 : Inversion du 7e bit (bit U/L) de l'octet de poids fort `0xFC` (`11111100` $\\to$ `11111110` = `0xFE`).
+                  * Interface ID : `fec2:3dff:fe0a:6807`.
+                  * Adresse IPv6 globale : `2001:0060:a245:0000:fec2:3dff:fe0a:6807`.
+                  * **Écriture compressée (Q26)** : `2001:60:a245::fec2:3dff:fe0a:6807`.
+                """)
+
+        with t_24_sp:
+            st.markdown(r"""
+            #### 1. SDI-12 & Filtrage Numérique Récursif en Z (Parties A & B)
+            * **Débit binaire SDI-12** : Trame de 340 bits durant 290 ms $\Rightarrow T_b = 290/340 = 0,852\text{ ms} \Rightarrow D = 1/T_b = 1200\text{ bit/s}$.
+            * **Équation aux différences du filtre** :
+              $$y_n = 0,0155 \cdot x_n + 0,0155 \cdot x_{n-1} + 0,969 \cdot y_{n-1}$$
+            * **Stabilité** : Pôle $z_p - 0,969 = 0 \iff z_p = 0,969$. Comme $|z_p| < 1$, le filtre numérique est **stable**. La présence de $y_{n-1}$ prouve qu'il est **récursif (IIR)**.
+
+            #### 2. Bilan de Liaison Radio LoRa 868 MHz (Partie C)
+            * **Duty cycle réglementaire (Q46)** : Temps d'émission $14,8\text{ s}$ sur 1 heure ($3600\text{ s}$) :
+              $$\alpha = \frac{14,8}{3600} = 0,41\% < 1\% \quad \text{(Conforme à la réglementation ARCEP)}$$
+            * **Pertes en espace libre FSL à 5 km (Q49)** :
+              $$\text{FSL} = 20\log_{10}(868\times 10^6) + 20\log_{10}(5\times 10^3) - 147,5 = \mathbf{105\text{ dB}}$$
+            * **Puissance reçue $P_{RX}$ & Marge (Q51 & Q52)** :
+              $$P_{RX} = \text{PIRE} - \text{FSL} - P_c + G_A = 15 - 105 - 3 + 4 = \mathbf{-89\text{ dBm}}$$
+              $$\text{Marge} = P_{RX} - S_{\text{sensibilité}} = -89 - (-140) = \mathbf{+51\text{ dB}}$$
+              *La marge étant largement positive ($+51\text{ dB} > 0$), la liaison à 5 km est validée.*
+            """)
+
+    # =========================================================================
+    # 4. SESSION 2023 : PANNEAUX LUMINEUX PML
+    # =========================================================================
+    elif "Session 2023" in tab_e4_sel:
+        st.subheader("💡 Session 2023 : Panneaux à Messages Lumineux (PML) — Code 23SN4SNIR1")
+        st.markdown(r"""
+        <div class='ciel-card'>
+            <h4 style='color:#f59e0b; margin-top:0;'>📌 Contexte Industriel du Sujet</h4>
+            <p>La commune d'Oyonnax supervise un réseau de <b>Panneaux à Messages Lumineux (PML)</b> urbains. Les panneaux sont raccordés à des modems cellulaires 4G dialoguant via un <b>APN Privé opérateur (172.16.88.0/24)</b> et un <b>tunnel VPN IPsec</b> vers le serveur de gestion de la mairie. L'épreuve porte sur le routage, le découpage en sous-réseaux, la programmation C++ et la communication série.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        with st.expander("Q6 à Q8 — Découpage Réseau de l'APN Privé en 64 Sous-Réseaux", expanded=True):
+            st.markdown(r"""
+            * **Problématique réseau** : Pour isoler chaque panneau et son modem, l'opérateur doit créer **64 sous-réseaux** à partir de la plage `172.16.88.0/24`.
+            * **Calcul du masque** :
+              * Pour 64 sous-réseaux : $2^N \ge 64 \Rightarrow N = 6$ bits empruntés sur la partie hôte.
+              * Nouveau préfixe CIDR : $24 + 6 = \\mathbf{/30}$.
+              * Masque décimal pointé : $\\mathbf{255.255.255.252}$.
+            * **Capacité d'hôtes** :
+              * Bits restants pour les hôtes : $32 - 30 = 2$ bits.
+              * Nombre d'adresses utiles : $2^2 - 2 = \\mathbf{2\\text{ hôtes utiles}}$ par sous-réseau (parfait pour une liaison point-à-point routeur-modem).
+            * **Plan d'adressage détaillé** :
+              * Sous-réseau 0 : `172.16.88.0/30` | Hôtes : `172.16.88.1` et `172.16.88.2` | Broadcast : `172.16.88.3`.
+              * Sous-réseau 1 : `172.16.88.4/30` | Hôtes : `172.16.88.5` et `172.16.88.6` | Broadcast : `172.16.88.7`.
+              * Sous-réseau 63 : `172.16.88.252/30` | Hôtes : `172.16.88.253` et `172.16.88.254` | Broadcast : `172.16.88.255`.
+            """)
+
+        with st.expander("Protocoles Série, Sockets C++ & Protocole ALPHA"):
+            st.markdown(r"""
+            * **Format de trame ALPHA** :
+              * `[SOH]` (Start of Header) + Code Type + Adresse Panneau + `[STX]` (Start of Text) + Données affichées + `[ETX]` (End of Text) + Checksum.
+            * **Programmation réseau C++** :
+              * Utilisation de classes de sockets TCP en mode non bloquant pour gérer les connexions simultanées vers les différents panneaux sans geler l'interface graphique de la mairie.
+            """)
+
+    # =========================================================================
+    # 5. ÉPREUVE BLANCHE AEROGUARD (6H / 100 PTS)
+    # =========================================================================
+    elif "AeroGuard" in tab_e4_sel:
+        st.subheader("🛡️ Sujet Blanc E4 Complet : Système 'AeroGuard' (6 h · 100 points)")
+        st.markdown(r"""
+        <div class='ciel-card'>
+            <h4 style='color:#6366f1; margin-top:0;'>📌 Présentation du Système d'Examen Blanc</h4>
+            <p>Supervision de 40 bornes connectées de surveillance de qualité de l'air urbain et recharge pour véhicules électriques.
+            Ce sujet inédit synthétise 100% des exigences des référentiels 2025/2026 : <b>70 points d'Informatique & Réseaux</b> et <b>30 points de Physique Appliquée</b>.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        col_ag1, col_ag2 = st.columns(2)
+        with col_ag1:
+            st.markdown(r"""
+            #### 📶 Partie 1 — Informatique & Réseaux (4h30 · 70 pts)
+            * **A. SysML & UML (15 pts)** : Traçabilité des exigences `<<satisfy>>` et `<<verify>>`, classes C++ avec destructeur virtuel, séquence de badge NFC.
+            * **B. Réseaux VLSM & Pare-feu (20 pts)** : Segmentation de la plage `172.16.20.0/24` :
+              * VLAN 10 Bornes (50 hôtes) : `/26` (`.0/26`).
+              * VLAN 20 Admin (12 hôtes) : `/28` (`.64/28`).
+              * VLAN 30 DMZ (5 hôtes) : `/29` (`.80/29`).
+              * Règles de filtrage de moindre privilège.
+            * **C. C++, SQL & REST (20 pts)** : Décodage Big-Endian trame CO2 (0x0190 = 400 ppm), requête `HAVING AVG(co2) > 1000`, API REST (`POST 201 Created`).
+            * **D. Cybersécurité ANSSI & RGPD (15 pts)** : Hachage des mots de passe avec sel lent (Argon2id/bcrypt), protection contre les attaques par force brute (MFA, Fail2ban).
+            """)
+        with col_ag2:
+            st.markdown(r"""
+            #### ⚡ Partie 2 — Sciences Physiques (1h30 · 30 pts)
+            * **E. Numérisation CAN 12 bits (15 pts)** :
+              * Capteur : $V_c = 0,01 T + 0,5$ avec $V_{\text{ref}} = 3,3\text{ V}$.
+              * Quantum : $q = 3,3 / 4096 \approx 0,806\text{ mV}$.
+              * À $25^\circ\text{C}$ : $V_c = 0,75\text{ V} \Rightarrow N = 931 = \text{0x3A3}$.
+              * Résolution : $\Delta T = 0,806\text{ mV} / 10\text{ mV} = 0,081^\circ\text{C}$.
+            * **F. Liaison RS-485 & Bilan LoRa (15 pts)** :
+              * RS-485 à 19 200 bit/s : $T_b = 52,08\,\mu\text{s}$, durée trame 8 octets $= 4,17\text{ ms}$.
+              * Bilan LoRa 868 MHz : $P_{RX} = -98\text{ dBm}$, sensibilité $-120\text{ dBm} \Rightarrow$ marge de réception confortable de $+22\text{ dB}$.
+            """)
+
+    # =========================================================================
+    # 6. GUIDE MÉTHODOLOGIQUE & BARÈMES E4
+    # =========================================================================
+    else:
+        st.subheader("📚 Guide Méthodologique & Grille d'Évaluation de l'Épreuve E4")
+        st.markdown(r"""
+        ### ⏱️ Gestion du Temps durant les 6 Heures d'Épreuve
+        | Plage horaire | Discipline | Coefficient / Points | Activités prioritaires |
+        | :--- | :--- | :---: | :--- |
+        | **0h00 - 0h30** | Analyse globale | — | Lecture intégrale du sujet, surlignage des contraintes, repérage des documents réponses (DR). |
+        | **0h30 - 3h30** | Informatique & Réseaux | 70 points | Modélisation SysML/UML, plan d'adressage VLSM, trames, C++ et requêtes SQL. |
+        | **3h30 - 5h00** | Sciences Physiques | 30 points | Calculs de filtres, CAN, bilan de puissance RF, oscillogrammes RS-485. |
+        | **5h00 - 5h45** | Cybersécurité & Synthèse | — | Recommandations ANSSI, conformité RGPD, matrice des flux pare-feu. |
+        | **5h45 - 6h00** | Relecture & Vérifications | — | Vérification de l'anonymat, unités systématiques ($V$, $A$, $\text{dBm}$, $\text{ms}$), pagination des DR. |
+
+        ### 🎯 Les 5 Règles d'Or pour Dépasser 16/20 en E4
+        1. **Toujours poser la formule littérale** avant toute application numérique (ex: $q = V_{\text{ref}} / (2^n - 1)$ ou $\text{PIRE} = P_{TX} + G - P_c$).
+        2. **Détailler le calcul de sous-réseau** (nombre de bits empruntés, calcul du masque décimal pointé, et broadcast).
+        3. **En C++, respecter rigoureusement la POO** : destructeur virtuel obligatoire dès qu'il y a héritage, libération `delete[]` pour les tableaux.
+        4. **En cybersécurité**, bannir les termes vagues : citer explicitement la méthode ANSSI (EBIOS RM), le hachage sécurisé (Argon2id, SHA-256) et les VLANs étanches.
+        5. **Ne jamais laisser une question sans réponse** : même partielle, une démarche logique rapporte des points au barème.
+        """)
+
+
 def render_home():
     d = _ud_get()
     t = _iso(_today())
@@ -4816,7 +6501,7 @@ def render_home():
     j_txt = '—' if jours is None else (f"J-{jours}" if jours > 0 else ("Jour J" if jours == 0 else "Passé"))
 
     nom = st.session_state.current_user
-    salut = "Salut." if nom == DEFAULT_USER else f"Salut, {_html_escape(nom.split()[0])}."
+    salut = "Salut." if nom == DEFAULT_USER else f"Salut, {nom.split()[0]}."
     st.markdown(f"""
     <div class='home-hero'>
         <div class='glow'></div>
@@ -4833,13 +6518,6 @@ def render_home():
     </div>
     """, unsafe_allow_html=True)
 
-    if is_guest():
-        g1, g2 = st.columns([3, 1])
-        with g1:
-            st.markdown("<div class='guest-banner'><div><b>Tu révises en invité.</b><br><span>Crée un compte (pseudo + mot de passe) pour garder tes stats, tes flashcards et ton vocabulaire.</span></div></div>", unsafe_allow_html=True)
-        with g2:
-            st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
-            nav_button('compte', 'Créer mon compte →', primary_if_active=False, key_prefix='homeg')
     st.markdown("<div class='sec-title'>Ta séance d'aujourd'hui · dans cet ordre</div>", unsafe_allow_html=True)
     c1, c2, c3 = st.columns(3)
     with c1:
@@ -4862,6 +6540,7 @@ def render_home():
     with c6:
         nav_button('enonces', 'Comprendre les énoncés →', primary_if_active=False, key_prefix='home')
 
+<<<<<<< HEAD
     nouveau = not (d['srs'] or d['vocab'] or d['qstats'] or d.get('history') or d['days'])
     if nouveau:
         st.markdown("<div class='sec-title'>Première fois ici ?</div>", unsafe_allow_html=True)
@@ -4874,6 +6553,9 @@ def render_home():
             _action_card('methodes', 'Guide', 'var(--muted)', 'Méthodes par matière', "Pour chaque matière, des façons de réviser du plus facile au plus exigeant.", 'Voir les méthodes →')
 
     st.markdown("<div class='sec-title'>À travailler en priorité</div>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='sec-title'>Ta maîtrise par matière</div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     mastery = d.get('domain_mastery', {})
     vues = d.get('qstats', {})
     mesurees = []
@@ -4902,6 +6584,7 @@ def render_home():
             st.rerun()
 
 
+<<<<<<< HEAD
 
 # ══════════════════════════════════════════════════════════════════════════════
 # V33 — THÈMES (sombre / gris / clair)
@@ -5801,27 +7484,59 @@ apply_pending_theme()
 current_theme()
 apply_theme()
 st.session_state['_xp_dernier'] = None   # remis à zéro à chaque affichage
+=======
+# Barre latérale : marque, profil, recherche, menu, compte
+init_user_session()
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 _slug = nav_current()
 with st.sidebar:
     u_name = st.session_state.current_user
     render_sidebar_header()
     render_sidebar_menu()
     st.markdown("---")
-    st.radio("Thème", list(THEMES), format_func=lambda k: THEMES[k]['label'], horizontal=True, key='theme',
-             on_change=_on_theme_change, label_visibility='collapsed')
+    with st.expander("Mon compte", expanded=False):
+        c_mode = st.radio("Action :", ["Connexion / Création", "Exporter mes données (Cloud Sync)"], horizontal=True, key="user_act_radio")
+        if "Connexion" in c_mode:
+            nom_in = st.text_input("Nom d'utilisateur :", value="" if u_name == "Invité BTS CIEL" else u_name, key="input_username")
+            role_in = st.selectbox("Option de spécialité :", ["Candidat Option A (Informatique & Réseaux)", "Candidat Option B (Électronique & Réseaux)", "Enseignant / Tuteur"], key="sel_role")
+            if st.button("Enregistrer mon profil", key="btn_save_profile"):
+                if nom_in.strip():
+                    st.session_state.current_user = nom_in.strip()
+                    st.session_state.user_role = role_in
+                    db = load_users()
+                    _nm = nom_in.strip()
+                    db[_nm] = _repair_user_data(db.get(_nm), _nm, role_in)
+                    db[_nm]['role'] = role_in
+                    db[_nm]['last_login'] = datetime.now().strftime('%Y-%m-%d %H:%M')
+                    st.session_state.user_progress = db[_nm]
+                    save_users(db)
+                    for _k in [k for k in st.session_state.keys() if str(k).startswith('v31_') and k != 'v31_seed']:
+                        del st.session_state[_k]
+                    st.session_state.pop('fc_mastered', None)
+                    st.success(f"Bienvenue, {nom_in} ! Vos scores et accomplissements sont synchronisés.")
+                    st.rerun()
+        else:
+            st.info("☁️ **Cloud Ready** : Vous pouvez exporter votre sauvegarde JSON pour la charger sur n'importe quel autre appareil ou la synchroniser.")
+            st.download_button("Télécharger ma progression (JSON)", data=json.dumps(st.session_state.user_progress, indent=2), file_name=f"progression_ciel_{u_name}.json", mime="application/json")
+    
 
 page = NAV_ITEMS[_slug][2]
 render_crumb(_slug)
-render_recovery_notice()
 
 
 if page == '🏠 Accueil & Dashboard':
     render_home()
 
 elif page == '📊 Mathématiques : Suites Arithmétiques & Géométriques':
+<<<<<<< HEAD
     page_header('Suites', 'Mathématiques appliquées : suites & dérivées')
     st.markdown("<p class='texte-attenue'>Cours complet, formules explicites, méthode de la dérivée, simulateurs interactifs et exercices de programmation Python</p>", unsafe_allow_html=True)
     tab_m1, tab_m2, tab_m3, tab_m4 = st.tabs(['📖 Cours & formules clés', '🧮 Calculatrice & simulateur de suites', '🐍 Traduction algorithmique Python', '✍️ Exercices pratiques & quiz'])
+=======
+    st.markdown("<div class='hero-title'>📊 Mathématiques Appliquées : Suites & Dérivées</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Cours complet, formules explicites, méthode de la dérivée, simulateurs interactifs et exercices de programmation Python</p>", unsafe_allow_html=True)
+    tab_m1, tab_m2, tab_m3, tab_m4 = st.tabs(['📖 Cours & Formules Clés', '🧮 Calculatrice & Simulateur de Suites', '🐍 Traduction Algorithmique Python', '✍️ Exercices Pratiques & Quiz'])
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     with tab_m1:
         st.subheader('1. Synthèse comparative : arithmétique vs géométrique')
         st.markdown("\n        La distinction entre ces deux modèles est la base de toute modélisation en réseaux et systèmes (allocation mémoire, incrémentation d'adresses, atténuation de signal, saturation de bande passante).")
@@ -5929,8 +7644,13 @@ elif page == '📊 Mathématiques : Suites Arithmétiques & Géométriques':
 
 
     st.markdown("---")
+<<<<<<< HEAD
     st.subheader("✍️ Quiz d'entraînement : 10 questions sur les suites")
     st.markdown("<p class='texte-attenue'>Teste ta maîtrise de toutes les notions de ce chapitre. Les XP gagnés s'ajoutent à ton profil (en invité, jusqu'à la fermeture de la page).</p>", unsafe_allow_html=True)
+=======
+    st.subheader("✍️ Grand Test d'Entraînement : 10 Questions Officielles sur les Suites")
+    st.markdown("<p style='color:#94a3b8;'>Testez votre maîtrise sur l'ensemble des notions de ce chapitre. Vos points sont automatiquement comptabilisés dans votre profil utilisateur !</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     score_suites = 0
     for idx_s, q_s in enumerate(QUIZZES_BANK_10["Suites"]):
@@ -5955,6 +7675,7 @@ elif page == '📊 Mathématiques : Suites Arithmétiques & Géométriques':
 
 
 elif page == '🛠️ Fiches Réussite Épreuve E5 (TP & Pratique)':
+<<<<<<< HEAD
     page_header("Réussir l'E5 (pratique)", 'Fiches réussite épreuve E5 : TP & pratiques de terrain')
     st.markdown("<p class='texte-attenue'>Guide complet, procédures pas-à-pas et fiches réflexes d'intervention pour réussir haut la main l'épreuve pratique E5 (Réseaux, SysAdmin, Cybersécurité & Électronique)</p>", unsafe_allow_html=True)
     tab_e5_1, tab_e5_2, tab_e5_3, tab_e5_4, tab_e5_5, tab_e5_6, tab_e5_7, tab_e5_8 = st.tabs(['📶 E5-01 : Cisco IOS (switch & routeur)', '🖥️ E5-02 : Linux Debian & SysAdmin', '🏢 E5-03 : Active Directory, DNS, DHCP & GPO', '🛡️ E5-04 : pare-feu pfSense, DMZ & flux', '🔍 E5-05 : Wireshark & trames', '⚡ E5-06 : électronique & bus', '📋 E5-07 : check-list diagnostic E5', '✍️ Auto-évaluation pratique E5'])
@@ -5962,6 +7683,15 @@ elif page == '🛠️ Fiches Réussite Épreuve E5 (TP & Pratique)':
         st.subheader('📶 Fiche E5-01 : commutateurs & routeurs Cisco (configuration & dépannage)')
         st.markdown("\n        <div class='ciel-card' >\n            <h4 style='color:var(--blue); margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur Cisco :</h4>\n            <p style='color:var(--text-2); margin-bottom:0;'>Être capable d'initialiser, sécuriser, segmentez en VLANs (802.1Q), configurer le routage inter-VLAN et appliquer le Port Security sur les équipements Cisco de l'atelier.</p>\n        </div>\n        ", unsafe_allow_html=True)
         with st.expander('1️⃣ Configuration initiale & sécurisation de base (switch/routeur)', expanded=True):
+=======
+    st.markdown("<div class='hero-title'>🛠️ Fiches Réussite Épreuve E5 : TP & Pratiques de Terrain</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Guide complet, procédures pas-à-pas et fiches réflexes d'intervention pour réussir haut la main l'épreuve pratique E5 (Réseaux, SysAdmin, Cybersécurité & Électronique)</p>", unsafe_allow_html=True)
+    tab_e5_1, tab_e5_2, tab_e5_3, tab_e5_4, tab_e5_5, tab_e5_6, tab_e5_7, tab_e5_8 = st.tabs(['📶 E5-01 : Cisco IOS (Switch & Routeur)', '🖥️ E5-02 : Linux Debian & SysAdmin', '🏢 E5-03 : Active Directory, DNS, DHCP & GPO', '🛡️ E5-04 : Pare-Feu pfSense, DMZ & Flux', '🔍 E5-05 : Wireshark & Trames', '⚡ E5-06 : Électronique & Bus', '📋 E5-07 : Check-List Diagnostic E5', '✍️ Auto-Évaluation Pratique E5'])
+    with tab_e5_1:
+        st.subheader('📶 Fiche E5-01 : Commutateurs & Routeurs Cisco (Configuration & Dépannage)')
+        st.markdown("\n        <div class='ciel-card' style='border-left: 6px solid #2563eb !important;'>\n            <h4 style='color:#1d4ed8; margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur Cisco :</h4>\n            <p style='color:#c7c7cc; margin-bottom:0;'>Être capable d'initialiser, sécuriser, segmentez en VLANs (802.1Q), configurer le routage inter-VLAN et appliquer le Port Security sur les équipements Cisco de l'atelier.</p>\n        </div>\n        ", unsafe_allow_html=True)
+        with st.expander('1️⃣ Configuration Initiale & Sécurisation de Base (Switch/Routeur)', expanded=True):
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
             st.markdown("\n            ```cisco\n            enable\n            configure terminal\n            hostname SW-L2-CIEL\n            enable secret CiscoPass123!\n            \n            ! Sécurisation de l'accès Console\n            line console 0\n              password ConsolePass!\n              login\n              logging synchronous\n              exit\n              \n            ! Sécurisation des lignes VTY (SSH / Telnet)\n            line vty 0 15\n              password VtyPass!\n              login\n              transport input ssh\n              exit\n              \n            ! Chiffrement des mots de passe en clair dans le fichier de config\n            service password-encryption\n            \n            ! Bannière d'avertissement légal\n            banner motd # ACCES RESTREINT - BTS CIEL E5 - UTILISATEURS AUTORISES SEULEMENT #\n            ```\n            ")
         with st.expander("2️⃣ Configuration des VLANs & assignation des ports d'accès", expanded=False):
             st.markdown("\n            ```cisco\n            ! 1. Création des VLANs dans la base de données\n            vlan 10\n              name RESEAU_ADMIN\n            vlan 20\n              name RESEAU_PROD\n            vlan 30\n              name DMZ_SERVEURS\n            vlan 99\n              name GESTION_NATIVE\n            exit\n            \n            ! 2. Assignation d'une plage de ports au VLAN 10 (Mode Access)\n            interface range FastEthernet 0/1 - 10\n              switchport mode access\n              switchport access vlan 10\n              spanning-tree portfast          ! Active l'accès immédiat sans délai STP\n              no shutdown\n            ```\n            ")
@@ -5974,9 +7704,15 @@ elif page == '🛠️ Fiches Réussite Épreuve E5 (TP & Pratique)':
         with st.expander('🔍 Commandes de diagnostic & vérification E5 (boîte à outils)', expanded=False):
             st.markdown("\n            | Commande Cisco IOS | Objectif de Vérification E5 |\n            | :--- | :--- |\n            | `show vlan brief` | Vérifier que tous les VLANs existent et que les bons ports sont attribués. |\n            | `show interfaces trunk` | Vérifier que le lien Trunk est actif, en 802.1Q, et que les VLANs passent. |\n            | `show ip interface brief` | Vérifier l'état physique (`Status`) et logique (`Protocol`) des interfaces (`up/up`). |\n            | `show ip route` | Inspecter la table de routage IP du routeur ou switch L3. |\n            | `show port-security interface f0/5` | Vérifier si un port est bloqué suite à une violation d'adresse MAC (`err-disabled`). |\n            | `show running-config` | Consulter la configuration active en mémoire vive (RAM). |\n            ")
     with tab_e5_2:
+<<<<<<< HEAD
         st.subheader('🖥️ Fiche E5-02 : Linux Debian Server & administration système')
         st.markdown("\n        <div class='ciel-card' >\n            <h4 style='color:var(--green); margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur Linux :</h4>\n            <p style='color:var(--text-2); margin-bottom:0;'>Savoir configurer le réseau fixe, gérer les utilisateurs/groupes, appliquer les permissions fines (`chmod`, SUID, SGID, Sticky, ACLs), éditer `sudoers`, écrire des scripts Bash et gérer les services systemd.</p>\n        </div>\n        ", unsafe_allow_html=True)
         with st.expander('1️⃣ Configuration réseau fixe (`/etc/network/interfaces`)', expanded=True):
+=======
+        st.subheader('🖥️ Fiche E5-02 : Linux Debian Server & Administration Système')
+        st.markdown("\n        <div class='ciel-card' style='border-left: 6px solid #10b981 !important;'>\n            <h4 style='color:#065f46; margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur Linux :</h4>\n            <p style='color:#c7c7cc; margin-bottom:0;'>Savoir configurer le réseau fixe, gérer les utilisateurs/groupes, appliquer les permissions fines (`chmod`, SUID, SGID, Sticky, ACLs), éditer `sudoers`, écrire des scripts Bash et gérer les services systemd.</p>\n        </div>\n        ", unsafe_allow_html=True)
+        with st.expander('1️⃣ Configuration Réseau Fixe (`/etc/network/interfaces`)', expanded=True):
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
             st.markdown("\n            ```bash\n            # Éditer le fichier de configuration réseau\n            nano /etc/network/interfaces\n\n            # Configuration statique de l'interface eth0\n            auto eth0\n            iface eth0 inet static\n                address 192.168.1.100/24\n                gateway 192.168.1.254\n                dns-nameservers 192.168.1.200 8.8.8.8\n\n            # Appliquer les modifications\n            systemctl restart networking\n            # Ou avec la commande ip :\n            ip addr add 192.168.1.100/24 dev eth0\n            ip route add default via 192.168.1.254\n            ```\n            ")
         with st.expander('2️⃣ Gestion des utilisateurs, groupes & privilèges sudo', expanded=False):
             st.markdown('\n            ```bash\n            # 1. Création d\'un groupe d\'ingénieurs\n            groupadd -g 2000 tech_ciel\n\n            # 2. Création d\'un utilisateur avec son répertoire personnel /home/antoine\n            useradd -m -u 1500 -g tech_ciel -s /bin/bash antoine\n            passwd antoine\n\n            # 3. Ajout au groupe sudo pour les privilèges d\'administration\n            usermod -aG sudo antoine\n\n            # 4. Configuration fine de Sudoers (/etc/sudoers.d/ciel)\n            echo "antoine ALL=(ALL:ALL) ALL" > /etc/sudoers.d/ciel\n            # Autorisateurs sans mot de passe pour un service spécifique :\n            echo "%tech_ciel ALL=(ALL) NOPASSWD: /bin/systemctl restart apache2" >> /etc/sudoers.d/ciel\n            chmod 0440 /etc/sudoers.d/ciel\n            ```\n            ')
@@ -5988,8 +7724,13 @@ elif page == '🛠️ Fiches Réussite Épreuve E5 (TP & Pratique)':
             st.markdown("\n            | Commande Linux | Rôle Diagnostic E5 |\n            | :--- | :--- |\n            | `ip a` / `ip route` | Vérifier les adresses IP configurées et la passerelle par défaut. |\n            | `ss -tulpn` / `netstat -an` | Lister tous les ports TCP/UDP en écoute et leurs PID. |\n            | `systemctl status <service>` | Inspecter l'état d'un service (active, dead, failed). |\n            | `journalctl -u <service> -n 30` | Consulter les 30 dernières lignes de journal systemd d'un service. |\n            | `tail -f /var/log/auth.log` | Suivre en temps réel les tentatives de connexion et d'authentification. |\n            | `df -h` / `free -m` | Vérifier l'occupation de l'espace disque et la mémoire RAM disponible. |\n            ")
     with tab_e5_3:
         st.subheader('🏢 Fiche E5-03 : Active Directory, DNS, DHCP & GPO (Windows Server)')
+<<<<<<< HEAD
         st.markdown("\n        <div class='ciel-card' >\n            <h4 style='color:var(--violet); margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur Active Directory :</h4>\n            <p style='color:var(--text-2); margin-bottom:0;'>Maîtriser la gestion de domaine ADDS, la création d'OU, d'utilisateurs/groupes, le déploiement de GPO (LSDOU), et les services d'infrastructure DNS / DHCP.</p>\n        </div>\n        ", unsafe_allow_html=True)
         with st.expander("1️⃣ Arborescence ADDS & commandes PowerShell d'administration", expanded=True):
+=======
+        st.markdown("\n        <div class='ciel-card' style='border-left: 6px solid #8b5cf6 !important;'>\n            <h4 style='color:#6d28d9; margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur Active Directory :</h4>\n            <p style='color:#c7c7cc; margin-bottom:0;'>Maîtriser la gestion de domaine ADDS, la création d'OU, d'utilisateurs/groupes, le déploiement de GPO (LSDOU), et les services d'infrastructure DNS / DHCP.</p>\n        </div>\n        ", unsafe_allow_html=True)
+        with st.expander("1️⃣ Arborescence ADDS & Commandes PowerShell d'Administration", expanded=True):
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
             st.markdown('\n            ```powershell\n            # 1. Créer la structure d\'Unités d\'Organisation (OU)\n            New-ADOrganizationalUnit -Name "Direction" -Path "DC=ciel,DC=local"\n            New-ADOrganizationalUnit -Name "Ingénieurs" -Path "DC=ciel,DC=local"\n            New-ADOrganizationalUnit -Name "Techniciens" -Path "DC=ciel,DC=local"\n\n            # 2. Créer un utilisateur dans une OU\n            New-ADUser -Name "Alice Martin" `\n                       -GivenName "Alice" `\n                       -Surname "Martin" `\n                       -UserPrincipalName "amartin@ciel.local" `\n                       -SamAccountName "amartin" `\n                       -Path "OU=Ingénieurs,DC=ciel,DC=local" `\n                       -AccountPassword (Read-Host -AsSecureString "Password123!") `\n                       -Enabled $true `\n                       -ChangePasswordAtLogon $false\n\n            # 3. Créer un groupe de sécurité et ajouter le membre\n            New-ADGroup -Name "G_Ingenieurs" -GroupScope Global -GroupCategory Security `\n                        -Path "OU=Ingénieurs,DC=ciel,DC=local"\n            Add-ADGroupMember -Identity "G_Ingenieurs" -Members "amartin"\n            ```\n            ')
         with st.expander("2️⃣ Stratégies de groupe (GPO) & ordre d'application LSDOU", expanded=False):
             st.markdown("\n            * **Ordre d'application LSDOU** :\n              1. **L**ocal (Stratégie locale de la machine)\n              2. **S**ite (Site Active Directory)\n              3. **D**omaine (`ciel.local`)\n              4. **OU** (Unité d'Organisation spécifique)\n              *Règle d'or* : La stratégie la plus proche de l'objet (OU) prévaut sur la stratégie parente (Domaine).\n            * **Cas d'usage E5 fréquents** :\n              - Mappage automatique de lecteur réseau (`G:` $\\rightarrow$ `\\\\SRV-FILE\\PartageData`).\n              - Restriction du Panneau de Configuration et de l'invite de commande CMD.\n              - Déploiement d'un fond d'écran d'entreprise obligatoire.\n            * **Commandes de rafraîchissement & diagnostic GPO** :\n              - `gpupdate /force` (Sur le poste client)\n              - `gpresult /r` ou `rsop.msc` (Consulter le jeu de stratégies résultant).\n            ")
@@ -6000,6 +7741,7 @@ elif page == '🛠️ Fiches Réussite Épreuve E5 (TP & Pratique)':
         with st.expander('🔍 Commandes diagnostic Active Directory / Windows Server', expanded=False):
             st.markdown("\n            | Commande PowerShell / CMD | Rôle Diagnostic E5 |\n            | :--- | :--- |\n            | `dcdiag` | Diagnostic complet de santé du Contrôleur de Domaine Active Directory. |\n            | `nslookup srv-web.ciel.local` | Tester la résolution de nom DNS directe et inverse. |\n            | `Test-NetConnection -ComputerName srv-ad -Port 389` | Tester l'ouverture du port LDAP (389) ou LDAPS (636). |\n            | `nltest /dsgetdc:ciel.local` | Vérifier quel contrôleur de domaine a authentifié la machine. |\n            | `ipconfig /all` & `ipconfig /flushdns` | Afficher la config IP et vider le cache DNS client. |\n            ")
     with tab_e5_4:
+<<<<<<< HEAD
         st.subheader('🛡️ Fiche E5-04 : pare-feu pfSense, DMZ & matrice des flux')
         st.markdown("\n        <div class='ciel-card' >\n            <h4 style='color:var(--red); margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur pfSense :</h4>\n            <p style='color:var(--text-2); margin-bottom:0;'>Configurer les zones WAN, LAN et DMZ, appliquer la règle d'isolation stricte DMZ $\\rightarrow$ LAN, mettre en place les règles de filtrage et le NAT/PAT Port Forwarding.</p>\n        </div>\n        ", unsafe_allow_html=True)
         with st.expander('1️⃣ Architecture réseau à 3 interfaces & adressage', expanded=True):
@@ -6007,30 +7749,56 @@ elif page == '🛠️ Fiches Réussite Épreuve E5 (TP & Pratique)':
         with st.expander("2️⃣ Règle d'or d'isolation de la DMZ (inviolable)", expanded=False):
             st.markdown("\n            <div class='ciel-card' style='background:color-mix(in srgb, var(--red) 6%, transparent) !important;'>\n                <b style='color:var(--red);'>⚠️ Règle de Sécurité Numéro 1 en E5 :</b><br>\n                Une machine située en <b>DMZ ne doit JAMAIS pouvoir initier de connexion vers le réseau LAN interne</b>.<br>\n                Si le serveur Web DMZ est compromis par un pirate, celui-ci ne pourra pas attaquer les postes du réseau LAN.\n            </div>\n            ", unsafe_allow_html=True)
         with st.expander('3️⃣ Matrice des ports & flux réseaux de référence (À apprendre par cœur)', expanded=False):
+=======
+        st.subheader('🛡️ Fiche E5-04 : Pare-Feu pfSense, DMZ & Matrice des Flux')
+        st.markdown("\n        <div class='ciel-card' style='border-left: 6px solid #ef4444 !important;'>\n            <h4 style='color:#b91c1c; margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur pfSense :</h4>\n            <p style='color:#c7c7cc; margin-bottom:0;'>Configurer les zones WAN, LAN et DMZ, appliquer la règle d'isolation stricte DMZ $\\rightarrow$ LAN, mettre en place les règles de filtrage et le NAT/PAT Port Forwarding.</p>\n        </div>\n        ", unsafe_allow_html=True)
+        with st.expander('1️⃣ Architecture Réseau à 3 Interfaces & Adressage', expanded=True):
+            st.markdown("\n            * **WAN (Wide Area Network)** : Interface d'accès externe (`10.0.0.2/24` ou IP Publique).\n            * **LAN (Local Area Network)** : Zone réseau interne sécurisée (`192.168.1.254/24`).\n            * **DMZ (Demilitarized Zone)** : Zone réseau isolée hébergeant les services ouverts à l'extérieur (`172.16.0.254/24`).\n            ")
+        with st.expander("2️⃣ Règle d'Or d'Isolation de la DMZ (Inviolable)", expanded=False):
+            st.markdown("\n            <div class='ciel-card' style='background:rgba(255,69,58,0.06) !important; border-left: 5px solid #dc2626 !important;'>\n                <b style='color:#ff453a;'>⚠️ Règle de Sécurité Numéro 1 en E5 :</b><br>\n                Une machine située en <b>DMZ ne doit JAMAIS pouvoir initier de connexion vers le réseau LAN interne</b>.<br>\n                Si le serveur Web DMZ est compromis par un pirate, celui-ci ne pourra pas attaquer les postes du réseau LAN.\n            </div>\n            ", unsafe_allow_html=True)
+        with st.expander('3️⃣ Matrice des Ports & Flux Réseaux de Référence (À Apprendre par Cœur)', expanded=False):
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
             st.markdown("\n            | Service | Protocole | Port | Sens Recommandé | Rôle & Explication |\n            | :--- | :--- | :--- | :--- | :--- |\n            | **DNS** | UDP / TCP | `53` | LAN -> DMZ / WAN | Résolution de noms de domaine. |\n            | **HTTP / HTTPS** | TCP | `80` / `443` | WAN -> DMZ (NAT) | Accès aux serveurs Web publics. |\n            | **SSH** | TCP | `22` | LAN -> DMZ | Administration à distance sécurisée. |\n            | **LDAP / LDAPS** | TCP | `389` / `636` | LAN -> DC | Annuaire d'entreprise ADDS. |\n            | **Kerberos AD** | TCP / UDP | `88` | LAN -> DC | Jetons d'authentification AD. |\n            | **SMB / CIFS** | TCP | `445` | LAN -> FileSRV | Partage de fichiers Windows. |\n            | **MQTTS** | TCP | `8883` | DMZ -> IoT Broker | Transport IoT chiffré TLS. |\n            ")
         with st.expander('4️⃣ Procédure de configuration NAT / PAT (port forwarding pfSense)', expanded=False):
             st.markdown('\n            1. Aller dans **Firewall $\\rightarrow$ NAT $\\rightarrow$ Port Forward**.\n            2. Cliquer sur **Add (Top)** :\n               - **Interface** : `WAN`\n               - **Protocol** : `TCP`\n               - **Destination** : `WAN Address`\n               - **Destination Port Range** : `HTTP (80)`\n               - **Redirect Target IP** : `172.16.0.10` (IP du serveur Web DMZ)\n               - **Redirect Target Port** : `HTTP (80)`\n               - **Filter Rule Association** : `Pass` (Génère la règle de pare-feu automatiquement)\n            3. Cliquer sur **Save** puis **Apply Changes**.\n            ')
     with tab_e5_5:
+<<<<<<< HEAD
         st.subheader('🔍 Fiche E5-05 : Wireshark & diagnostics de trames réseaux')
         st.markdown("\n        <div class='ciel-card' >\n            <h4 style='color:var(--blue); margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur Wireshark :</h4>\n            <p style='color:var(--text-2); margin-bottom:0;'>Capturer, filtrer et décoder des paquets réseaux pour identifier un dysfonctionnement, réconcilier une connexion TCP ou analyser un protocole applicatif.</p>\n        </div>\n        ", unsafe_allow_html=True)
         with st.expander("1️⃣ Filtres d'affichage Wireshark essentiels pour l'examen", expanded=True):
+=======
+        st.subheader('🔍 Fiche E5-05 : Wireshark & Diagnostics de Trames Réseaux')
+        st.markdown("\n        <div class='ciel-card' style='border-left: 6px solid #0284c7 !important;'>\n            <h4 style='color:#0369a1; margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur Wireshark :</h4>\n            <p style='color:#c7c7cc; margin-bottom:0;'>Capturer, filtrer et décoder des paquets réseaux pour identifier un dysfonctionnement, réconcilier une connexion TCP ou analyser un protocole applicatif.</p>\n        </div>\n        ", unsafe_allow_html=True)
+        with st.expander("1️⃣ Filtres d'Affichage Wireshark Essentiels pour l'Examen", expanded=True):
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
             st.markdown('\n            | Filtre d\'Affichage Wireshark | Rôle Diagnostic E5 |\n            | :--- | :--- |\n            | `ip.addr == 192.168.1.50` | Filtrer tout le trafic concernant une adresse IP spécifique. |\n            | `tcp.port == 443` | Isoler le trafic Web sécurisé HTTPS. |\n            | `tcp.flags.syn == 1 and tcp.flags.ack == 0` | Identifier les demandes de connexion TCP (Handshake SYN). |\n            | `dns.qname contains "ciel"` | Filtrer les requêtes DNS portant sur le domaine d\'examen. |\n            | `dhcp.option.dhcp == 3` | Filtrer les paquets DHCP Request lors d\'un bail d\'adresse. |\n            | `arp.opcode == 2` | Filtrer les réponses ARP (Utile pour détecter un ARP Spoofing). |\n            | `http.request.method == "POST"` | Inspecter les envois de formulaires et identifiants en clair. |\n            ')
         with st.expander("2️⃣ Méthodologie d'analyse d'une séquence TCP 3-way handshake", expanded=False):
             st.markdown("\n            ```\n            Client (192.168.1.10)                        Serveur (192.168.1.50:80)\n                   |                                                 |\n                   |------- [SYN] Seq=0 ----------------------------->|  (Étape 1 : Demande)\n                   |<------ [SYN, ACK] Seq=0 Ack=1 ------------------|  (Étape 2 : Accord)\n                   |------- [ACK] Seq=1 Ack=1 ---------------------->|  (Étape 3 : Validation)\n                   |                                                 |\n            ```\n            * **Anomalie d'examen** : Si le serveur répond par `[RST, ACK]`, le port est fermé ou rejeté par un pare-feu !\n            ")
         with st.expander("3️⃣ Fonctionnalité 'Follow TCP Stream' & export d'objets", expanded=False):
             st.markdown("\n            * **Follow TCP Stream** : Clic droit sur un paquet TCP $\\rightarrow$ *Follow $\\rightarrow$ TCP Stream*. Permet de reconstituer l'intégralité du dialogue applicatif (HTTP, SMTP, FTP, Modbus) en texte clair.\n            * **Exportation d'Objets HTTP** : Menu *File $\\rightarrow$ Export Objects $\\rightarrow$ HTTP*. Permet d'extraire un fichier (image, PDF, binaire) téléchargé pendant la capture.\n            ")
     with tab_e5_6:
+<<<<<<< HEAD
         st.subheader('⚡ Fiche E5-06 : électronique, oscilloscope & bus industriels')
         st.markdown("\n        <div class='ciel-card' >\n            <h4 style='color:var(--warn); margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur l'Atelier Électronique :</h4>\n            <p style='color:var(--text-2); margin-bottom:0;'>Régler les calibres de l'oscilloscope, effectuer des mesures de tension/période/fréquence, calculer des quantums CAN, et contrôler le signal sur les bus I2C, SPI, CAN ou Modbus.</p>\n        </div>\n        ", unsafe_allow_html=True)
         with st.expander("1️⃣ Mesures physiques à l'oscilloscope numérique", expanded=True):
+=======
+        st.subheader('⚡ Fiche E5-06 : Électronique, Oscilloscope & Bus Industriels')
+        st.markdown("\n        <div class='ciel-card' style='border-left: 6px solid #eab308 !important;'>\n            <h4 style='color:#a16207; margin-top:0;'>🎯 Objectifs de l'Épreuve E5 sur l'Atelier Électronique :</h4>\n            <p style='color:#c7c7cc; margin-bottom:0;'>Régler les calibres de l'oscilloscope, effectuer des mesures de tension/période/fréquence, calculer des quantums CAN, et contrôler le signal sur les bus I2C, SPI, CAN ou Modbus.</p>\n        </div>\n        ", unsafe_allow_html=True)
+        with st.expander("1️⃣ Mesures Physiques à l'Oscilloscope Numérique", expanded=True):
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
             st.markdown('\n            * **Tension Crête-à-Crête $V_{pp}$** : $V_{pp} = N_{\\text{div\\_vert}} \\times S_v$\n            * **Tension Maximale $V_{max}$** : $V_{max} = \\frac{V_{pp}}{2}$\n            * **Tension Efficace $V_{\\text{eff}}$** : $V_{\\text{eff}} = \\frac{V_{max}}{\\sqrt{2}} \\approx 0,707 \\times V_{max}$ (Signal sinusoïdal)\n            * **Période $T$** : $T = N_{\\text{div\\_horiz}} \\times S_h$\n            * **Fréquence $f$** : $f = \\frac{1}{T}$\n            * **Déphasage $\\Delta \\phi$** : $\\Delta \\phi = 360^\\circ \\times \\frac{\\Delta t}{T}$\n            ')
         with st.expander('2️⃣ Convertisseurs CAN / CNA (ADC / DAC)', expanded=False):
             st.markdown('\n            * **Quantum $q$** : $q = \\frac{V_{\\text{ref}}}{2^n - 1}$\n              - *Exemple CAN 12 bits sous 5,0V* : $q = \\frac{5,0}{4095} \\approx 1,221\\text{ mV}$.\n            * **Valeur Numérique Entière $N$** : $N = \\text{arrondi}\\left(\\frac{V_e}{q}\\right)$\n              - *Exemple pour $V_e = 2,5\\text{ V}$* : $N = \\text{arrondi}\\left(\\frac{2,5}{0,001221}\\right) = 2048$.\n            ')
         with st.expander('3️⃣ Synthèse des bus industriels de terrain (atelier E5)', expanded=False):
             st.markdown('\n            | Bus de Terrain | Lignes Physiques | Type de Signal | Spécificités & Points de Contrôle E5 |\n            | :--- | :--- | :--- | :--- |\n            | **I2C** | 2 fils (`SDA`, `SCL`) | Synchrone | Résistances de tirage Pull-Up ($4,7\\text{ k}\\Omega$). Adressage 7 bits. |\n            | **SPI** | 4 fils (`MOSI`, `MISO`, `SCLK`, `CS`) | Synchrone Full-Duplex | Liaison maître-esclave très rapide (plusieurs MHz). |\n            | **Bus CAN** | 2 fils (`CAN_H`, `CAN_L`) | Différentiel | Résistances de terminaison de $120\\ \\Omega$. Bit dominant 0 / récessif 1. |\n            | **Modbus RTU** | 2 fils (`A`, `B` / RS-485) | Différentiel Asynchrone | Code Fonction `03` (Read Holding Registers), contrôle CRC-16. |\n            ')
     with tab_e5_7:
+<<<<<<< HEAD
         st.subheader("📋 Fiche E5-07 : check-list diagnostic & grille d'intervention E5")
         st.markdown("\n        <div class='ciel-card' >\n            <h4 style='color:var(--blue); margin-top:0;'>🧭 Guide Méthodologique de Résolution de Panne en 5 Étapes :</h4>\n            <p style='color:var(--text-2);'>Suis rigoureusement ce protocole lors de tes évaluations pratiques E5 pour ne négliger aucun point du barème :</p>\n            \n            ```\n            [Étape 1 : Vérification Couche 1 Physique]\n              └── Câble RJ45 / Fibre correctement encliqueté ? Voyants Link/Act allumés ? Équipement alimenté ?\n            \n            [Étape 2 : Vérification Couche 2 Liaison]\n              └── Adresse MAC détectée ? Port du switch dans le bon VLAN ? (`show vlan brief` / `ip link`)\n            \n            [Étape 3 : Vérification Couche 3 Réseau]\n              └── IP, Masque et Passerelle configurés ? PING passerelle OK ? PING DNS OK ? (`ping 192.168.1.254`)\n            \n            [Étape 4 : Vérification Couche 4/7 Transport & Application]\n              └── Port ouvert sur la cible ? Service démarré ? (`ss -tulpn` / `nc -zvw3 IP PORT` / `curl -Iv`)\n            \n            [Étape 5 : Documentation & Compte-Rendu d'Intervention]\n              └── Rédiger la fiche de synthèse d'examen avec les symptômes, la cause racine et la solution appliquée.\n            ```\n        </div>\n        ", unsafe_allow_html=True)
+=======
+        st.subheader("📋 Fiche E5-07 : Check-List Diagnostic & Grille d'Intervention E5")
+        st.markdown("\n        <div class='ciel-card' style='border-top: 5px solid #2563eb !important;'>\n            <h4 style='color:#1d4ed8; margin-top:0;'>🧭 Guide Méthodologique de Résolution de Panne en 5 Étapes :</h4>\n            <p style='color:#c7c7cc;'>Suivez rigoureusement ce protocole lors de vos évaluations pratiques E5 pour ne négliger aucun point du barème :</p>\n            \n            ```\n            [Étape 1 : Vérification Couche 1 Physique]\n              └── Câble RJ45 / Fibre correctement encliqueté ? Voyants Link/Act allumés ? Équipement alimenté ?\n            \n            [Étape 2 : Vérification Couche 2 Liaison]\n              └── Adresse MAC détectée ? Port du switch dans le bon VLAN ? (`show vlan brief` / `ip link`)\n            \n            [Étape 3 : Vérification Couche 3 Réseau]\n              └── IP, Masque et Passerelle configurés ? PING passerelle OK ? PING DNS OK ? (`ping 192.168.1.254`)\n            \n            [Étape 4 : Vérification Couche 4/7 Transport & Application]\n              └── Port ouvert sur la cible ? Service démarré ? (`ss -tulpn` / `nc -zvw3 IP PORT` / `curl -Iv`)\n            \n            [Étape 5 : Documentation & Compte-Rendu d'Intervention]\n              └── Rédiger la fiche de synthèse d'examen avec les symptômes, la cause racine et la solution appliquée.\n            ```\n        </div>\n        ", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     with tab_e5_8:
         st.subheader('✍️ Auto-évaluation pratique E5 (QCM de validation)')
         st.markdown("Teste tes réflexes d'intervention pratique avant de passer devant les examinateurs :")
@@ -6051,9 +7819,15 @@ elif page == '🛠️ Fiches Réussite Épreuve E5 (TP & Pratique)':
 
 
 elif page == '📄 Fiches Savoir & Fiches Montage':
+<<<<<<< HEAD
     page_header('Fiches savoir N°1 à 12', 'Recueil des fiches savoir et fiches montage')
     st.markdown("<p class='texte-attenue'>Guide complet, exhaustif et verbatim de toutes les Fiches Savoir (N°1 à N°12), Fiche Physique et Fiches Montage (N°1 & N°2) du BTS CIEL (Option A)</p>", unsafe_allow_html=True)
     tab_fs1, tab_fs2, tab_fs3, tab_fs4, tab_fs5 = st.tabs(['⚡ Fiches savoir électronique (1 à 4 & physique)', '💻 Fiches savoir informatique (5 à 8)', '📶 Fiches savoir réseaux & com (9 à 12)', '🛠️ Fiches montage (N°1 & N°2)', '✍️ Auto-évaluation fiches savoir'])
+=======
+    st.markdown("<div class='hero-title'>📄 Recueil Officiel des Fiches Savoir & Fiches Montage</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Guide complet, exhaustif et verbatim de toutes les Fiches Savoir (N°1 à N°12), Fiche Physique et Fiches Montage (N°1 & N°2) du BTS CIEL (Option A)</p>", unsafe_allow_html=True)
+    tab_fs1, tab_fs2, tab_fs3, tab_fs4, tab_fs5 = st.tabs(['⚡ Fiches Savoir Électronique (1 à 4 & Physique)', '💻 Fiches Savoir Informatique (5 à 8)', '📶 Fiches Savoir Réseaux & Com (9 à 12)', '🛠️ Fiches Montage (N°1 & N°2)', '✍️ Auto-Évaluation Fiches Savoir'])
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     with tab_fs1:
         st.subheader('⚡ Fiches savoir : électronique, puissance & signaux')
         with st.expander('📄 FICHE SAVOIR N°1 : le pont en H (contrôle de moteur CC)', expanded=True):
@@ -6114,8 +7888,13 @@ elif page == '📄 Fiches Savoir & Fiches Montage':
 
 
 elif page == '🛡️ TP Cybersécurité, Gouvernance & pfSense':
+<<<<<<< HEAD
     page_header('Cybersécurité : EBIOS, PKI, VPN', 'Cybersécurité avancée et gouvernance')
     st.markdown("<p class='texte-attenue'>Plateforme de référence regroupant l'intégralité des 4 cours d'expertise : EBIOS RM & PIA CNIL, PKI & Certificats X.509, Matrice des Flux & Pare-feu pfSense, Chiffrage & VPN (IPsec / OpenVPN).</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>🛡️ Master Hub Cybersécurité Avancée & Gouvernance</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Plateforme de référence regroupant l'intégralité des 4 cours d'expertise : EBIOS RM & PIA CNIL, PKI & Certificats X.509, Matrice des Flux & Pare-feu pfSense, Chiffrage & VPN (IPsec / OpenVPN).</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
     tab_c1, tab_c2, tab_c3, tab_c4, tab_c5, tab_c6, tab_c7 = st.tabs([
         "📊 1. EBIOS RM & PIA (CNIL)",
@@ -6134,7 +7913,7 @@ elif page == '🛡️ TP Cybersécurité, Gouvernance & pfSense':
         st.subheader("1. Analyse des risques : méthode EBIOS RM & PIA (RGPD / CNIL)")
         st.markdown("""
         <div class='ciel-card'>
-            <h4 style='color: var(--blue); margin-top: 0;'>📌 Deux méthodes complémentaires de référence en France</h4>
+            <h4 style='color: #38bdf8; margin-top: 0;'>📌 Deux méthodes complémentaires de référence en France</h4>
             <p>La sécurité informatique ne se limite pas à des outils techniques : elle repose sur une analyse formelle des menaces et de la conformité réglementaire :</p>
             <ul>
                 <li><b>EBIOS RM (ANSSI)</b> : <i>Expression des Besoins et Identification des Objectifs de Sécurité - Risk Manager</i>. Protège les <b>actifs métiers et le système d'information de l'organisation</b> (conformité ISO/IEC 27005).</li>
@@ -6195,7 +7974,7 @@ elif page == '🛡️ TP Cybersécurité, Gouvernance & pfSense':
         st.subheader("2. Infrastructure à clés publiques (PKI) & certificats X.509")
         st.markdown("""
         <div class='ciel-card'>
-            <h4 style='color: var(--blue); margin-top: 0;'>🔑 Qu'est-ce qu'un Certificat Numérique X.509 ?</h4>
+            <h4 style='color: #38bdf8; margin-top: 0;'>🔑 Qu'est-ce qu'un Certificat Numérique X.509 ?</h4>
             <p>Un certificat est un <b>fichier électronique standardisé</b> qui lie formellement une <b>identité</b> (Nom de domaine FQDN, serveur, personne, objet connecté) à une <b>clé publique</b>. Cette liaison n'a de valeur que parce qu'elle est <b>cryptographiquement signée par une Autorité de Certification (CA) de confiance</b>.</p>
         </div>
         """, unsafe_allow_html=True)
@@ -6242,7 +8021,7 @@ elif page == '🛡️ TP Cybersécurité, Gouvernance & pfSense':
         st.subheader("3. Pare-feu pfSense, DMZ & matrice des flux réseau")
         st.markdown("""
         <div class='ciel-card'>
-            <h4 style='color: var(--blue); margin-top: 0;'>🧱 Pourquoi une Matrice des Flux avant de Configurer ?</h4>
+            <h4 style='color: #38bdf8; margin-top: 0;'>🧱 Pourquoi une Matrice des Flux avant de Configurer ?</h4>
             <p><b>Pas de pare-feu sans plan !</b> Configurer un pare-feu au jugé crée des "trous de sécurité" béants ou bloque des services indispensables. La <b>Matrice des Flux</b> est le document de référence normatif validé par les équipes qui recense chaque communication autorisée.</p>
         </div>
         """, unsafe_allow_html=True)
@@ -6289,7 +8068,7 @@ elif page == '🛡️ TP Cybersécurité, Gouvernance & pfSense':
         st.subheader("4. Chiffrage cryptographique & tunnels VPN (IPsec / OpenVPN)")
         st.markdown("""
         <div class='ciel-card'>
-            <h4 style='color: var(--blue); margin-top: 0;'>🔒 Les 5 Piliers de la Cryptographie & Réseaux Privés Virtuels</h4>
+            <h4 style='color: #38bdf8; margin-top: 0;'>🔒 Les 5 Piliers de la Cryptographie & Réseaux Privés Virtuels</h4>
             <p>Concevoir un réseau sécurisé implique de protéger les communications en transit à travers des réseaux non fiables (Internet). Les protocoles VPN créent un tunnel chiffré étanche entre deux sites distants ou pour des utilisateurs nomades.</p>
         </div>
         """, unsafe_allow_html=True)
@@ -6429,8 +8208,13 @@ elif page == '🛡️ TP Cybersécurité, Gouvernance & pfSense':
     # TAB 6 : FLASHCARDS SPÉCIFIQUES CYBER (20 CARTES)
     # =========================================================================
     with tab_c6:
+<<<<<<< HEAD
         st.subheader("6. Flashcards réflexes spéciales cybersécurité (20 cartes)")
         st.markdown("<p class='texte-attenue'>Entraîne ta mémoire sur les notions incontournables des 4 nouveaux cours d'examen.</p>", unsafe_allow_html=True)
+=======
+        st.subheader("6. Flashcards Réflexes Spéciales Cybersécurité (20 Cartes)")
+        st.markdown("<p style='color:#94a3b8;'>Entraînez votre mémoire active sur les notions incontournables des 4 nouveaux cours d'examen.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         
         CYBER_CARDS_20 = [
             {"q": "Quelle est la différence fondamentale d'objectif entre EBIOS RM et le PIA / AIPD ?", "a": "EBIOS RM (ANSSI) protège le système d'information et les actifs de l'organisation. Le PIA (CNIL) protège la vie privée, les droits et les libertés des personnes physiques (RGPD Art. 35)."},
@@ -6464,7 +8248,11 @@ elif page == '🛡️ TP Cybersécurité, Gouvernance & pfSense':
         st.markdown(f"**Carte {idx_c + 1} / {len(CYBER_CARDS_20)}**")
         st.markdown(f"""
         <div class='flashcard-box-modern'>
+<<<<<<< HEAD
             <span style='font-size: var(--fs-sm); text-transform: uppercase; color: var(--blue); font-weight: 700; letter-spacing: var(--ls-caps);'>QUESTION CYBERSÉCURITÉ</span>
+=======
+            <span style='font-size: 0.8rem; text-transform: uppercase; color: #38bdf8; font-weight: 700; letter-spacing: 0.05em;'>QUESTION CYBERSÉCURITÉ</span>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
             <div class='flashcard-q-text' style='margin-top: 12px;'>{card['q']}</div>
         </div>
         """, unsafe_allow_html=True)
@@ -6473,7 +8261,11 @@ elif page == '🛡️ TP Cybersécurité, Gouvernance & pfSense':
         if rev_c:
             st.markdown(f"""
             <div class='flashcard-a-box'>
+<<<<<<< HEAD
                 <b style='color: var(--green);'>Réponse attendue :</b><br>
+=======
+                <b style='color: #059669;'>Réponse officielle :</b><br>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
                 {card['a']}
             </div>
             """, unsafe_allow_html=True)
@@ -6492,8 +8284,13 @@ elif page == '🛡️ TP Cybersécurité, Gouvernance & pfSense':
     # TAB 7 : GRAND EXAMEN BLANC CYBER (20 QUESTIONS AVEC XP)
     # =========================================================================
     with tab_c7:
+<<<<<<< HEAD
         st.subheader("7. Examen blanc : 20 questions de synthèse")
         st.markdown("<p class='texte-attenue'>Teste tes connaissances sur les 4 cours : jusqu'à <b>+100 XP</b> à gagner.</p>", unsafe_allow_html=True)
+=======
+        st.subheader("7. Grand Examen Blanc Certifiant : 20 Questions de Synthèse")
+        st.markdown("<p style='color:#94a3b8;'>Testez l'ensemble de vos connaissances sur les 4 cours pour valider votre maîtrise et créditer jusqu'à <b>+100 XP</b> sur votre profil.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
         CYBER_EXAM_20 = [
             {"q": "1. Quel organisme français est l'auteur officiel de la méthode d'analyse de risques EBIOS Risk Manager ?", "opts": ["L'ANSSI", "La CNIL", "Le Ministère des Armées", "L'AFNOR"], "rep": "L'ANSSI", "expl": "EBIOS RM est développé et publié par l'ANSSI (conforme ISO 27005)."},
@@ -6558,8 +8355,13 @@ elif page == '🛡️ TP Cybersécurité, Gouvernance & pfSense':
 
 
 elif page == '📖 Culture Générale & Expression (CGE)':
+<<<<<<< HEAD
     page_header('Culture générale (CGE)', 'Culture générale & expression (épreuve E1)')
     st.markdown("<p class='texte-attenue'>Préparation méthodologique de l'épreuve écrite E1 (Coefficient 2, 3h), thèmes officiels 2025/2026/2027 et entraînements</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>📖 Culture Générale & Expression (Épreuve E1)</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Préparation méthodologique de l'épreuve écrite E1 (Coefficient 2, 3h), thèmes officiels 2025/2026/2027 et entraînements</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
     tab_cge1, tab_cge2, tab_cge3, tab_cge4 = st.tabs([
         "🎯 Réforme & méthodologie E1",
@@ -6571,9 +8373,15 @@ elif page == '📖 Culture Générale & Expression (CGE)':
     with tab_cge1:
         st.subheader("1. Modalités officielles & structure de l'épreuve E1")
         st.markdown("""
+<<<<<<< HEAD
 <div class='ciel-card' >
     <h4 style='color: var(--blue); margin-top: 0;'>📋 Cadre Réglementaire de l'Épreuve Écrite E1</h4>
     <ul style='color: var(--text-2); line-height: 1.8;'>
+=======
+<div class='ciel-card' style='border-left: 6px solid #2563eb !important;'>
+    <h4 style='color: #1d4ed8; margin-top: 0;'>📋 Cadre Réglementaire de l'Épreuve Écrite E1</h4>
+    <ul style='color: #e4e4e7; line-height: 1.8;'>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         <li><b>Coefficient officiel</b> : <b>2</b> (Épreuve écrite nationale de <b>3 heures</b>, réformée depuis l'arrêté de juillet 2023).</li>
         <li><b>Notation globale</b> : Notée sur <b>20 points</b>, scindée en deux parties équilibrées (10 pts + 10 pts).</li>
         <li><b>Changement majeur de la réforme</b> : Fin de la synthèse de documents académique stricte et de l'écriture personnelle isolée ! L'épreuve privilégie désormais la confrontation d'idées, la finesse d'analyse et l'argumentation critique.</li>
@@ -6585,7 +8393,7 @@ elif page == '📖 Culture Générale & Expression (CGE)':
         with col_cge_p1:
             st.markdown("""
 <div class='ciel-card'>
-    <h4 style='color: var(--blue); margin-top: 0;'>Partie 1 : Questions sur le Corpus (10 pts)</h4>
+    <h4 style='color: #0284c7; margin-top: 0;'>Partie 1 : Questions sur le Corpus (10 pts)</h4>
     <p><b>Durée conseillée : 1h15 à 1h20</b></p>
     <ul>
         <li><b>Composition du corpus</b> : 2 à 3 documents complémentaires (textes littéraires, essais philosophiques ou sociologiques, articles de presse, documents iconographiques ou artistiques).</li>
@@ -6599,7 +8407,7 @@ elif page == '📖 Culture Générale & Expression (CGE)':
         with col_cge_p2:
             st.markdown("""
 <div class='ciel-card'>
-    <h4 style='color: var(--violet); margin-top: 0;'>Partie 2 : Rédaction d'un Essai (10 pts)</h4>
+    <h4 style='color: #7c3aed; margin-top: 0;'>Partie 2 : Rédaction d'un Essai (10 pts)</h4>
     <p><b>Durée conseillée : 1h20 à 1h30 (dont 15 min de relecture)</b></p>
     <ul>
         <li><b>Sujet au choix</b> : Choix entre 2 sujets d'essai problématisés en lien direct avec le thème annuel de deuxième année.</li>
@@ -6617,9 +8425,15 @@ elif page == '📖 Culture Générale & Expression (CGE)':
     with tab_cge2:
         st.subheader("2. Thème de 2e année (session 2026) : « Les animaux et nous : imaginer, connaître, comprendre l'animal »")
         st.markdown("""
+<<<<<<< HEAD
 <div class='ciel-card' style=' background: color-mix(in srgb, var(--green) 6%, transparent);'>
     <h4 style='color: var(--green); margin-top: 0;'>📖 Problématique Officielle du Bulletin Officiel (BO n°17)</h4>
     <p style='color: var(--green);'>L'homme n'a cessé de rêver les animaux comme autant de miroirs, d'emblèmes voire de repoussoirs de lui-même. Objets de fascination, de délectation ou d'effroi, les animaux suscitent une multiplicité de représentations artistiques et philosophiques. Ce thème invite à interroger la frontière poreuse entre l'humain et l'animal, la hiérarchie des espèces et les responsabilités éthiques contemporaines.</p>
+=======
+<div class='ciel-card' style='border-left: 6px solid #10b981 !important; background: rgba(48,209,88,0.06);'>
+    <h4 style='color: #065f46; margin-top: 0;'>📖 Problématique Officielle du Bulletin Officiel (BO n°17)</h4>
+    <p style='color: #30d158;'>L'homme n'a cessé de rêver les animaux comme autant de miroirs, d'emblèmes voire de repoussoirs de lui-même. Objets de fascination, de délectation ou d'effroi, les animaux suscitent une multiplicité de représentations artistiques et philosophiques. Ce thème invite à interroger la frontière poreuse entre l'humain et l'animal, la hiérarchie des espèces et les responsabilités éthiques contemporaines.</p>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 </div>
         """, unsafe_allow_html=True)
 
@@ -6658,8 +8472,13 @@ elif page == '📖 Culture Générale & Expression (CGE)':
     with tab_cge3:
         st.subheader("3. Thème précédent (session 2025) : « À table ! : formes et enjeux du repas »")
         st.markdown("""
+<<<<<<< HEAD
 <div class='ciel-card' >
     <h4 style='color: var(--warn); margin-top: 0;'>🍽️ Enjeux Sociologiques, Anthropologiques & Écologiques du Repas</h4>
+=======
+<div class='ciel-card' style='border-left: 6px solid #f59e0b !important;'>
+    <h4 style='color: #ffcc33; margin-top: 0;'>🍽️ Enjeux Sociologiques, Anthropologiques & Écologiques du Repas</h4>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     <p>Le repas n'est pas un simple besoin biologique de nutrition : c'est un <b>fait social total</b>, un rituel de commensalité, d'intégration sociale et un miroir des inégalités.</p>
     <ul>
         <li><b>Commensalité & Liens sociaux</b> : Partager le pain (*cum panis* = compagnon). Le banquet platonicien, les repas de famille, la fête villageoise.</li>
@@ -6689,6 +8508,7 @@ elif page == '📖 Culture Générale & Expression (CGE)':
 
 
 elif page == '🗓️ Révision Semaine par Semaine (BTS Blanc)':
+<<<<<<< HEAD
     page_header('BTS blanc : programme et planning', 'Programme de révision semaine par semaine (A à Z)')
     st.markdown("<p class='texte-attenue'>Cours magistraux exhaustifs issus de 132 documents de cours, fiches savoirs, travaux pratiques, flashcards actives et examens blancs à scores persistants</p>", unsafe_allow_html=True)
     with st.expander("🗓️ Vue d'ensemble du planning (BTS blanc des 9, 10 et 11 décembre)", expanded=False):
@@ -6699,6 +8519,10 @@ elif page == '🗓️ Révision Semaine par Semaine (BTS Blanc)':
             st.markdown("\n        <div class='ciel-card'>\n            <h4 style='color:var(--blue); margin-top:0;'>📅 Semaine 1 : Réseaux, Adressage & Commutation</h4>\n            <ul>\n                <li><b>Révisez</b> : Modèle OSI (7 couches), Adressage IPv4/IPv6, Masques VLSM.</li>\n                <li><b>Pratiquez</b> : Le <i>Générateur de Subnetting</i> et la configuration des VLANs 802.1Q dans la sandbox <i>Cisco IOS</i>.</li>\n                <li><b>Exercice clé</b> : Décodage de trames brutes dans le <i>Lab Wireshark</i>.</li>\n            </ul>\n        </div>\n        \n        <div class='ciel-card'>\n            <h4 style='color:var(--blue); margin-top:0;'>📅 Semaine 2 : Cybersécurité & Administration Système</h4>\n            <ul>\n                <li><b>Révisez</b> : Cryptographie (AES/RSA/SHA), Top 10 OWASP, Active Directory (OUs, GPO LSDOU) et droits Linux (chmod).</li>\n                <li><b>Pratiquez</b> : Configuration de règles UFW/IPtables et sécurisation de bases SQL via des requêtes préparées.</li>\n                <li><b>Exercice clé</b> : Sandbox <i>Linux Bash</i> (chmod octal) et analyse des tickets Kerberos.</li>\n            </ul>\n        </div>\n        \n        <div class='ciel-card'>\n            <h4 style='color:var(--blue); margin-top:0;'>📅 Semaine 3 : Développement C++ & Python Réseau</h4>\n            <ul>\n                <li><b>Révisez</b> : Gestion de la mémoire (Tas vs Pile), pointeurs `*`, références `&`, `new[]`/`delete[]`, POO (héritage, classes abstraites).</li>\n                <li><b>Pratiquez</b> : Debugger C++ (correction de fuites mémoire) et programmation de Sockets TCP/UDP Python.</li>\n                <li><b>Exercice clé</b> : Analyse des destructeurs virtuels et des conteneurs STL (`std::vector`).</li>\n            </ul>\n        </div>", unsafe_allow_html=True)
         with col_w2:
             st.markdown("\n        <div class='ciel-card'>\n            <h4 style='color:var(--blue); margin-top:0;'>📅 Semaine 4 : Électronique, Bus Terrain & Oscilloscope</h4>\n            <ul>\n                <li><b>Révisez</b> : Lois de Kirchhoff, Loi d'Ohm, Bus CAN (CAN_H/L, arbitrage CSMA/CR), Modbus RTU, I2C, SPI et numérisation (CAN/ADC).</li>\n                <li><b>Pratique</b> : Le <i>Lab Kirchhoff & Ohm</i>, le <i>Lab Oscilloscope</i> (calcul de Vpp, Veff, T, f) et le générateur de Quantum.</li>\n                <li><b>Exercice clé</b> : Décodage d'oscillogrammes et calculs de résistance équivalente.</li>\n            </ul>\n        </div>\n        \n        <div class='ciel-card'>\n            <h4 style='color:var(--blue); margin-top:0;'>📅 Semaine 5 : Modélisation UML, SysML & Projet E6</h4>\n            <ul>\n                <li><b>Révisez</b> : Diagrammes BDD, IBD, Exigences, Classes UML, Séquence et États-Transitions.</li>\n                <li><b>Pratique</b> : Le <i>Lab UML & SysML</i> et la création de plans de tests d'intégration (PVL) avec `pytest`.</li>\n                <li><b>Exercice clé</b> : Génération du diagramme de Gantt pour le suivi de projet E6.</li>\n            </ul>\n        </div>\n        \n        <div class='ciel-card'>\n            <h4 style='color:var(--blue); margin-top:0;'>📅 Semaine 6 : Annales Officielles & Marathons de Quiz</h4>\n            <ul>\n                <li><b>Révisez</b> : Sujets d'Annales BTS CIEL 2024 & 2025.</li>\n                <li><b>Pratique</b> : Lance le mode <i>Marathon / Méga-Marathon (40-50 questions)</i> dans le Grand Quiz d'Examen.</li>\n                <li><b>Objectif Final</b> : Obtenir une moyenne supérieure à 80% sur l'ensemble des domaines !</li>\n            </ul>\n        </div>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>🗓️ Programme de Révision Semaine par Semaine (A à Z)</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Cours magistraux exhaustifs issus des 132 sources officielles, fiches savoirs, travaux pratiques, flashcards actives et examens blancs à scores persistants</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     tab_w1, tab_w2, tab_w3, tab_w4, tab_w5, tab_w6 = st.tabs([
         'Semaine 1 (réseaux & commutation)', 
@@ -7288,10 +9112,17 @@ L'atténuation en espace libre calculée pour la distance de liaison est $A_{\te
 
 
 elif page == '🎯 Révision Totale BTS Blanc (9-11 Déc)':
+<<<<<<< HEAD
     page_header('BTS blanc : révision totale', 'Hub de révision totale - BTS blanc (9, 10 & 11 décembre)')
     st.markdown("<p class='texte-attenue'>Centrale de préparation intensive regroupant l'intégralité des cours, TP, annales et fiches de synthèse du notebook</p>", unsafe_allow_html=True)
     st.markdown("\n    <div class='ciel-card' style=' background: color-mix(in srgb, var(--warn) 5%, transparent);'>\n        <h3 style='color: var(--warn); margin-top: 0;'>🚨 Objectif Échéance : Examens du 9, 10 et 11 Décembre 2026</h3>\n        <p style='color: var(--warn);'>Cette page rassemble <b>les 61 sources et TP</b> déposés dans ton notebook pour une révision transversale sans aucune impasse.</p>\n    </div>", unsafe_allow_html=True)
     tab_tot1, tab_tot2, tab_tot3 = st.tabs(['📚 Synthèse exhaustive des 6 piliers', '🛠️ Récapitulatif des TP de réseau & SysAdmin', "📝 Générateur d'examen blanc multi-matières"])
+=======
+    st.markdown("<div class='hero-title'>🎯 Hub de Révision Totale - BTS Blanc (9, 10 & 11 Décembre)</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Centrale de préparation intensive regroupant l'intégralité des cours, TP, annales et fiches de synthèse du notebook</p>", unsafe_allow_html=True)
+    st.markdown("\n    <div class='ciel-card' style='border-left: 6px solid #f59e0b !important; background: rgba(255,204,51,0.05);'>\n        <h3 style='color: #ffcc33; margin-top: 0;'>🚨 Objectif Échéance : Examens du 9, 10 et 11 Décembre 2026</h3>\n        <p style='color: #ffcc33;'>Ce hub rassemble <b>l'ensemble des 61 sources et TPs</b> déposés dans votre notebook pour une révision transversale sans aucune impasse.</p>\n    </div>", unsafe_allow_html=True)
+    tab_tot1, tab_tot2, tab_tot3 = st.tabs(['📚 Synthèse Exhaustive des 6 Piliers', '🛠️ Récapitulatif des TP de Réseau & SysAdmin', "📝 Générateur d'Examen Blanc Multi-Matières"])
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     with tab_tot1:
         st.subheader('Synthèse globale du programme officiel')
         st.markdown("\n        #### 1. 📶 Réseaux, Telecommunications & Commutation\n        * **Modèle OSI / TCP-IP** : 7 couches OSI (PDU: Bit, Trame, Paquet, Segment, Donnée).\n        * **Adressage IPv4 / IPv6 & VLSM** : Masques CIDR (`/24` à `/30`), calculs de réseau/broadcast, adresses IPv6 (128 bits, SLAAC, NDP).\n        * **VLANs & Trunking 802.1Q** : Tag 4 octets, VLAN natif, routage inter-VLAN (*Router-on-a-Stick*).\n        * **Routage** : Statique (`ip route 0.0.0.0 0.0.0.0`), dynamique OSPF (Aires/Areas, état de lien).\n        * **Services Infrastructure** : DHCP (DORA), DNS (`A`, `AAAA`, `CNAME`, `MX`, `PTR`), NAT/PAT.\n        * **Fibre Optique & RS485** : Réflexion totale interne, Snell-Descartes $\\sin(i_{\\text{limite}}) = \\frac{n_2}{n_1}$, Monomode (9 µm) vs Multimode, Modbus RTU (Function Code `03`).\n\n        #### 2. 🔒 Cybersécurité, EBIOS RM & RGPD\n        * **Cryptographie** : Chiffrement Symétrique (AES-128/256), Asymétrique (RSA, bi-clés), Hachage (SHA-256).\n        * **Sécurité Applicative** : Top 10 OWASP (Injections SQL via requêtes préparées, XSS, CSRF).\n        * **Sécurité Réseau & Système** : Cisco Port Security (`protect`, `restrict`, `shutdown`), UFW/IPTables, Tunnels VPN (IPsec L3 vs TLS L4), MQTTS.\n        * **Méthodologie EBIOS RM (5 Ateliers)** : 1. Cadrage & Valeurs métiers $\\rightarrow$ 2. Sources de risque (SR/OV) $\\rightarrow$ 3. Scénarios stratégiques $\\rightarrow$ 4. Scénarios opérationnels $\\rightarrow$ 5. Traitement du risque.\n        * **RGPD & PIA** : Privacy Impact Assessment (Art. 35 RGPD, principes de minimisation et de base légale).\n\n        #### 3. 💻 Développement Software (C, C++, Python & Git)\n        * **Gestion Mémoire C/C++** : Pile (Stack) vs Tas (Heap), allocation dynamique (`new[]`/`delete[]`), pointeurs bruts, références, fuites mémoire.\n        * **Langage C** : Directives préprocesseur (`#define`, `#include`), structures (`struct`), unions (`union` à mémoire partagée), masquage de bits (`& 0x04`).\n        * **POO C++** : Encapsulation (`private`/`protected`/`public`), héritage, polymorphisme, destructeurs virtuels, classes abstraites (`virtual void f() = 0;`), STL (`std::vector`, `std::thread`, `std::mutex`).\n        * **Python Réseau** : Sockets client/serveur TCP/UDP, traitement HTTP/JSON.\n\n        #### 4. 🖥️ Administration Système (Debian & Active Directory)\n        * **Linux Debian** : Permissions octales `chmod` (`755`, `750`), SUID (4000), SGID (2000), Sticky Bit (1000), ACLs (`getfacl`/`setfacl`), `systemd`, `bash` redirection (`>`, `>>`, `|`).\n        * **Windows Server Active Directory** : Forêt, Domaine, Unités d'Organisation (OU), GPO (Ordre LSDOU), rôles ADDS, DNS, DHCP.\n\n        #### 5. 🔌 Électronique, Signaux & Bus\n        * **Fiches Savoir & Montages** :\n          - *Pont en H (Fiche Savoir N°1 & Fiche Montage N°1)* : Pilotage de sens de moteurs CC. Sécurité : ne jamais fermer les deux bras parallèles simultanément.\n          - *Pull-Up & Pull-Down (Fiche Savoir N°2)* : Fixation de potentiel $10\\text{ k}\\Omega$ anti-parasites sur entrées CMOS.\n          - *PWM / MLI (Fiche Savoir N°3)* : $V_{\\text{moy}} = V_{\\text{max}} \\cdot \\alpha$. Pins 3, 5, 6, 9, 10, 11 (490/980 Hz).\n          - *Interruptions & Registres (Fiche Savoir N°4)* : `attachInterrupt()`, registres `DDRB/C/D` bit-à-bit (`DDRD |= (1 << PD3)`).\n          - *Mémoire ATmega328P (Fiche Savoir N°5)* : Flash 32 Ko, SRAM 2 Ko (Pile/Tas), EEPROM 1 Ko.\n          - *Signal 4-20 mA (Fiche Savoir N°6)* : Boucle de courant linéaire $I(T) = 4 + \\frac{T-T_{\\text{min}}}{T_{\\text{max}}-T_{\\text{min}}} \\cdot 16\\text{ mA}$. $0\\text{ mA} = \\text{rupture de ligne}$.\n          - *Relais & Isolation (Fiche Savoir N°8 & Fiche Montage N°2)* : Isolation galvanique 5V/230V, contacts COM/NO/NC.\n          - *Bauds vs bps (Fiche Savoir N°9)* : $D = R \\cdot \\log_2(M)$.\n          - *XON/XOFF & RTS/CTS (Fiche Savoir N°10)* : Contrôle de flux logiciel (`0x11` / `0x13`) et matériel anti-débordement de buffer.\n        * **Lois Générales** : Loi d'Ohm ($U = R \\cdot I$), Lois de Kirchhoff (Nœuds, Mailles), Pont diviseur de tension ($S = E \\cdot \\frac{R_2}{R_1 + R_2}$).\n        * **Signaux & Numérisation** : $V_{pp}, V_{max}, V_{eff} = \\frac{V_{max}}{\\sqrt{2}}$, $f = \\frac{1}{T}$, Théorème de Nyquist-Shannon ($Fe \\ge 2 F_{max}$).\n        * **CAN / CNA** : Résolution $n$ bits, Quantum $q = \\frac{V_{ref}}{2^n - 1}$, valeur brute $N = \\text{arrondi}\\left(\\frac{V_e}{q}\\right)$.\n        * **Bus de Terrain** : I2C (SDA, SCL), SPI (MOSI, MISO, SCLK, CS), UART, Bus CAN (CAN_H, CAN_L, arbitrage CSMA/CR, bit dominant 0 / récessif 1).\n\n        #### 6. 📐 Modélisation UML/SysML & Anglais\n        * **SysML** : BDD (Block Definition Diagram), IBD (Internal Block Diagram, ports `[p_spi]`, `[p_i2c]`), Requirement Diagram.\n        * **UML** : Classes (Agrégation ◇ vs Composition ◆), Séquence, États-Transitions.\n        * **Anglais Technique** : Conditionnels (1st, 2nd, 3rd conditionals) et communication d'incidents IT.")
@@ -7337,9 +9168,15 @@ elif page == '🎯 Révision Totale BTS Blanc (9-11 Déc)':
 
 
 elif page == '📈 Mathématiques : Fonctions, Exponentielle & Logarithme':
+<<<<<<< HEAD
     page_header('Fonctions, exp & ln', 'Mathématiques appliquées : fonctions de référence, exponentielle & logarithme')
     st.markdown("<p class='texte-attenue'>Cours magistral, propriétés algébriques, dérivation, calculs de décibels, charge RC et simulateurs interactifs</p>", unsafe_allow_html=True)
     tab_exp1, tab_exp2, tab_exp3, tab_exp4 = st.tabs(['📖 Cours, formules & propriétés clés', '🧮 Traceur interactif & simulateurs (RC, dB)', '🐍 Traduction algorithmique & Python', '✍️ Exercices pratiques & mini-quiz'])
+=======
+    st.markdown("<div class='hero-title'>📈 Mathématiques Appliquées : Fonctions de Référence, $e^x$ & $\\ln(x)$</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Cours magistral, propriétés algébriques, dérivation, calculs de décibels, charge $RC$ et simulateurs interactifs</p>", unsafe_allow_html=True)
+    tab_exp1, tab_exp2, tab_exp3, tab_exp4 = st.tabs(['📖 Cours, Formules & Propriétés Clés', '🧮 Traceur Interactif & Simulateurs (RC, dB)', '🐍 Traduction Algorithmique & Python', '✍️ Exercices Pratiques & Mini-Quiz'])
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     with tab_exp1:
         st.subheader('1. Tableau synthétique des fonctions de référence')
         st.markdown("\n        | Fonction $f(x)$ | Domaine $\\\\mathcal{D}_f$ | Dérivée $f'(x)$ | Limites aux Bornes | Sens de Variation |\n        | :--- | :--- | :--- | :--- | :--- |\n        | **Affine** : $a x + b$ | $\\mathbb{R}$ | $a$ | $\\pm \\infty$ selon le signe de $a$ | Stricte si $a \\neq 0$ (croissante si $a>0$) |\n        | **Carré** : $x^2$ | $\\mathbb{R}$ | $2x$ | $\\lim_{x \\to \\pm \\infty} x^2 = +\\infty$ | Décroissante sur $]-\\infty; 0]$, Croissante sur $[0; +\\infty[$ |\n        | **Cube** : $x^3$ | $\\mathbb{R}$ | $3x^2$ | $\\lim_{x \\to \\pm \\infty} x^3 = \\pm \\infty$ | Strictement croissante sur $\\mathbb{R}$ |\n        | **Racine** : $\\sqrt{x}$ | $[0 ; +\\infty[$ | $\\frac{1}{2\\sqrt{x}}$ sur $]0; +\\infty[$ | $\\lim_{x \\to +\\infty} \\sqrt{x} = +\\infty$ | Strictement croissante sur $[0 ; +\\infty[$ |\n        | **Inverse** : $\\frac{1}{x}$ | $\\mathbb{R}^*$ | $-\\frac{1}{x^2}$ | $\\lim_{x \\to \\pm \\infty} \\frac{1}{x} = 0$, $\\lim_{x \\to 0^0} \\frac{1}{x} = \\pm \\infty$ | Strictement décroissante sur $]-\\infty; 0[$ et $]0; +\\infty[$ |\n        | **Exponentielle** : $e^x$ | $\\mathbb{R}$ | $e^x$ | $\\lim_{x \\to -\\infty} e^x = 0$, $\\lim_{x \\to +\\infty} e^x = +\\infty$ | Strictement croissante sur $\\mathbb{R}$ |\n        | **Logarithme** : $\\ln(x)$ | $]0 ; +\\infty[$ | $\\frac{1}{x}$ | $\\lim_{x \\to 0^+} \\ln(x) = -\\infty$, $\\lim_{x \\to +\\infty} \\ln(x) = +\\infty$ | Strictement croissante sur $]0 ; +\\infty[$ |")
@@ -7466,8 +9303,13 @@ elif page == '📈 Mathématiques : Fonctions, Exponentielle & Logarithme':
 
 
     st.markdown("---")
+<<<<<<< HEAD
     st.subheader("✍️ Grand test d'entraînement : 10 questions sur exponentielle, logarithme & RC")
     st.markdown("<p class='texte-attenue'>Consolide tes automatismes sur les fonctions, les dérivées et l'atténuation en décibels. Les XP gagnés comptent dans ta progression.</p>", unsafe_allow_html=True)
+=======
+    st.subheader("✍️ Grand Test d'Entraînement : 10 Questions sur Exponentielle, Logarithme & RC")
+    st.markdown("<p style='color:#94a3b8;'>Consolidez vos automatismes sur les fonctions, les dérivées et l'atténuation en décibels. Impact direct sur votre progression globale !</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     score_fct = 0
     for idx_f, q_f in enumerate(QUIZZES_BANK_10["Fonctions"]):
@@ -7491,13 +9333,31 @@ elif page == '📈 Mathématiques : Fonctions, Exponentielle & Logarithme':
             st.warning(f"**Résultat : {score_fct}/10** · {_xp}. Reprends les démonstrations de calcul.")
 
 
+<<<<<<< HEAD
+=======
+elif page == '🗓️ Planning Révisions BTS Blanc (9-11 Déc)':
+    st.markdown("<div class='hero-title'>🗓️ Planning de Révision Intensif - BTS Blanc (9, 10 & 11 Déc 2026)</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Programme d'entraînement structuré semaine par semaine pour réussir les épreuves écrites et pratiques</p>", unsafe_allow_html=True)
+    st.markdown("\n    <div class='ciel-card' style='border-left: 6px solid #f59e0b !important;'>\n        <h3 style='color: #ffcc33; margin-top:0;'>⚠️ Objectif Examen : Épreuves du 9, 10 et 11 Décembre 2026</h3>\n        <p>Il vous reste <b>6 semaines intensives</b> pour maîtriser la totalité du programme du BTS CIEL Option A. Suivez cette feuille de route hebdomadaire :</p>\n    </div>", unsafe_allow_html=True)
+    col_w1, col_w2 = st.columns(2)
+    with col_w1:
+        st.markdown("\n        <div class='ciel-card'>\n            <h4 style='color:#1d4ed8; margin-top:0;'>📅 Semaine 1 : Réseaux, Adressage & Commutation</h4>\n            <ul>\n                <li><b>Révisez</b> : Modèle OSI (7 couches), Adressage IPv4/IPv6, Masques VLSM.</li>\n                <li><b>Pratiquez</b> : Le <i>Générateur de Subnetting</i> et la configuration des VLANs 802.1Q dans la sandbox <i>Cisco IOS</i>.</li>\n                <li><b>Exercice clé</b> : Décodage de trames brutes dans le <i>Lab Wireshark</i>.</li>\n            </ul>\n        </div>\n        \n        <div class='ciel-card'>\n            <h4 style='color:#1d4ed8; margin-top:0;'>📅 Semaine 2 : Cybersécurité & Administration Système</h4>\n            <ul>\n                <li><b>Révisez</b> : Cryptographie (AES/RSA/SHA), Top 10 OWASP, Active Directory (OUs, GPO LSDOU) et droits Linux (chmod).</li>\n                <li><b>Pratiquez</b> : Configuration de règles UFW/IPtables et sécurisation de bases SQL via des requêtes préparées.</li>\n                <li><b>Exercice clé</b> : Sandbox <i>Linux Bash</i> (chmod octal) et analyse des tickets Kerberos.</li>\n            </ul>\n        </div>\n        \n        <div class='ciel-card'>\n            <h4 style='color:#1d4ed8; margin-top:0;'>📅 Semaine 3 : Développement C++ & Python Réseau</h4>\n            <ul>\n                <li><b>Révisez</b> : Gestion de la mémoire (Tas vs Pile), pointeurs `*`, références `&`, `new[]`/`delete[]`, POO (héritage, classes abstraites).</li>\n                <li><b>Pratiquez</b> : Debugger C++ (correction de fuites mémoire) et programmation de Sockets TCP/UDP Python.</li>\n                <li><b>Exercice clé</b> : Analyse des destructeurs virtuels et des conteneurs STL (`std::vector`).</li>\n            </ul>\n        </div>", unsafe_allow_html=True)
+    with col_w2:
+        st.markdown("\n        <div class='ciel-card'>\n            <h4 style='color:#1d4ed8; margin-top:0;'>📅 Semaine 4 : Électronique, Bus Terrain & Oscilloscope</h4>\n            <ul>\n                <li><b>Révisez</b> : Lois de Kirchhoff, Loi d'Ohm, Bus CAN (CAN_H/L, arbitrage CSMA/CR), Modbus RTU, I2C, SPI et numérisation (CAN/ADC).</li>\n                <li><b>Pratiquez</b> : Le <i>Lab Kirchhoff & Ohm</i>, le <i>Lab Oscilloscope</i> (calcul de Vpp, Veff, T, f) et le générateur de Quantum.</li>\n                <li><b>Exercice clé</b> : Décodage d'oscillogrammes et calculs de résistance équivalente.</li>\n            </ul>\n        </div>\n        \n        <div class='ciel-card'>\n            <h4 style='color:#1d4ed8; margin-top:0;'>📅 Semaine 5 : Modélisation UML, SysML & Projet E6</h4>\n            <ul>\n                <li><b>Révisez</b> : Diagrammes BDD, IBD, Exigences, Classes UML, Séquence et États-Transitions.</li>\n                <li><b>Pratiquez</b> : Le <i>Lab UML & SysML</i> et la création de plans de tests d'intégration (PVL) avec `pytest`.</li>\n                <li><b>Exercice clé</b> : Génération du diagramme de Gantt pour le suivi de projet E6.</li>\n            </ul>\n        </div>\n        \n        <div class='ciel-card'>\n            <h4 style='color:#1d4ed8; margin-top:0;'>📅 Semaine 6 : Annales Officielles & Marathons de Quiz</h4>\n            <ul>\n                <li><b>Révisez</b> : Sujets d'Annales BTS CIEL 2024 & 2025.</li>\n                <li><b>Pratiquez</b> : Lancez le mode <i>Marathon / Méga-Marathon (40-50 questions)</i> dans le Grand Quiz d'Examen.</li>\n                <li><b>Objectif Final</b> : Obtenir une moyenne supérieure à 80% sur l'ensemble des domaines !</li>\n            </ul>\n        </div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
 
 
 elif page == '⚡ Lab Kirchhoff, Ohm & Circuits':
+<<<<<<< HEAD
     page_header("Kirchhoff & loi d'Ohm", "Lab Kirchhoff, loi d'Ohm & circuits électriques")
     st.markdown("<p class='texte-attenue'>Exercices interactifs d'entraînement sur les lois fondamentales de l'électricité en régime continu</p>", unsafe_allow_html=True)
     tab_k1, tab_k2, tab_k3 = st.tabs(["📝 Exercice 1 : loi d'Ohm & puissance", '🔗 Exercice 2 : loi des Mailles & diviseur de tension', '🔀 Exercice 3 : loi des Nœuds & parallélisme'])
+=======
+    st.markdown("<div class='hero-title'>⚡ Lab Kirchhoff, Loi d'Ohm & Circuits Électriques</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Exercices interactifs d'entraînement sur les lois fondamentales de l'électricité en régime continu</p>", unsafe_allow_html=True)
+    tab_k1, tab_k2, tab_k3 = st.tabs(["📝 Exercice 1 : Loi d'Ohm & Puissance", '🔗 Exercice 2 : Loi des Mailles & Diviseur de Tension', '🔀 Exercice 3 : Loi des Nœuds & Parallélisme'])
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     with tab_k1:
         st.subheader('Exercice 1 : calcul de courant, tension et puissance')
         st.markdown("\n        <div class='ciel-card'>\n            <p><b>Énoncé</b> : Un sous-ensemble électronique embarqué comprend un résistor de résistance <b>R = 120 Ω</b> alimenté sous une tension continue de <b>U = 24 V</b>.</p>\n        </div>", unsafe_allow_html=True)
@@ -7541,8 +9401,13 @@ elif page == '⚡ Lab Kirchhoff, Ohm & Circuits':
 
 
     st.markdown("---")
+<<<<<<< HEAD
     st.subheader("✍️ Grand test d'entraînement : 10 questions sur les lois fondamentales de l'électricité")
     st.markdown("<p class='texte-attenue'>Les lois d'Ohm, de Joule, des mailles, des nœuds et les ponts diviseurs sous tension continue.</p>", unsafe_allow_html=True)
+=======
+    st.subheader("✍️ Grand Test d'Entraînement : 10 Questions sur les Lois Fondamentales de l'Électricité")
+    st.markdown("<p style='color:#94a3b8;'>Maîtrisez les lois d'Ohm, de Joule, des Mailles, des Nœuds et les ponts diviseurs sous tension continue.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     score_kir = 0
     for idx_k, q_k in enumerate(QUIZZES_BANK_10["Kirchhoff"]):
@@ -7567,9 +9432,15 @@ elif page == '⚡ Lab Kirchhoff, Ohm & Circuits':
 
 
 elif page == '📺 Lab Oscilloscope & Mesures Physiques':
+<<<<<<< HEAD
     page_header('Oscilloscope', "Lire et analyser un oscillogramme")
     st.markdown("<p class='texte-attenue'>Analyse graphique de signaux temporels et réglages de sensibilité verticale / horizontale</p>", unsafe_allow_html=True)
     st.markdown("\n    <div class='ciel-card'>\n        <h3 style='color:var(--text); margin-top:0;'>🔍 Oscillogramme à analyser (Signal Sinusoïdal)</h3>\n        <p>Réglages de l'oscilloscope :</p>\n        <ul>\n            <li><b>Sensibilité Verticale ($S_v$)</b> : <code>2,0 V/div</code></li>\n            <li><b>Base de temps Horizontal ($S_h$)</b> : <code>1,0 ms/div</code></li>\n        </ul>\n    </div>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>📺 Lab Oscilloscope & Analyse d'Oscillogrammes</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Analyse graphique de signaux temporels et réglages de sensibilité verticale / horizontale</p>", unsafe_allow_html=True)
+    st.markdown("\n    <div class='ciel-card'>\n        <h3 style='color:#f5f5f7; margin-top:0;'>🔍 Oscillogramme à analyser (Signal Sinusoïdal)</h3>\n        <p>Réglages de l'oscilloscope :</p>\n        <ul>\n            <li><b>Sensibilité Verticale ($S_v$)</b> : <code>2,0 V/div</code></li>\n            <li><b>Base de temps Horizontal ($S_h$)</b> : <code>1,0 ms/div</code></li>\n        </ul>\n    </div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     import numpy as np
     import matplotlib.pyplot as plt
     fig_osc, ax_osc = plt.subplots(figsize=(9, 4.5))
@@ -7614,8 +9485,13 @@ elif page == '📺 Lab Oscilloscope & Mesures Physiques':
 
 
     st.markdown("---")
+<<<<<<< HEAD
     st.subheader("✍️ Grand test d'entraînement : 10 questions sur l'oscilloscope & mesures physiques")
     st.markdown("<p class='texte-attenue'>Sensibilités Sv/Sh, valeurs efficaces, calculs de fréquences et déphasage.</p>", unsafe_allow_html=True)
+=======
+    st.subheader("✍️ Grand Test d'Entraînement : 10 Questions sur l'Oscilloscope & Mesures Physiques")
+    st.markdown("<p style='color:#94a3b8;'>Sensibilités Sv/Sh, valeurs efficaces, calculs de fréquences et déphasage.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     score_osc = 0
     for idx_o, q_o in enumerate(QUIZZES_BANK_10["Oscilloscope"]):
@@ -7640,8 +9516,13 @@ elif page == '📺 Lab Oscilloscope & Mesures Physiques':
 
 
 elif page == '📚 Encyclopédie des Cours & TPs':
+<<<<<<< HEAD
     page_header('Encyclopédie des cours', 'Tous les cours par domaine, avec un exercice par chapitre')
     st.markdown("<p class='texte-attenue'>Cours théoriques exhaustifs, formules d'ingénierie et mini-évaluations interactives</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>📚 Encyclopédie des Cours & Mini-Tests</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Cours théoriques exhaustifs, formules d'ingénierie et mini-évaluations interactives</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     col_sel1, col_sel2 = st.columns([1, 1])
     with col_sel1:
         domaine = st.selectbox("Choisis le domaine :", list(COURS_BASE.keys()))
@@ -7666,9 +9547,15 @@ elif page == '📚 Encyclopédie des Cours & TPs':
 
 
 elif page == '🧮 Laboratoire de Calculs (Subnetting & Élec)':
+<<<<<<< HEAD
     page_header('Subnetting & calculs', 'Laboratoire de calculs dynamiques')
     st.markdown("<p class='texte-attenue'>Générateur infini d'exercices de calculs pour l'épreuve écrite E4</p>", unsafe_allow_html=True)
     tab_calc1, tab_calc2 = st.tabs(['🌐 Calculs de sous-réseaux (subnetting IPv4)', '⚡ Calculs électronique & CAN (quantum)'])
+=======
+    st.markdown("<div class='hero-title'>🧮 Laboratoire de Calculs Dynamiques</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Générateur infini d'exercices de calculs pour l'épreuve écrite E4</p>", unsafe_allow_html=True)
+    tab_calc1, tab_calc2 = st.tabs(['🌐 Calculs de Sous-Réseaux (Subnetting IPv4)', '⚡ Calculs Électronique & CAN (Quantum)'])
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     with tab_calc1:
         st.subheader('Générateur infini de découpage IPv4')
         if 'subnet_ip' not in st.session_state:
@@ -7742,8 +9629,13 @@ elif page == '🧮 Laboratoire de Calculs (Subnetting & Élec)':
 
 
     st.markdown("---")
+<<<<<<< HEAD
     st.subheader("✍️ Grand test d'entraînement : 10 questions sur la numérisation & CAN / CNA")
     st.markdown("<p class='texte-attenue'>Quantum, résolution binaire, théorème de Shannon et filtres anti-repliement.</p>", unsafe_allow_html=True)
+=======
+    st.subheader("✍️ Grand Test d'Entraînement : 10 Questions sur la Numérisation & CAN / CNA")
+    st.markdown("<p style='color:#94a3b8;'>Quantum, résolution binaire, théorème de Shannon et filtres anti-repliement.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     score_can = 0
     for idx_c, q_c in enumerate(QUIZZES_BANK_10["CAN_ADC"]):
@@ -7768,6 +9660,7 @@ elif page == '🧮 Laboratoire de Calculs (Subnetting & Élec)':
 
 
 elif page == '📐 Laboratoire UML & SysML':
+<<<<<<< HEAD
     page_header('UML & SysML', 'Modélisation SysML (BDD, IBD) et UML (classes, séquence)')
     st.markdown("<p class='texte-attenue'>Modélisation système d'ingénierie et cas pratiques d'examen</p>", unsafe_allow_html=True)
     tab_uml1, tab_uml2 = st.tabs(['🏗️ Modélisation SysML (BDD & IBD)', '📐 Modélisation UML (classes & séquence)'])
@@ -7948,11 +9841,21 @@ elif page == '🎯 Annales BTS (2024 & 2025)':
         """, unsafe_allow_html=True)
 
 
+=======
+    render_page_sysml_uml_eval()
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
+elif page == '🎯 Annales Officielles E4 & Corrigés Détaillés' or page == '🎯 Annales BTS (2024 & 2025)':
+    render_page_annales_e4_integrales()
 
 elif page == '🗂️ Flashcards Actives':
+<<<<<<< HEAD
     page_header('Flashcards (parcours libre)', 'Flashcards actives & auto-évaluation')
     st.markdown("<p class='texte-attenue'>Entraîne ta mémoire avec 105 cartes couvrant tout le programme du BTS CIEL (avec conseils prof, redirections de cours et vidéos YouTube)</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>🗂️ Flashcards Actives & Auto-Évaluation</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Stimulez votre mémoire active avec 105 cartes mémoire réflexes couvrant tout le programme du BTS CIEL (avec conseils prof, redirections de cours et vidéos YouTube)</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     if 'fc_mastered' not in st.session_state:
         st.session_state.fc_mastered = set(_ud_get().get('fc_mastered', []))
     yt_prefix = 'https://www.youtube.com/watch?v='
@@ -7986,8 +9889,13 @@ elif page == '🗂️ Flashcards Actives':
             st.success('✅ Carte enregistrée comme **Maîtrisée**')
         else:
             st.info("⏳ Carte en cours d'apprentissage")
+<<<<<<< HEAD
         st.markdown(f"\n        <div class='ciel-card' style=' background: var(--surface);'>\n            <h3 style='color: var(--text); margin-top: 0;'>❓ Question :</h3>\n            <p style='font-size: var(--fs-lg); font-weight: 600; color: var(--text);'>{cur_fc['q']}</p>\n        </div>\n        ", unsafe_allow_html=True)
         user_fc_ans = st.text_area('✍️ Écris ta réponse avant de vérifier :', key=f'fc_txt_{cur_fc["id"]}')
+=======
+        st.markdown(f"\n        <div class='ciel-card' style='border-left: 6px solid #2563eb !important; background: #0b0b0d;'>\n            <h3 style='color: #f5f5f7; margin-top: 0;'>❓ Question :</h3>\n            <p style='font-size: 1.15rem; font-weight: 600; color: #f5f5f7;'>{cur_fc['q']}</p>\n        </div>\n        ", unsafe_allow_html=True)
+        user_fc_ans = st.text_area('✍️ Rédigez votre réponse réflexe avant de vérifier :', key=f'fc_txt_{cur_fc["id"]}')
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         rev = st.checkbox('👁️ Afficher la Solution & Conseils Examen', key=f'rev_{cur_fc["id"]}')
         if rev:
             st.markdown('---')
@@ -8043,6 +9951,7 @@ elif page == '🗂️ Flashcards Actives':
 
 
 elif page == '🔍 Lab Décodeur Wireshark':
+<<<<<<< HEAD
     page_header('Wireshark', 'Décodeur de trame et captures commentées')
     _ws_dec, _ws_cap = st.tabs(['Décodeur de trame', 'Captures commentées'])
     with _ws_dec:
@@ -8090,6 +9999,29 @@ elif page == '🔍 Lab Décodeur Wireshark':
                     st.success('🎉 **Exact !** EtherType `0x0800` désigne le protocole IPv4 (`0x0806` pour ARP, `0x86DD` pour IPv6, `0x8100` pour VLAN 802.1Q).')
                 else:
                     st.error("❌ Incorrect. `0x0800` est l'EtherType d'IPv4.")
+=======
+    st.markdown("<div class='hero-title'>🔍 Lab Décodeur Wireshark</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Apprenez à décoder les octets hexadécimaux bruts d'une capture réseau</p>", unsafe_allow_html=True)
+    st.markdown("\n    <div class='terminal-header'>\n        <span class='terminal-dot dot-red'></span>\n        <span class='terminal-dot dot-yellow'></span>\n        <span class='terminal-dot dot-green'></span>\n        &nbsp; capture_reseau_brute_ipv4.hex (20 Octets En-tête IP)\n    </div>\n    <div class='terminal-body'>\n    Octet n° : 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19<br>\n    Données  : <b>45 00 00 3C 1C 2D 40 00 40 06 A8 B2 C0 A8 0A 05 C0 A8 0A 01</b>\n    </div>", unsafe_allow_html=True)
+    st.markdown('### Décryptage des champs du paquet :')
+    col_w1, col_w2 = st.columns(2)
+    with col_w1:
+        ans_ver = st.selectbox("Version IP (Premier nibble '4') :", ['IPv4 (4)', 'IPv6 (6)'])
+        ans_ihl = st.number_input("Longueur de l'en-tête (IHL) en mots de 32 bits (Deuxième nibble '5') :", min_value=0, max_value=15, value=0)
+        ans_ttl = st.number_input("TTL décimal (Octet 8 : hex '40') :", min_value=0, max_value=255, value=0)
+    with col_w2:
+        ans_proto = st.selectbox("Protocole encapsulé (Octet 9 : hex '06') :", ['ICMP (1)', 'TCP (6)', 'UDP (17)'])
+        ans_src = st.text_input("IP Source décodée (Octets 12-15 : 'C0 A8 0A 05') :", placeholder='Format: X.X.X.X')
+        ans_dst = st.text_input("IP Destination décodée (Octets 16-19 : 'C0 A8 0A 01') :", placeholder='Format: X.X.X.X')
+    if st.button("Valider l'analyse de trame", type='primary'):
+        ok = ans_ver == 'IPv4 (4)' and ans_ihl == 5 and (ans_ttl == 64) and (ans_proto == 'TCP (6)') and (ans_src.strip() == '192.168.10.5') and (ans_dst.strip() == '192.168.10.1')
+        if ok:
+            st.balloons()
+            st.success("🏆 **Décodage parfait ! Vous maîtrisez l'anatomie de l'en-tête IPv4.**")
+        else:
+            st.error('❌ **Certains champs sont incorrects.**')
+            st.info('💡 **Aide** : C0 = 192, A8 = 168, 0A = 10, 05 = 5 $\\rightarrow$ `192.168.10.5` | TTL 0x40 = 64 en décimal.')
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
 
 
@@ -8104,6 +10036,7 @@ elif page == "📝 Grand Quiz d'Examen":
 
 
 elif page == '📋 Planning de Projet E6 (Gantt)':
+<<<<<<< HEAD
     page_header('E6 : planning Gantt', 'Planning de projet E6 & diagramme de Gantt')
     st.markdown("<p class='texte-attenue'>Ajoute les étapes de ton projet et obtiens ton planning pour la soutenance</p>", unsafe_allow_html=True)
     # v44 : les tâches sont rangées dans le profil de l'élève (ou dans la session pour un invité),
@@ -8111,6 +10044,18 @@ elif page == '📋 Planning de Projet E6 (Gantt)':
     _gd = _ud_get()
     t_data = _gd.get('e6_tasks')
     if not isinstance(t_data, list) or not t_data:
+=======
+    st.markdown("<div class='hero-title'>📋 Planning de Projet E6 & Diagramme de Gantt</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Gérez vos jalons de projet et générez votre planning pour votre soutenance finale</p>", unsafe_allow_html=True)
+    PROJ_FILE = 'e6_tasks_v7.json'
+    if os.path.exists(PROJ_FILE):
+        try:
+            with open(PROJ_FILE, 'r') as f:
+                t_data = json.load(f)
+        except:
+            t_data = []
+    else:
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         td = datetime.now().date()
         t_data = [{'nom': '1. Cahier des charges & CdCf', 'debut': (td - timedelta(days=25)).strftime('%Y-%m-%d'), 'fin': (td - timedelta(days=15)).strftime('%Y-%m-%d'), 'avancement': 100, 'resp': 'Équipe'}, {'nom': '2. Modélisation SysML & UML', 'debut': (td - timedelta(days=15)).strftime('%Y-%m-%d'), 'fin': (td - timedelta(days=5)).strftime('%Y-%m-%d'), 'avancement': 100, 'resp': 'Étudiant A'}, {'nom': '3. Développement C++ & Pilotes SPI', 'debut': (td - timedelta(days=5)).strftime('%Y-%m-%d'), 'fin': (td + timedelta(days=10)).strftime('%Y-%m-%d'), 'avancement': 60, 'resp': 'Étudiant A'}, {'nom': '4. Passerelle Python & Base de Données', 'debut': td.strftime('%Y-%m-%d'), 'fin': (td + timedelta(days=15)).strftime('%Y-%m-%d'), 'avancement': 30, 'resp': 'Étudiant B'}, {'nom': '5. Sécurisation TLS & Durcissement Linux', 'debut': (td + timedelta(days=10)).strftime('%Y-%m-%d'), 'fin': (td + timedelta(days=22)).strftime('%Y-%m-%d'), 'avancement': 0, 'resp': 'Étudiant B'}, {'nom': '6. Plan de Validation Logicielle (PVL)', 'debut': (td + timedelta(days=20)).strftime('%Y-%m-%d'), 'fin': (td + timedelta(days=30)).strftime('%Y-%m-%d'), 'avancement': 0, 'resp': 'Équipe'}]
     def _tache_ok(tk):
@@ -8165,9 +10110,15 @@ elif page == '📋 Planning de Projet E6 (Gantt)':
 
 
 elif page == '📄 Datasheets & Fiches Techniques (Composants)':
+<<<<<<< HEAD
     page_header('Datasheets & anglais technique', 'Lire une fiche technique de composant en anglais')
     st.markdown("<p class='texte-attenue'>Guide d'analyse et de décodage des fiches constructeurs pour l'épreuve écrite E4 et les travaux pratiques E5/E6</p>", unsafe_allow_html=True)
     tab_ds1, tab_ds2, tab_ds3, tab_ds4, tab_ds5 = st.tabs(['⚙️ Microcontrôleurs 8/32 bits', '🔌 Bus & transceivers (MCP2515/MAX485)', '⚡ Drivers moteurs & puissance', '🌡️ Capteurs industriels (4-20mA/MAX6675)', '✍️ Quiz datasheets & anglais technique'])
+=======
+    st.markdown("<div class='hero-title'>📄 Datasheets & Fiches Techniques de Composants (en Anglais)</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Guide d'analyse et de décodage des fiches constructeurs pour l'épreuve écrite E4 et les travaux pratiques E5/E6</p>", unsafe_allow_html=True)
+    tab_ds1, tab_ds2, tab_ds3, tab_ds4, tab_ds5 = st.tabs(['⚙️ Microcontrôleurs 8/32 bits', '🔌 Bus & Transceivers (MCP2515/MAX485)', '⚡ Drivers Moteurs & Puissance', '🌡️ Capteurs Industriels (4-20mA/MAX6675)', '✍️ Quiz Datasheets & Anglais Technique'])
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     with tab_ds1:
         st.subheader('1. Microcontrôleurs 8 bits & 32 bits (ATmega328P, ESP32, STM32)')
         st.markdown('\n        #### 🔹 ATmega328P (Microchip / Atmel 8-bit AVR)\n        * **Features** : High Performance 8-bit AVR RISC Architecture, 32 KB Flash, 2 KB SRAM, 1 KB EEPROM, 16 MHz Clock Speed.\n        * **Key Registers for Timers & PWM** :\n          - `TCCR1A` / `TCCR1B` (*Timer/Counter1 Control Register*) : Configures Waveform Generation Mode (Fast PWM, Phase Correct) and Clock Prescaler ($1, 8, 64, 256, 1024$).\n          - `OCR1A` / `OCR1B` (*Output Compare Register*) : Holds the 16-bit value compared with the counter value to adjust the PWM duty cycle.\n        * **USART Control Registers** :\n          - `UBRR0H` / `UBRR0L` (*USART Baud Rate Register*) :\n            $$\\text{UBRR0} = \\frac{F_{\\text{OSC}}}{16 \\times \\text{Baud}} - 1$$\n            *Example for 9600 Baud @ 16 MHz* : $\\text{UBRR0} = \\frac{16000000}{16 \\times 9600} - 1 = 103,16 \\Rightarrow \\mathbf{103} \\quad (0x0067)$.\n\n        #### 🔹 ESP32 (Espressif Systems 32-bit Dual-Core Xtensa LX6)\n        * **Features** : Tensilica LX6 @ 240 MHz, 520 KB SRAM, Integrated 2.4 GHz Wi-Fi 802.11 b/g/n & Bluetooth 4.2 / BLE.\n        * **Low Power Modes** : Active Mode, Modem-sleep, Light-sleep, **Deep-sleep** (RTC Memory active, current consumption down to $10~\\mu\\text{A}$).\n        * **Peripherals** : 12-bit SAR ADC (up to 18 channels), Capacitive Touch, DAC, I2C, SPI, UART, PWM (LEDC controller).\n\n        #### 🔹 STM32F4 (STMicroelectronics ARM Cortex-M4 32-bit)\n        * **Core** : 32-bit ARM Cortex-M4 with FPU (Floating Point Unit) @ 84 MHz / 180 MHz, DSP instructions.\n        * **HAL Architecture** : Hardware Abstraction Layer (`HAL_GPIO_WritePin()`, `HAL_UART_Transmit()`, `HAL_ADC_Start()`).\n        ')
@@ -8204,13 +10155,47 @@ elif page == '📄 Datasheets & Fiches Techniques (Composants)':
 
 
 
+<<<<<<< HEAD
+=======
+elif page == '🔍 Captures de Trames & Analyses Wireshark PCAP':
+    st.markdown("<div class='hero-title'>🔍 Captures de Trames & Analyses Wireshark PCAP Commentées</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Décryptage pas-à-pas de paquets réseaux réels, captures de trames industrielles et simulateur d'analyse d'examen</p>", unsafe_allow_html=True)
+    tab_pc1, tab_pc2, tab_pc3, tab_pc4, tab_pc5 = st.tabs(['🌐 TCP/IP & Handshake 3-Way', '⚙️ Services Réseaux (DHCP & DNS)', '🏭 Bus Industriels (Modbus & CAN)', '🔒 Sessions TLS 1.3 & SSH', "✍️ Simulateur d'Analyse Hex"])
+    with tab_pc1:
+        st.subheader('1. Établissement de Connexion TCP (Handshake 3-Way) & Fermeture')
+        st.markdown('\n        #### 🔹 Trame #1 : Client $\\rightarrow$ Serveur (SYN)\n        ```text\n        Frame 1: 66 bytes on wire\n        Ethernet II, Src: 00:0c:29:1f:8a:12, Dst: 00:50:56:a1:02:bb\n        Internet Protocol Version 4, Src: 192.168.10.15, Dst: 192.168.10.254\n        Transmission Control Protocol, Src Port: 49152, Dst Port: 80, Seq: 0, Flags: 0x002 (SYN)\n            Source Port: 49152\n            Destination Port: 80\n            Sequence Number: 0 (relative sequence number)\n            Header Length: 32 bytes\n            Flags: 0x002 (SYN)\n            Window: 64240\n            MSS: 1460 bytes\n        ```\n        * **Analyse** : Le client (`192.168.10.15`) envoie un paquet TCP avec le bit **SYN** activé (`Flags: 0x002`) sur le port HTTP 80 du serveur (`192.168.10.254`). Son numéro de séquence initial relatif est `Seq = 0`. Le MSS (*Maximum Segment Size*) négocié est de `1460 octets`.\n\n        #### 🔹 Trame #2 : Serveur $\\rightarrow$ Client (SYN-ACK)\n        ```text\n        Frame 2: 66 bytes on wire\n        Transmission Control Protocol, Src Port: 80, Dst Port: 49152, Seq: 0, Ack: 1, Flags: 0x012 (SYN, ACK)\n            Sequence Number: 0\n            Acknowledgment Number: 1 (relative ack)\n            Flags: 0x012 (SYN, ACK)\n        ```\n        * **Analyse** : Le serveur répond avec les bits **SYN** et **ACK** (`Flags: 0x012`). Il valide le paquet SYN reçu en renvoyant `Ack = 1` ($0 + 1$).\n\n        #### 🔹 Trame #3 : Client $\\rightarrow$ Serveur (ACK)\n        ```text\n        Frame 3: 54 bytes on wire\n        Transmission Control Protocol, Src Port: 49152, Dst Port: 80, Seq: 1, Ack: 1, Flags: 0x010 (ACK)\n        ```\n        * **Analyse** : La connexion TCP est **ESTABLISHED**. Les données applicatives HTTP peuvent maintenant transiter.\n        ')
+    with tab_pc2:
+        st.subheader('2. Services Infrastructure : DHCP DORA & DNS')
+        st.markdown('\n        #### 🔹 Processus DHCP DORA (Dynamic Host Configuration Protocol)\n        ```text\n        1. DHCP Discover : Src IP 0.0.0.0 -> Dst IP 255.255.255.255 (UDP 67->68) [Option 53 = 1]\n        2. DHCP Offer    : Src IP 192.168.1.254 -> Dst IP 192.168.1.50 (UDP 68->67) [Option 53 = 2, Offered IP = 192.168.1.50]\n        3. DHCP Request  : Src IP 0.0.0.0 -> Dst IP 255.255.255.255 (UDP 67->68) [Option 53 = 3, Requested IP = 192.168.1.50]\n        4. DHCP ACK      : Src IP 192.168.1.254 -> Dst IP 192.168.1.50 (UDP 68->67) [Option 53 = 5, Lease Time = 86400s]\n        ```\n        * **Options DHCP Clés à Connaître pour E5/E4** :\n          - **Option 53** : DHCP Message Type (1=Discover, 2=Offer, 3=Request, 5=ACK, 6=NAK).\n          - **Option 1** : Subnet Mask (ex: `255.255.255.0`).\n          - **Option 3** : Router / Default Gateway (ex: `192.168.1.254`).\n          - **Option 6** : DNS Servers (ex: `192.168.1.10`).\n          - **Option 15** : Domain Name (ex: `ciel.local`).\n\n        #### 🔹 Requête DNS (Domain Name System)\n        ```text\n        Domain Name System (query)\n            Transaction ID: 0x2a1b\n            Flags: 0x0100 Standard query\n            Questions: 1\n                srv-web.ciel.local: type A, class IN\n        ```\n        ')
+    with tab_pc3:
+        st.subheader('3. Bus Industriels : Modbus RTU sur RS-485 & Trames Bus CAN')
+        st.markdown("\n        #### 🔹 Trame Modbus RTU (Lecture de Registres - Function Code 03)\n        ```text\n        Trame Hexadécimale de Requête : [ 01 ] [ 03 ] [ 00 6B ] [ 00 03 ] [ 76 87 ]\n        - 01    : Adresse Esclave (Slave ID = 1)\n        - 03    : Code Fonction (03 = Read Holding Registers)\n        - 00 6B : Adresse du Premier Registre (107 en décimal)\n        - 00 03 : Nombre de Registres à Lire (3 registres = 6 octets)\n        - 76 87 : Contrôle d'erreur CRC-16 (Cyclic Redundancy Check)\n\n        Trame Hexadécimale de Réponse : [ 01 ] [ 03 ] [ 06 ] [ 02 2B ] [ 00 00 ] [ 01 00 ] [ C5 A1 ]\n        - 01    : Adresse Esclave\n        - 03    : Code Fonction\n        - 06    : Nombre d'Octets de Données Renvoyés (6 octets)\n        - 02 2B : Valeur Registre 107 (555 en décimal -> Température 55.5°C)\n        - 00 00 : Valeur Registre 108 (0)\n        - 01 00 : Valeur Registre 109 (256)\n        - C5 A1 : CRC-16 de validation\n        ```\n\n        #### 🔹 Trame Bus CAN 2.0A (Standard 11-bit ID)\n        ```text\n        Controller Area Network (CAN)\n            [SOF] Start of Frame : 0 (bit dominant)\n            Arbitration Field : Identifier = 0x3A4 (11 bits) [RTR = 0 Data Frame]\n            Control Field : DLC = 4 (Data Length Code = 4 octets)\n            Data Field : 12 34 56 78\n            CRC Field : 15 bits CRC + Delimiter\n            ACK Field : Slot (1 bit écrasé par le récepteur)\n        ```\n        ")
+    with tab_pc4:
+        st.subheader('4. Tunnels Sécurisés : TLS 1.3 / HTTPS & SSH')
+        st.markdown('\n        #### 🔹 Handshake TLS 1.3 (Transport Layer Security)\n        ```text\n        1. Client Hello :\n           - Supported Versions : TLS 1.3, TLS 1.2\n           - Key Share : Offre de clé publique Diffie-Hellman (ECDHE_RSA)\n           - Extension SNI (Server Name Indication) : srv-app.ciel.fr\n        2. Server Hello :\n           - Version sélectionnée : TLS 1.3\n           - Cipher Suite : TLS_AES_256_GCM_SHA384\n           - Certificate : Certificat X.509 du serveur transmis\n           - Finished : Validation chiffrée\n        3. Application Data : Trafic HTTPS 100% chiffré.\n        ```\n        ')
+    with tab_pc5:
+        st.subheader("✍️ Simulateur d'Analyse de Trame Hexadécimale")
+        st.markdown('**Trame à Analyser** : `00 0c 29 1f 8a 12 00 50 56 a1 02 bb 08 00 45 00`')
+        q_p1 = st.radio('Quel est le protocole de Couche 3 indiqué par `EtherType = 0x0800` ?', ['IPv6', 'IPv4', 'ARP', 'VLAN 802.1Q'], key='pcap_q1')
+        if st.button('Valider Analyse Hex', type='primary', key='btn_pcap'):
+            if q_p1 == 'IPv4':
+                st.success('🎉 **Exact !** EtherType `0x0800` désigne le protocole IPv4 (`0x0806` pour ARP, `0x86DD` pour IPv6, `0x8100` pour VLAN 802.1Q).')
+            else:
+                st.error("❌ Incorrect. `0x0800` est l'EtherType d'IPv4.")
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
 
 
 elif page == '📁 Modèles de Livrables & PVL Épreuve E6':
+<<<<<<< HEAD
     page_header('E6 : livrables & PVL', "Modèles de livrables & PVL (épreuve E6 - projet de fin d'études)")
     st.markdown("<p class='texte-attenue'>Gabarits, cahier des charges AFNOR, matrice de traçabilité des exigences, et scripts de tests d'intégration Pytest</p>", unsafe_allow_html=True)
     tab_e6_1, tab_e6_2, tab_e6_3, tab_e6_4, tab_e6_5 = st.tabs(['📋 Cahier des charges AFNOR (CdCf)', '📐 Matrice de traçabilité ReqIF', '🧪 Plan de validation (PVL & Pytest)', '📜 Dossier de recette (FAT/SAT)', '✍️ Auto-évaluation livrables E6'])
+=======
+    st.markdown("<div class='hero-title'>📁 Modèles de Livrables & PVL (Épreuve E6 - Projet de Fin d'Études)</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Gabarits officiels, cahier des charges AFNOR, matrice de traçabilité des exigences, et scripts de tests d'intégration Pytest</p>", unsafe_allow_html=True)
+    tab_e6_1, tab_e6_2, tab_e6_3, tab_e6_4, tab_e6_5 = st.tabs(['📋 Cahier des Charges AFNOR (CdCf)', '📐 Matrice de Traçabilité ReqIF', '🧪 Plan de Validation (PVL & Pytest)', '📜 Dossier de Recette (FAT/SAT)', '✍️ Auto-Évaluation Livrables E6'])
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     with tab_e6_1:
         st.subheader('1. Structure normée du cahier des charges fonctionnel (CdCf - norme NF X50-151)')
         st.markdown("\n        #### 🔹 1. Présentation Générale du Projet\n        * **Intitulé du Projet** : Système de Surveillance Industrielle et Passerelle Multi-Protocoles IoT.\n        * **Demandeur / Client** : Direction des Systèmes d'Information (DSI).\n        * **Objectif Métier** : Remonter en temps réel les mesures de température et de pression d'un parc de machines via le réseau Modbus RTU vers un serveur Cloud sécurisé en MQTTS.\n\n        #### 🔹 2. Analyse Fonctionnelle du Besoin (Diagramme Pieuvre / APTE)\n        * **Fonctions Principales (FP)** :\n          - **FP1** : Acquérir les données physiques de la chaîne de production via le bus RS-485 Modbus.\n          - **FP2** : Transmettre de manière chiffrée (MQTTS / TLS 1.3) les télémesures vers le Broker central.\n        * **Fonctions de Contrainte (FC)** :\n          - **FC1** : Respecter les contraintes d'alimentation électrique industrielle ($24\\text{V DC} \\pm 10\\%$).\n          - **FC2** : Assurer une autonomie minimale sur batterie de secours de $2\\text{ heures}$ en cas de coupure secteur.\n          - **FC3** : Respecter les réglementations RGPD et la politique de durcissement ANSSI.\n\n        #### 🔹 3. Caractérisation des Exigences Fonctionnelles\n        | Identifiant | Libellé de l'Exigence | Critère d'Appréciation | Niveau d'Exigence | Flexibilité |\n        | :--- | :--- | :--- | :--- | :--- |\n        | **REQ_ACQ_01** | Fréquence de rafraîchissement des mesures | Période d'échantillonnage | $1.0\\text{ seconde} \\pm 50\\text{ ms}$ | **F0 (Inflexible)** |\n        | **REQ_SEC_02** | Chiffrement des données en transit | Version du protocole TLS | TLS 1.3 obligatoire | **F0 (Inflexible)** |\n        | **REQ_NET_03** | Reprise automatique sur perte de lien Wi-Fi | Temps de reconnexion | $< 5.0\\text{ secondes}$ | **F1 (Peu flexible)** |\n        ")
@@ -8235,9 +10220,15 @@ elif page == '📁 Modèles de Livrables & PVL Épreuve E6':
 
 
 elif page == '🛡️ Guides de Durcissement (Hardening) ANSSI':
+<<<<<<< HEAD
     page_header('Durcissement ANSSI', 'Guides de durcissement (hardening) ANSSI & PSSI')
     st.markdown("<p class='texte-attenue'>Règles de sécurité fondamentales publiées par l'ANSSI pour le durcissement de Linux Debian, Active Directory et des passerelles IoT</p>", unsafe_allow_html=True)
     tab_an1, tab_an2, tab_an3, tab_an4, tab_an5 = st.tabs(['🖥️ Hardening Linux Debian', '🏢 Durcissement Active Directory (tiering)', '📶 Sécurisation Wi-Fi & IoT', '📜 PSSI & directives ANSSI', '✍️ Quiz durcissement et sécurité'])
+=======
+    st.markdown("<div class='hero-title'>🛡️ Guides de Durcissement (Hardening) ANSSI & PSSI</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Règles de sécurité fondamentales publiées par l'ANSSI pour le durcissement de Linux Debian, Active Directory et des passerelles IoT</p>", unsafe_allow_html=True)
+    tab_an1, tab_an2, tab_an3, tab_an4, tab_an5 = st.tabs(['🖥️ Hardening Linux Debian', '🏢 Durcissement Active Directory (Tiering)', '📶 Sécurisation Wi-Fi & IoT', '📜 PSSI & Directives ANSSI', '✍️ Quiz Hardening & Sécurité'])
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     with tab_an1:
         st.subheader('1. Recommandations de durcissement Linux Debian (guide ANSSI - niveau intermédiaire)')
         st.markdown("\n        #### 🔹 1. Fichier de Configuration de Réseau & Noyau (`/etc/sysctl.d/99-anssi-hardening.conf`)\n        ```ini\n        # Désactiver le transfert d'IP (si le serveur n'est pas un routeur)\n        net.ipv4.ip_forward = 0\n        net.ipv6.conf.all.forwarding = 0\n\n        # Désactiver la réponse aux pings Broadcast (protection contre attaques Smurf)\n        net.ipv4.icmp_echo_ignore_broadcasts = 1\n\n        # Ignorer les fausses erreurs ICMP\n        net.ipv4.icmp_ignore_bogus_error_responses = 1\n\n        # Protection contre les attaques SYN Flood\n        net.ipv4.tcp_syncookies = 1\n\n        # Rejeter les redirections ICMP\n        net.ipv4.conf.all.accept_redirects = 0\n        net.ipv4.conf.default.accept_redirects = 0\n        ```\n        * Appliquer la configuration sysctl : `sysctl -p /etc/sysctl.d/99-anssi-hardening.conf`\n\n        #### 🔹 2. Durcissement du Daemon SSH (`/etc/ssh/sshd_config.d/anssi.conf`)\n        ```text\n        # Interdire la connexion directe du compte root\n        PermitRootLogin no\n\n        # Interdire l'authentification par mot de passe (clés SSH RSA 4096 / Ed25519 obligatoires)\n        PasswordAuthentication no\n        PubkeyAuthentication yes\n\n        # Changer le port standard pour limiter le bruit du scan automatisé\n        Port 2222\n\n        # Déconnexion automatique des sessions inactives (5 minutes)\n        ClientAliveInterval 300\n        ClientAliveCountMax 0\n\n        # Désactiver le transfert X11 et le forwarding\n        X11Forwarding no\n        AllowTcpForwarding no\n        ```\n\n        #### 🔹 3. Outil d'Audit de Conformité ANSSI : Lynis\n        * Installation : `apt update && apt install lynis`\n        * Lancement d'un audit de sécurité complet : `lynis audit system`\n        * *Hardening Index Target* : Viser un score de sécurité supérieur à **75/100**.\n        ")
@@ -8262,8 +10253,13 @@ elif page == '🛡️ Guides de Durcissement (Hardening) ANSSI':
 
 
 elif page == '🇬🇧 Vocabulaire & Anglais Technique BTS':
+<<<<<<< HEAD
     page_header('Grammaire, textes & oral', 'Vocabulaire & anglais technique BTS CIEL')
     st.markdown("<p class='texte-attenue'>Module complet : Lexique bilingue, grammaire technique d'examen (passif, conditionnels, verbe BE), étude de cas d'incident critique et oraux</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>🇬🇧 Vocabulaire & Anglais Technique BTS CIEL</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Module complet : Lexique bilingue, grammaire technique d'examen (passif, conditionnels, verbe BE), étude de cas d'incident critique et oraux</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
     tab_en1, tab_en2, tab_en3, tab_en4, tab_en5 = st.tabs([
         "📖 Lexique bilingue (100+ mots)",
@@ -8354,8 +10350,13 @@ Dans les rapports d'incidents et manuels techniques, l'action importe plus que l
     with tab_en3:
         st.subheader("3. Project 3 : critical IT incident in a company (étude de cas d'examen)")
         st.markdown("""
+<<<<<<< HEAD
 <div class='ciel-card' style=' background: color-mix(in srgb, var(--red) 6%, transparent);'>
     <h4 style='color: var(--red); margin-top:0;'>🚨 Mission Statement (Oral Exam Scenario)</h4>
+=======
+<div class='ciel-card' style='border-left: 6px solid #ef4444 !important; background: rgba(255,69,58,0.06);'>
+    <h4 style='color: #ff453a; margin-top:0;'>🚨 Mission Statement (Oral Exam Scenario)</h4>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     <p>You are an IT technical team (BTS CIEL) called urgently by a medium-sized company (around 45 employees). A major IT incident is seriously disrupting the company's activity. Your mission is to analyse the situation, propose technical solutions, and communicate professionally with managers and employees.</p>
 </div>
         """, unsafe_allow_html=True)
@@ -8398,6 +10399,7 @@ Dans les rapports d'incidents et manuels techniques, l'action importe plus que l
 
 
 elif page == '📹 Vidéos de Cours':
+<<<<<<< HEAD
     page_header('Ressources', 'Vidéos de cours et liens utiles')
     _res_vid, _res_liens = st.tabs(['Vidéos de cours', 'Liens utiles'])
     with _res_vid:
@@ -8426,12 +10428,33 @@ elif page == '📹 Vidéos de Cours':
                 with col_l2:
                     st.write(desc)
             st.markdown('---')
+=======
+    st.markdown("<div class='hero-title'>📹 Vidéothèque Pédagogique BTS CIEL</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Retrouvez l'intégralité des leçons vidéo classées par pôles d'ingénierie pour réviser visuellement vos cours et TPs</p>", unsafe_allow_html=True)
+    yt_p = 'https://www.youtube.com/watch?v='
+    VIDEOS_BY_DOMAIN = {'📶 Réseaux & Télécoms': [{'titre': 'Comprendre le Modèle OSI en 10 minutes', 'id': '33UJvS_z8R8', 'chap': 'Modèle OSI & TCP/IP'}, {'titre': 'Masterclass Subnetting VLSM IPv4', 'id': '42S-A-9PqM0', 'chap': 'Subnetting & Masques IP'}, {'titre': 'IPv6, SLAAC et NDP expliqués simplement', 'id': '72sn_0M4T4g', 'chap': 'IPv6 & Protocoles associées'}, {'titre': 'Comprendre et configurer un VLAN', 'id': '06Y6qYg9_C0', 'chap': 'Commutation & VLANs'}, {'titre': 'Tout savoir sur le Trunking IEEE 802.1Q', 'id': '0j3_T7sN8J4', 'chap': 'Trunking 802.1Q'}, {'titre': 'Configuration Router-on-a-Stick Cisco', 'id': 'LqT5y7aZJ4k', 'chap': 'Routage Inter-VLAN'}, {'titre': 'Spanning Tree Protocol (STP & RSTP 802.1w)', 'id': 'i8D4W6U4z_E', 'chap': 'Commutation Redondante'}, {'titre': 'Comprendre le routage dynamique OSPF', 'id': '3k1-zK7u1G0', 'chap': 'Routage OSPF'}, {'titre': "Maîtriser les filtres d'affichage Wireshark", 'id': 'TkCSr30UojM', 'chap': 'Analyse de trames Wireshark'}], '🔒 Cybersécurité & Gouvernance': [{'titre': "Méthode EBIOS RM de l'ANSSI en 5 Ateliers", 'id': 'J8n0j3x9K2A', 'chap': 'Gouvernance EBIOS RM'}, {'titre': "Réaliser une Analyse d'Impact RGPD (PIA / AIPD)", 'id': '5k9m2-8a9X0', 'chap': 'Conformité RGPD & PIA'}, {'titre': 'Chiffrement Symétrique vs Asymétrique & PKI', 'id': '0iY2m-J4z-0', 'chap': 'Cryptographie & PKI'}, {'titre': 'Architecture DMZ & Configuration Pare-Feu pfSense', 'id': 'L2k3j4X5m-0', 'chap': 'pfSense & Isolation DMZ'}, {'titre': 'Top 10 OWASP : Injections SQL & Requêtes Préparées', 'id': '0k3j4X5m-0', 'chap': 'Sécurité Web OWASP'}, {'titre': 'Tunnels VPN IPsec (L3) vs TLS OpenVPN (L4)', 'id': 'L2k3j4X5m-0', 'chap': 'Sécurisation VPN'}, {'titre': "Wi-Fi 802.1X & Serveur d'Authentification RADIUS", 'id': '8m9k3j4X5m0', 'chap': 'Sécurité Réseau 802.1X'}], '💻 Programmation C++, Python & Git': [{'titre': 'Débutez en C++ - Les bases du langage', 'id': '6m8gS-iXmXQ', 'chap': 'Langage C++'}, {'titre': 'Comprendre la mémoire C++ : Pile vs Tas, Pointeurs', 'id': 'S1yR7_7bWRE', 'chap': 'Gestion Mémoire C++'}, {'titre': 'La POO en C++ : Classes, Encapsulation & Héritage', 'id': '6m8gS-iXmXQ', 'chap': 'POO C++'}, {'titre': 'Multithreading en C++11 : std::thread & std::mutex', 'id': '5m9k3j4X5m0', 'chap': 'Concurrence C++'}, {'titre': 'Programmation Réseau Sockets TCP/UDP en Python', 'id': '6m9k3j4X5m0', 'chap': 'Sockets Python'}, {'titre': 'Tutoriel Git : add, commit, push & branches', 'id': '6m8gS-iXmXQ', 'chap': 'Versioning Git'}], '🖥️ Administration Système Linux & Active Directory': [{'titre': 'Linux Permissions octales chmod, SUID & ACLs', 'id': '2n3j4X5m-0', 'chap': 'Droits Linux POSIX'}, {'titre': 'Gestion des Services systemd & systemctl', 'id': '2n3j4X5m-0', 'chap': 'Systemd Linux'}, {'titre': 'Active Directory de A à Z - Tutoriel Complet', 'id': 'rQ_1n8Y0o-0', 'chap': 'Active Directory ADDS'}, {'titre': 'Gestion des Stratégies de Groupe (GPO LSDOU)', 'id': '8m9k3j4X5m0', 'chap': 'GPO Windows Server'}, {'titre': 'Authentification Kerberos & Rôles FSMO', 'id': '8m9k3j4X5m0', 'chap': 'Kerberos & FSMO'}, {'titre': 'Commandes PowerShell pour Active Directory & Réseau', 'id': '8m9k3j4X5m0', 'chap': 'PowerShell AD'}], '🔌 Électronique, Signaux & Bus Industriels': [{'titre': "Lois fondamentales d'Électricité : Ohm & Kirchhoff", 'id': '7m9k3j4X5m0', 'chap': 'Lois Fondamentales'}, {'titre': 'Le Pont en H BTS7960 & Commande de Moteur CC', 'id': '8m9k3j4X5m0', 'chap': 'Électronique de Puissance'}, {'titre': "La Modulation de Largeur d'Impulsion (PWM/MLI)", 'id': '4jS0qUfE_y4', 'chap': 'Signal PWM MLI'}, {'titre': 'La Boucle de Courant 4-20 mA Industrielle', 'id': '9m9k3j4X5m0', 'chap': 'Capteurs 4-20 mA'}, {'titre': 'Le Bus CAN Industriel & Automobile (ISO 11898)', 'id': '10m9k3j4X5m0', 'chap': 'Bus CAN Différentiel'}, {'titre': 'Le Protocole Modbus RTU sur RS-485', 'id': '11m9k3j4X5m0', 'chap': 'Modbus RTU RS-485'}], '📐 Mathématiques, SysML & Projet E6': [{'titre': 'Suites Arithmétiques & Géométriques (Formules & Sommes)', 'id': '12m9k3j4X5m0', 'chap': 'Suites Mathématiques'}, {'titre': 'Fonctions Exponentielle & Logarithme Népérien', 'id': '13m9k3j4X5m0', 'chap': 'Exp & Ln Math'}, {'titre': 'Diagrammes SysML : BDD, IBD & Requirement Diagram', 'id': '14m9k3j4X5m0', 'chap': 'Modélisation SysML'}, {'titre': 'Diagrammes UML : Classes, Séquence & États-Transitions', 'id': '15m9k3j4X5m0', 'chap': 'Modélisation UML'}, {'titre': 'Qualification E6 : Tests Automatisés avec Pytest', 'id': '16m9k3j4X5m0', 'chap': 'Pytest & PVL E6'}]}
+    sel_domain = st.selectbox("📁 Choisissez un domaine d'ingénierie :", list(VIDEOS_BY_DOMAIN.keys()))
+    v_list = VIDEOS_BY_DOMAIN[sel_domain]
+    st.markdown(f'### 📹 {len(v_list)} Leçons Vidéo - {sel_domain}')
+    for v in v_list:
+        v_url = yt_p + v['id']
+        with st.expander(f'▶️ {v["titre"]} (Chapitre : {v["chap"]})'):
+            st.markdown(f'**Chapitre associé :** `{v["chap"]}`')
+            st.link_button('▶️ Regarder directement sur YouTube', v_url, type='primary')
+            st.video(v_url)
+        st.markdown('---')
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
 
 
 elif page == '📶 Réseaux & Télécoms':
+<<<<<<< HEAD
     page_header('Réseaux & télécoms')
     st.markdown("<p class='texte-attenue'>Cours, protocoles fondamentaux et quiz de 10 questions par chapitre.</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>📶 Réseaux & Télécommunications</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Cours magistraux officiels, protocoles fondamentaux et 10 questions certifiantes par chapitre.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     sub_c1, sub_c2 = st.tabs(["📚 Cours & 10 questions d'application", "🛠️ Fiches réflexes E5 réseau"])
     with sub_c1:
@@ -8450,7 +10473,11 @@ elif page == '📶 Réseaux & Télécoms':
         if chap_net in MINI_QUIZ_COURS:
             st.markdown('---')
             q_list = MINI_QUIZ_COURS[chap_net]
+<<<<<<< HEAD
             st.markdown(f"<div class='card-header'><h3 style='color: var(--blue); margin: 0;'>⚡ Quiz de 10 questions : réseau</h3></div>", unsafe_allow_html=True)
+=======
+            st.markdown(f"<div class='card-header'><h3 style='color: #38bdf8; margin: 0;'>⚡ Mini-Évaluation Certifiante : 10 Questions Réseau</h3></div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
             with st.form(key=f"form_net_{chap_net}"):
                 ans_map = {}
                 for idx_q, qitem in enumerate(q_list):
@@ -8483,8 +10510,13 @@ elif page == '📶 Réseaux & Télécoms':
         """)
 
 elif page == '🔒 Cybersécurité & Gouvernance':
+<<<<<<< HEAD
     page_header('Cybersécurité : OWASP & cryptographie', 'Cybersécurité, gouvernance & hardening')
     st.markdown("<p class='texte-attenue'>Méthode EBIOS RM ANSSI, conformité RGPD/PIA, durcissement et 10 questions par chapitre.</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>🔒 Cybersécurité, Gouvernance & Hardening</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Méthode EBIOS RM ANSSI, conformité RGPD/PIA, durcissement et 10 questions par chapitre.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     chap_sec = st.selectbox("Choisis le chapitre de cybersécurité :", [
         "1. Cryptographie : Symétrique, Asymétrique & Hachage",
@@ -8500,7 +10532,11 @@ elif page == '🔒 Cybersécurité & Gouvernance':
     if chap_sec in MINI_QUIZ_COURS:
         st.markdown('---')
         q_list = MINI_QUIZ_COURS[chap_sec]
+<<<<<<< HEAD
         st.markdown(f"<div class='card-header'><h3 style='color: var(--blue); margin: 0;'>⚡ Quiz de 10 questions : cybersécurité</h3></div>", unsafe_allow_html=True)
+=======
+        st.markdown(f"<div class='card-header'><h3 style='color: #38bdf8; margin: 0;'>⚡ Mini-Évaluation Certifiante : 10 Questions Cyber</h3></div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         with st.form(key=f"form_sec_{chap_sec}"):
             ans_map = {}
             for idx_q, qitem in enumerate(q_list):
@@ -8516,8 +10552,13 @@ elif page == '🔒 Cybersécurité & Gouvernance':
             (st.success if sc >= 7 else st.info if sc >= 5 else st.warning)(f"**Résultat : {sc}/10** · {_xp}.")
 
 elif page == '💻 Programmation C++ & Python':
+<<<<<<< HEAD
     page_header('Programmation C++ & Python')
     st.markdown("<p class='texte-attenue'>Gestion mémoire (Pile vs Tas), POO moderne, pointeurs intelligents et un quiz de 10 questions.</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>💻 Programmation C++ & Python Réseau</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Gestion mémoire (Pile vs Tas), POO moderne, pointeurs intelligents et 10 questions certifiantes.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     chap_dev = st.selectbox("Choisis le chapitre de programmation :", [
         "1. Langage C++ : Mémoire, Pointeurs & POO",
@@ -8532,7 +10573,11 @@ elif page == '💻 Programmation C++ & Python':
     if chap_dev in MINI_QUIZ_COURS:
         st.markdown('---')
         q_list = MINI_QUIZ_COURS[chap_dev]
+<<<<<<< HEAD
         st.markdown(f"<div class='card-header'><h3 style='color: var(--blue); margin: 0;'>⚡ Quiz de 10 questions : programmation</h3></div>", unsafe_allow_html=True)
+=======
+        st.markdown(f"<div class='card-header'><h3 style='color: #38bdf8; margin: 0;'>⚡ Mini-Évaluation Certifiante : 10 Questions Dev</h3></div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         with st.form(key=f"form_dev_{chap_dev}"):
             ans_map = {}
             for idx_q, qitem in enumerate(q_list):
@@ -8548,8 +10593,13 @@ elif page == '💻 Programmation C++ & Python':
             (st.success if sc >= 7 else st.info if sc >= 5 else st.warning)(f"**Résultat : {sc}/10** · {_xp}.")
 
 elif page == '🖥️ Système Linux & Windows Server':
+<<<<<<< HEAD
     page_header('Linux & Windows Server', 'Administration système Linux & Active Directory')
     st.markdown("<p class='texte-attenue'>Droits fins (chmod, ACLs), GPO Windows Server, Hyperviseurs et 10 questions par cours.</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>🖥️ Administration Système Linux & Active Directory</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Droits fins (chmod, ACLs), GPO Windows Server, Hyperviseurs et 10 questions par cours.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     chap_sys = st.selectbox("Choisis le chapitre de système :", [
         "2. Services Active Directory & GPO (Windows Server)",
@@ -8564,7 +10614,11 @@ elif page == '🖥️ Système Linux & Windows Server':
     if chap_sys in MINI_QUIZ_COURS:
         st.markdown('---')
         q_list = MINI_QUIZ_COURS[chap_sys]
+<<<<<<< HEAD
         st.markdown(f"<div class='card-header'><h3 style='color: var(--blue); margin: 0;'>⚡ Quiz de 10 questions : système</h3></div>", unsafe_allow_html=True)
+=======
+        st.markdown(f"<div class='card-header'><h3 style='color: #38bdf8; margin: 0;'>⚡ Mini-Évaluation Certifiante : 10 Questions Système</h3></div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         with st.form(key=f"form_sys_{chap_sys}"):
             ans_map = {}
             for idx_q, qitem in enumerate(q_list):
@@ -8580,8 +10634,13 @@ elif page == '🖥️ Système Linux & Windows Server':
             (st.success if sc >= 7 else st.info if sc >= 5 else st.warning)(f"**Résultat : {sc}/10** · {_xp}.")
 
 elif page == '🔌 Électronique & Bus Industriels':
+<<<<<<< HEAD
     page_header('Électronique & bus', 'Électronique, signaux & bus industriels')
     st.markdown("<p class='texte-attenue'>Lois fondamentales, Shannon, quantum CAN, Modbus RTU, Bus CAN et 10 questions d'application.</p>", unsafe_allow_html=True)
+=======
+    st.markdown("<div class='hero-title'>🔌 Électronique, Signaux & Bus Industriels</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Lois fondamentales, Shannon, quantum CAN, Modbus RTU, Bus CAN et 10 questions d'application.</p>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
     
     chap_el = st.selectbox("Choisis le chapitre d'électronique :", [
         "1. Échantillonnage, CAN/CNA & Théorème de Shannon",
@@ -8598,7 +10657,11 @@ elif page == '🔌 Électronique & Bus Industriels':
     if chap_el in MINI_QUIZ_COURS:
         st.markdown('---')
         q_list = MINI_QUIZ_COURS[chap_el]
+<<<<<<< HEAD
         st.markdown(f"<div class='card-header'><h3 style='color: var(--blue); margin: 0;'>⚡ Quiz de 10 questions : électronique</h3></div>", unsafe_allow_html=True)
+=======
+        st.markdown(f"<div class='card-header'><h3 style='color: #38bdf8; margin: 0;'>⚡ Mini-Évaluation Certifiante : 10 Questions Électronique</h3></div>", unsafe_allow_html=True)
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         with st.form(key=f"form_el_{chap_el}"):
             ans_map = {}
             for idx_q, qitem in enumerate(q_list):
@@ -8613,13 +10676,74 @@ elif page == '🔌 Électronique & Bus Industriels':
             _xp = xp_txt(earned, ('quiz_' + str(chap_el)))
             (st.success if sc >= 7 else st.info if sc >= 5 else st.warning)(f"**Résultat : {sc}/10** · {_xp}.")
 
+<<<<<<< HEAD
 
 
+=======
+elif page == '📐 Mathématiques Appliquées':
+    st.markdown("<div class='hero-title'>📐 Mathématiques Appliquées au BTS CIEL</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Suites arithmétiques et géométriques, fonctions exponentielles, logarithmes népériens et calculs d'atténuation en décibels.</p>", unsafe_allow_html=True)
+    
+    tab_m_main1, tab_m_main2 = st.tabs(["📊 Suites Numériques", "📈 Fonctions Exponentielle & Logarithme"])
+    with tab_m_main1:
+        st.subheader("Suites Arithmétiques & Géométriques")
+        st.markdown(r"""
+| Propriété | Suite Arithmétique | Suite Géométrique |
+| :--- | :--- | :--- |
+| **Mécanisme** | On **ajoute** une raison constante $r$ | On **multiplie** par une raison constante $q$ |
+| **Récurrence** | $u_{n+1} = u_n + r$ | $u_{n+1} = u_n \times q$ |
+| **Formule explicite ($u_0$)** | $u_n = u_0 + n \cdot r$ | $u_n = u_0 \times q^n$ |
+| **Somme des termes** | $S = N \times \frac{u_{\text{premier}} + u_{\text{dernier}}}{2}$ | $S = u_{\text{premier}} \times \frac{1 - q^N}{1 - q}$ ($q \neq 1$) |
+        """)
+    with tab_m_main2:
+        st.subheader("Exponentielle, Logarithme & Décibels")
+        st.markdown(r"""
+* **Atténuation de puissance** : $A_{dB} = 10 \log_{10}\left(\frac{P_1}{P_2}\right)$
+* **Gain en tension** : $G_{dB} = 20 \log_{10}\left(\frac{V_2}{V_1}\right)$
+* **Circuit RC** : Charge $u_C(t) = E(1 - e^{-t/\tau})$ avec $\tau = R \cdot C$.
+        """)
+
+elif page == '🇬🇧 Anglais Technique & Datasheets':
+    st.markdown("<div class='hero-title'>🇬🇧 Anglais Technique & Datasheets Constructeurs</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94a3b8;'>Fiches constructeurs en anglais (ATmega328P, ESP32, STM32, MCP2515, MAX485), glossaire bilingue et grammaire technique.</p>", unsafe_allow_html=True)
+    
+    tab_ang1, tab_ang2 = st.tabs(["📄 Fiches Techniques (Datasheets)", "📖 Glossaire & Grammaire"])
+    with tab_ang1:
+        st.subheader("Spécifications Techniques de Composants Phares")
+        st.markdown("""
+* **ATmega328P** : Microcontrôleur 8 bits AVR, 32 Ko Flash, 2 Ko SRAM, Timers PWM 8 et 16 bits.
+* **MCP2515** : Contrôleur Standalone CAN 2.0B interfacé en bus SPI haute vitesse jusqu'à 10 MHz.
+* **MAX485** : Émetteur-récepteur différentiel semi-duplex RS-485 à faible consommation d'énergie.
+        """)
+    with tab_ang2:
+        st.subheader("Vocabulaire Technique Incontournable")
+        st.markdown("""
+* **Throughput** : Débit utile effectif.
+* **Frame** : Trame de niveau 2.
+* **Sampling Rate** : Fréquence d'échantillonnage.
+* **Pull-up Resistor** : Résistance de rappel au niveau haut.
+        """)
+
+elif page == '🌐 Répertoire des Liens':
+    st.markdown("<div class='hero-title'>🌐 Répertoire des Ressources Essentielles</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Les sites de référence incontournables pour réussir votre BTS CIEL</p>", unsafe_allow_html=True)
+    LIENS = {'Cours Magistraux & Fiches': [('Le site de Thierry Vaira', 'http://tvaira.free.fr/', 'La bible de référence du BTS informatique et réseaux.'), ('Cours BTS CIEL', 'https://coursbtsciel.fr/', 'Fiches synthétiques de cours et résumés.'), ('IT-Connect', 'https://www.it-connect.fr/', 'Tutoriels professionnels SysAdmin, Linux et Réseaux.')], 'MOOCs & Formations': [('Cisco Networking Academy', 'https://www.netacad.com/', 'Cours officiels de préparation aux certifications Cisco.'), ('OpenClassrooms - Réseaux TCP/IP', 'https://openclassrooms.com/fr/courses/857447-apprenez-le-fonctionnement-des-reseaux-tcp-ip', 'Fondations des réseaux.'), ('OpenClassrooms - Programmation C++', 'https://openclassrooms.com/fr/courses/1894236-programmez-avec-le-langage-c', 'Maîtrise de la POO en C++.')], 'Entraînement Pratique & Cyber': [('Root-Me', 'https://www.root-me.org/', "Plateforme d'entraînement au hacking éthique."), ('TryHackMe', 'https://tryhackme.com/', 'Salles guidées de cybersécurité.'), ('France-IOI', 'http://france-ioi.org/', 'Entraînement algorithmique.')]}
+    for cat, items in LIENS.items():
+        st.markdown(f'### 📂 {cat}')
+        for nom, url, desc in items:
+            col_l1, col_l2 = st.columns([1, 3])
+            with col_l1:
+                st.markdown(f'**[{nom}]({url})**')
+            with col_l2:
+                st.write(desc)
+        st.markdown('---')
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
 
 
 
 elif page == '🎯 Remédiation & Lacunes Ciblées (BTS Blanc)':
+<<<<<<< HEAD
     page_header('BTS blanc : remédiation ciblée', 'Plan de remédiation ciblée & consolidation des lacunes')
     st.markdown("<p class='texte-attenue'>Programme personnalisé de renforcement technique basé sur ton évaluation d'entrée pour le BTS blanc</p>", unsafe_allow_html=True)
 
@@ -8627,6 +10751,15 @@ elif page == '🎯 Remédiation & Lacunes Ciblées (BTS Blanc)':
     <div class='ciel-card' style=' background: color-mix(in srgb, var(--red) 6%, transparent);'>
         <h3 style='color: var(--red); margin-top: 0;'>📋 Bilan de Session d'Évaluation & Diagnostic Technique</h3>
         <p style='color: var(--red);'>Votre évaluation met en évidence un <b>socle solide déjà validé</b> sur plusieurs piliers fondamentaux, mais révèle <b>6 lacunes conceptuelles prioritaires</b> à verrouiller impérativement avant le BTS Blanc des 9-11 décembre.</p>
+=======
+    st.markdown("<div class='hero-title'>🎯 Plan de Remédiation Ciblée & Consolidation des Lacunes</div>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#8e8e96;'>Programme personnalisé de renforcement technique basé sur votre évaluation d'entrée pour le BTS Blanc</p>", unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class='ciel-card' style='border-left: 6px solid #ef4444 !important; background: rgba(255,69,58,0.06);'>
+        <h3 style='color: #ff453a; margin-top: 0;'>📋 Bilan de Session d'Évaluation & Diagnostic Technique</h3>
+        <p style='color: #ff453a;'>Votre évaluation met en évidence un <b>socle solide déjà validé</b> sur plusieurs piliers fondamentaux, mais révèle <b>6 lacunes conceptuelles prioritaires</b> à verrouiller impérativement avant le BTS Blanc des 9-11 décembre.</p>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
         <div style='display: flex; gap: 15px; flex-wrap: wrap; margin-top: 10px;'>
             <span class='badge badge-emerald'>✅ 5 Notions Clés Validées</span>
             <span class='badge badge-rose'>🚨 6 Lacunes Prioritaires à Consolider</span>
@@ -8653,26 +10786,43 @@ elif page == '🎯 Remédiation & Lacunes Ciblées (BTS Blanc)':
         col_ok, col_ko = st.columns(2)
         with col_ok:
             st.markdown("""
+<<<<<<< HEAD
             <div class='ciel-card' >
                 <h4 style='color: var(--green); margin-top: 0;'>✅ Concepts Validés (À réviser ponctuellement)</h4>
                 <ul style='color: var(--text-2); line-height: 1.8;'>
+=======
+            <div class='ciel-card' style='border-top: 4px solid #10b981 !important;'>
+                <h4 style='color: #065f46; margin-top: 0;'>✅ Concepts Validés (À réviser ponctuellement)</h4>
+                <ul style='color: #e4e4e7; line-height: 1.8;'>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
                     <li><b>🛡️ Permissions Linux (chmod)</b> : Calcul des masques octaux (750, 644, 755), symbolique (u/g/o/a) et commande <code>chmod</code> acquis.</li>
                     <li><b>🛡️ Identification des Attaques DDoS</b> : Compréhension du déni de service distribué, saturation volumétrique et détection.</li>
                     <li><b>🛡️ Filtrage Pare-Feu de Base</b> : Rôle de coupure réseau, distinction LAN/DMZ/WAN et politique d'interdiction par défaut.</li>
                     <li><b>📶 Fondamentaux du Réseau</b> : Modèle en couches, notion d'adresse IP et distinction entre domaines de diffusion.</li>
                     <li><b>💻 Distinction Classe vs Instance</b> : Compréhension de la classe comme moule/modèle et de l'instance comme objet physique en mémoire.</li>
                 </ul>
+<<<<<<< HEAD
                 <div style='background: color-mix(in srgb, var(--green) 8%, transparent); padding: 10px; border-radius: 8px; border: 1px solid var(--green); margin-top: 10px;'>
                     <span style='color: var(--green); font-weight: 600;'>📌 Statut Planning</span> : Allégement du temps d'étude sur ces modules. Maintien d'un entraînement réflexe via les flashcards (10 min/semaine).
+=======
+                <div style='background: #ecfdf5; padding: 10px; border-radius: 8px; border: 1px solid #a7f3d0; margin-top: 10px;'>
+                    <span style='color: #047857; font-weight: 600;'>📌 Statut Planning</span> : Allégement du temps d'étude sur ces modules. Maintien d'un entraînement réflexe via les flashcards (10 min/semaine).
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
                 </div>
             </div>
             """, unsafe_allow_html=True)
 
         with col_ko:
             st.markdown("""
+<<<<<<< HEAD
             <div class='ciel-card' >
                 <h4 style='color: var(--red); margin-top: 0;'>🚨 Axes Prioritaires de Remédiation (Lacunes Ciblées)</h4>
                 <ul style='color: var(--text-2); line-height: 1.8;'>
+=======
+            <div class='ciel-card' style='border-top: 4px solid #ef4444 !important;'>
+                <h4 style='color: #ff453a; margin-top: 0;'>🚨 Axes Prioritaires de Remédiation (Lacunes Ciblées)</h4>
+                <ul style='color: #e4e4e7; line-height: 1.8;'>
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
                     <li><b>🔴 Rôle des Protocoles Couche 4 (TCP vs UDP)</b> : Confusion sur la connexion, les accusés ACK, le Three-Way Handshake et les en-têtes.</li>
                     <li><b>🔴 Fonctionnement & Utilité du DHCP</b> : Maîtrise incomplète de la séquence DORA, des baux, des options (003, 006, 015) et d'APIPA.</li>
                     <li><b>🔴 Mécanisme du NAT / PAT</b> : Distinction floue entre NAT Statique, Dynamique et surcharge de port (PAT / Overload).</li>
@@ -8680,8 +10830,13 @@ elif page == '🎯 Remédiation & Lacunes Ciblées (BTS Blanc)':
                     <li><b>🔴 Virtualisation (Hyperviseurs Type 1 vs Type 2)</b> : Confusion entre exécution Bare-Metal et hyperviseur hébergé sur un OS.</li>
                     <li><b>🔴 Encapsulation en POO (C++)</b> : Principe de masquage des données via <code>private</code>/<code>public</code> et rôle des accesseurs getters/setters.</li>
                 </ul>
+<<<<<<< HEAD
                 <div style='background: color-mix(in srgb, var(--red) 6%, transparent); padding: 10px; border-radius: 8px; border: 1px solid var(--red); margin-top: 10px;'>
                     <span style='color: var(--red); font-weight: 600;'>🎯 Objectif Remédiation</span> : Révision active des 6 fiches ci-jointes + vidéos ciblées + validation sur le mini-quiz.
+=======
+                <div style='background: rgba(255,69,58,0.06); padding: 10px; border-radius: 8px; border: 1px solid #fecaca; margin-top: 10px;'>
+                    <span style='color: #b91c1c; font-weight: 600;'>🎯 Objectif Remédiation</span> : Révision active des 6 fiches ci-jointes + vidéos ciblées + validation sur le mini-quiz.
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
                 </div>
             </div>
             """, unsafe_allow_html=True)
@@ -9125,21 +11280,17 @@ elif page == '📐 Maths : formulaire complet':
     * **Circuit RC** : Charge $u_C(t) = E(1 - e^{-t/\tau})$ avec $\tau = R \cdot C$.
             """)
 
+<<<<<<< HEAD
 elif page == '📊 Mes stats':
     render_page_stats()
     render_page_analyse_scores(embarque=True)
+=======
+elif page == '🎯 Bilan Compétences & Diagnostic IA':
+    render_competencies_and_ai_diagnostic()
+>>>>>>> a66bcf9 (Mise à jour app-v30.py)
 
-elif page == '🏆 Classement':
-    render_page_classement()
+elif page == '🗣️ Oral de Maths E3 (Méthode & Sujets)':
+    render_page_oral_maths()
 
-elif page == '👤 Mon compte':
-    render_page_compte()
-
-elif page == "📱 Installer l'appli":
-    render_page_installer()
-
-elif page == '🧭 Trouver ta méthode':
-    render_page_methode()
-
-elif page == '📚 Méthodes par matière':
-    render_page_methodes()
+elif page == '📋 BTS Blanc Complet 2026 (4 Épreuves)':
+    render_page_bts_blanc_complet_2026()
